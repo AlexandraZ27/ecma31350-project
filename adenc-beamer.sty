@@ -1,0 +1,447 @@
+\ProvidesPackage{adenc-beamer}[2026/03/14]
+\RequirePackage{iftex}
+\RequireTUTeX
+
+
+% ================================================
+% ================ PACKAGE OPTIONS ===============
+% ================================================
+\ExplSyntaxOn
+
+\bool_new:N \l_adenc_hideproofs_bool   \bool_set_false:N \l_adenc_hideproofs_bool
+\bool_new:N \l_adenc_hidemarkings_bool \bool_set_false:N \l_adenc_hidemarkings_bool
+
+\keys_define:nn { adenc-beamer } {
+  hideproofs   .bool_set:N = \l_adenc_hideproofs_bool,   hideproofs   .default:n = true,
+  hidemarkings .bool_set:N = \l_adenc_hidemarkings_bool, hidemarkings .default:n = true,
+}
+
+\ProcessKeyOptions [ adenc-beamer ]
+
+\cs_new_protected:Npn \adencIfHideproofs   #1#2 { \bool_if:NTF \l_adenc_hideproofs_bool {#1}{#2} }
+\cs_new_protected:Npn \adencIfHidemarkings #1#2 { \bool_if:NTF \l_adenc_hidemarkings_bool {#1}{#2} }
+
+\ExplSyntaxOff
+
+
+% ================================================
+% ================= FONTS/STYLES =================
+% ================================================
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\defaultfontfeatures{Ligatures=TeX}
+\setsansfont{texgyreheros-regular.otf}[
+  ItalicFont = texgyreheros-italic.otf,
+  BoldFont = texgyreheros-bold.otf,
+  BoldItalicFont = texgyreheros-bolditalic.otf
+]
+\setmonofont{Inconsolatazi4-Regular.otf}[
+  BoldFont = Inconsolatazi4-Bold.otf
+]
+\setmathfont{texgyretermes-math.otf}
+\setmathfont[range=\mathscr]{Latin Modern Math}
+
+
+% ================================================
+% ================= BEAMER SETUP =================
+% ================================================
+\usetheme{Darmstadt}
+\usecolortheme{dove}
+
+\setbeamertemplate{blocks}[default]
+
+\setbeamercolor{block title}{bg=black!10, fg=black}
+\setbeamercolor{block body}{bg=white}
+
+\setbeamerfont{block title}{series=\bfseries}
+
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+\RequirePackage{calc}
+\newenvironment{transitionframe}{
+  % \definecolor{BeigeOffWhite}{RGB}{255,253,218}
+  % \setbeamercolor{background canvas}{bg=BeigeOffWhite}
+  \begin{frame}
+}{
+  \end{frame}
+}
+
+\newcommand{\twocolumns}[4]{
+  \begin{columns}[T]
+    \begin{column}{#1\textwidth}
+      #3
+    \end{column}
+    \begin{column}{#2\textwidth}
+      #4
+    \end{column}
+  \end{columns}
+}
+
+
+% ================================================
+% ================ STANDARD PACKAGES =============
+% ================================================
+\RequirePackage{siunitx}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{enumitem}
+\setlist[itemize]{topsep=0.3em, itemsep=0.15em, parsep=0em}
+\setlist[enumerate]{topsep=0.3em, itemsep=0.15em, parsep=0em}
+
+\RequirePackage{caption}
+\captionsetup{justification=centering}
+
+\RequirePackage{dcolumn}
+\newcolumntype{d}[0]{D{.}{.}{5}}
+
+\RequirePackage{etoolbox}
+\RequirePackage{framed}
+
+
+% ================================================
+% ============= THEOREM ENVIRONMENTS =============
+% ================================================
+\newtheorem{assumption}{Assumption}
+\newtheorem{claim}{Claim}
+\newtheorem{remark}{Remark}
+\newtheorem{observation}{Observation}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Question}
+\newtheorem{notation}{Notation}
+\newtheorem{condition}{Condition}
+
+
+% ================================================
+% ============== DOCUMENT COMMANDS ===============
+% ================================================
+\newcommand{\vocab}[1]{\textbf{\color{black!90}\boldmath #1}}
+
+
+% ================================================
+% ================ HYPERREF STYLES ===============
+% ================================================
+\RequirePackage{hyperref}
+\newcommand{\citecolor}{blue!80!black}
+\hypersetup{
+  bookmarksnumbered=true,
+  colorlinks=true,
+  linkcolor=\citecolor,
+  citecolor=\citecolor,
+  filecolor=\citecolor,
+  menucolor=\citecolor,
+  urlcolor=\citecolor,
+  pdfnewwindow=true,
+}
+
+
+% ================================================
+% ================== REFERENCES ==================
+% ================================================
+\RequirePackage{cleveref}
+
+
+% ================================================
+% =================== GRAPHICS ===================
+% ================================================
+\RequirePackage{graphicx}
+\RequirePackage{wrapfig}
+\RequirePackage{subcaption}
+\graphicspath{{./images/}}
+
+
+% ================================================
+% ===================== MATH =====================
+% ================================================
+\RequirePackage{mathtools}
+\RequirePackage{dsfont}
+\RequirePackage{nth}
+% ========== GENERAL MATH COMMANDS ==========
+% inverse trigs: \arcsec, \arccot, \arccsc
+\DeclareMathOperator{\arcsec}{arcsec}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\arccsc}{arccsc}
+
+% contradiction
+\newcommand{\contradiction}{
+  {\hbox{
+    \setbox0=\hbox{\(\mkern-3mu{\times}\mkern-3mu\)}
+    \setbox1=\hbox to0pt{\hss\copy0\hss}
+    \copy0\raisebox{0.5\wd0}{\copy1}\raisebox{-0.5\wd0}{\box1}\box0}
+  }
+}
+
+% \abs and \norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+% inner product
+\DeclarePairedDelimiterX\ip[2]{\langle}{\rangle}{#1, #2}
+
+% === shortcuts for mathbb, mathcal, and mathscr ===
+\newcommand{\NN}{\mathds{N}}
+\newcommand{\ZZ}{\mathds{Z}}
+\newcommand{\QQ}{\mathds{Q}}
+\newcommand{\RR}{\mathds{R}}
+\newcommand{\CC}{\mathds{C}}
+\newcommand{\PP}{\mathds{P}}
+\newcommand{\FF}{\mathds{F}}
+
+\ExplSyntaxOn
+% \bX -> \mathds{X}
+\clist_map_inline:nn {N,Z,Q,R,C,P,F,S,T,L,A}
+{
+  \cs_new:cpn { b#1 } { \mathds{#1} }
+}
+% \cX -> \mathcal{X}
+\clist_map_inline:nn {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}
+{
+  \cs_new:cpn { c#1 } { \mathcal{#1} }
+}
+% \sX -> \mathscr{X}
+\clist_map_inline:nn {A,B,C,D,E,F,K,L,M,P,R,S,T,U,V}
+{
+  \cs_new:cpn { s#1 } { \mathscr{#1} }
+}
+% \fX -> \mathfrak{X}  (excluding I to avoid \fi TeX primitive clash)
+\clist_map_inline:nn {A,B,C,D,E,F,G,H,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}
+{
+  \cs_new:cpn { f#1 } { \mathfrak{#1} }
+}
+\ExplSyntaxOff
+
+% === short cut for Greek letters variants ===
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+
+
+% ========== MATH, BY AREA ==========
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\ran}{ran}
+
+% --- Set Theory ---
+% complement: \complement
+% nicer emptyset
+% unicode-math defines these symbols in \AtBeginDocument; defer overrides to match.
+\AtBeginDocument{%
+  \renewcommand{\complement}{\mathsf{c}}%
+  \let\emptyset\varnothing%
+}
+% cardinality: \card
+\DeclarePairedDelimiter\card{\lvert}{\rvert}
+% indicator function
+\makeatletter
+\NewDocumentCommand{\ind}{}{%
+  \mathds{1}%
+  \@ifnextchar\bgroup{\ind@witharg}{}%
+}
+\NewDocumentCommand{\ind@witharg}{m}{%
+  \!\left\{#1\right\}%
+  % \!\left[#1\right]%
+}
+\makeatother
+
+% --- Point Set Topology ---
+\DeclareMathOperator{\Int}{Int}
+
+% --- Probability ---
+\let\Pr\relax
+\DeclareMathOperator{\Pr}{\mathds{P}}
+\let\P\Pr
+
+\DeclareMathOperator{\E}{\mathds{E}}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator{\sd}{sd}
+\DeclareMathOperator{\se}{se}
+
+\DeclareMathOperator{\MSE}{MSE}
+\DeclareMathOperator{\Bias}{Bias}
+
+\DeclareMathOperator*{\plim}{plim}
+
+\newcommand{\disteq}{\stackrel{\mathrm{d}}{=}}
+\newcommand{\distto}{\xrightarrow{\mathrm{d}}}
+\newcommand{\longdistto}{\xrightarrow{\ \mathrm{d}\ }}
+\newcommand{\probto}{\xrightarrow{\mathrm{p}}}
+\newcommand{\longprobto}{\xrightarrow{\ \mathrm{p}\ }}
+
+\newcommand{\iidsim}{\overset{\mathrm{iid}}{\sim}}
+
+\DeclareMathOperator{\Bernoulli}{Bernoulli}
+\DeclareMathOperator{\Binomial}{Binomial}
+\DeclareMathOperator{\Multinomial}{Multinomial}
+\DeclareMathOperator{\Geometric}{Geometric}
+\DeclareMathOperator{\Poisson}{Poisson}
+\DeclareMathOperator{\Exponential}{Exponential}
+\DeclareMathOperator{\DirichletDist}{Dirichlet}
+\DeclareMathOperator{\GammaDist}{Gamma}
+\DeclareMathOperator{\BetaDist}{Beta}
+\newcommand{\Normal}{\mathcal{N}}
+\DeclareMathOperator{\Uniform}{Uniform}
+\let\Unif\Uniform
+
+% --- Linear Algebra ---
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\RREF}{RREF}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand\T{{\mathpalette\raiseT\intercal}}
+\newcommand\raiseT[2]{\raisebox{0.25ex}{$#1#2$}}
+\newcommand*{\tran}{\PackageWarning{adenc}{\string\tran\space is deprecated, use \string\T}\T}
+
+% nicer vector
+\renewcommand{\vec}[1]{\symbf{#1}}
+
+% matrices
+\newcommand{\bmat}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\vmat}[1]{\begin{vmatrix}#1\end{vmatrix}}
+\newcommand{\pmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+
+% --- Analysis ---
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand*{\ii}{\mathrm{i}}
+\newcommand*{\im}{\PackageWarning{adenc}{\string\im\space is deprecated, use \string\ii}\ii}
+\newcommand*{\I}{\PackageWarning{adenc}{\string\I\space is deprecated, use \string\ii}\ii}
+
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\DD}{\mathrm{D}}
+
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\epi}{epi}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\conv}{conv}
+
+% --- Spectral Theory ---
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\spec}{spec}
+
+% --- Measure Theory ---
+\newcommand{\weakto}{\rightharpoonup}
+
+% --- Algebra ---
+\DeclareMathOperator{\GL}{GL}
+
+% ========== ECONOMICS ==========
+% --- Econometrics ---
+\DeclareMathOperator{\SST}{SST}
+\DeclareMathOperator{\SSE}{SSE}
+\DeclareMathOperator{\SSR}{SSR}
+\DeclareMathOperator{\AR}{AR}
+\DeclareMathOperator{\MA}{MA}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+ 
+
+% ================================================
+% ================ TODO COMMANDS =================
+% ================================================
+\RequirePackage[breakable,skins]{tcolorbox}
+\RequirePackage{stackengine}
+\newenvironment{nomarginbox}[2]{%
+  \begin{tcolorbox}[
+    sharp corners,
+    boxrule=1pt,
+    left=0pt, right=0pt, top=0pt, bottom=0pt,
+    before skip=0pt, after skip=0pt,
+    colback=#1,
+    colframe=#2
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+\newcommand{\todocolor}{violet!75!red}
+
+% \itodo and environments correction and lessimportant
+\newenvironment{itodo}
+  {\begin{nomarginbox}{green!3}{red}}
+  {\end{nomarginbox}}
+
+\newenvironment{correction}
+  {\begin{nomarginbox}{red!1}{red!80!black}\color{red!80!black}}
+  {\end{nomarginbox}}
+
+\newenvironment{lessimportant}%
+  {\begingroup\small\color{gray}}%
+  {\endgroup}
+
+% \DeclareRobustCommand{\draftnote}[1]{{\color{red!90!black}[#1]}}
+\NewDocumentCommand{\draftnote}{ O{Note} O{red!90!black} m }{%
+  \noindent\textcolor{#2}{[#1: #3]}%
+}
+
+
+% \mnote[offset]{text} — margin note at exact vertical position
+\NewDocumentCommand{\mnote}{ O{0pt} m }{%
+  \marginnote{%
+    \begin{tcolorbox}[
+      arc=1pt,
+      boxrule=0.4pt,
+      left=2pt, right=2pt, top=2pt, bottom=2pt,
+      before skip=0pt, after skip=0pt,
+      colback=white, colframe=black,
+    ]
+    \footnotesize #2
+    \end{tcolorbox}%
+  }[#1]%
+}
+
+
+% \markabove and \markbelow
+\usetikzlibrary{arrows.meta}
+\newcommand{\uppertip}{
+  \tikz[anchor=base, baseline]{
+    \draw[-{Triangle}, thick] (0,1ex) -- (0,1.1ex);
+  }
+}
+
+\newcommand{\lowertip}{
+  \tikz[anchor=base, baseline]{
+    \draw[-{Triangle}, thick] (0,-0.5ex) -- (0,-0.6ex);
+  }
+}
+
+% from: https://tex.stackexchange.com/questions/142242/robust-way-to-mark-draft-text
+\setstackgap{L}{.5\baselineskip}
+\newcommand\markabove[2]{{%
+  \sffamily\bfseries\boldmath\color{\todocolor}%
+  \hsmash{\uppertip}% 
+  \smash{\toplap{#1}{\scriptsize#2}}%
+}}
+\newcommand\markbelow[2]{{%
+  \sffamily\bfseries\boldmath\color{\todocolor}% 
+  \hsmash{\lowertip}%
+  \smash{\bottomlap{#1}{\scriptsize#2}}%
+}}
+
+ 
+
+% ================================================
+% ============== HIDING ENVIRONMENTS =============
+% ========= (Hiding markings and proofs) =========
+% ================================================
+\RequirePackage{environ}
+\NewEnviron{hide}{}
+% hide proofs if the `hideproofs` option is passed:
+\adencIfHideproofs{%
+  \let\proof\hide
+  \let\endproof\endhide
+}{}
+% hide markings if the `hidemarkings` option is passed:
+\adencIfHidemarkings{%
+  \renewcommand{\markabove}[2]{}
+  \renewcommand{\markbelow}[2]{}
+  \RenewDocumentCommand{\draftnote}{ O{Note} O{red!90!black} m }{}
+}{}
