@@ -1,0 +1,70 @@
+pc_19
+  support: year curve 179 profiles; age curve 555; educ curve 403
+  fold 1/5 MDN with_shares: ((16,), 10, 50), held-out NLL 1.35096
+  fold 1/5 MDN without_shares: ((16,), 1, 50), held-out NLL 1.36111
+  fold 1/5 outcome validation complete
+  fold 2/5 MDN with_shares: ((16,), 3, 50), held-out NLL 1.68504
+  fold 2/5 MDN without_shares: ((32, 16), 10, 50), held-out NLL 1.50281
+  fold 2/5 outcome validation complete
+  fold 3/5 MDN with_shares: ((16,), 3, 50), held-out NLL 0.84530
+  fold 3/5 MDN without_shares: ((32, 16), 1, 50), held-out NLL 1.41029
+  fold 3/5 outcome validation complete
+  fold 4/5 MDN with_shares: ((16,), 10, 50), held-out NLL 0.79373
+  fold 4/5 MDN without_shares: ((16,), 1, 50), held-out NLL 1.27301
+  fold 4/5 outcome validation complete
+  fold 5/5 MDN with_shares: ((16,), 3, 50), held-out NLL 0.75625
+  fold 5/5 MDN without_shares: ((16,), 10, 50), held-out NLL 1.38848
+  fold 5/5 outcome validation complete
+  final initialization 101: full-panel derivative 0.687118
+  final initialization 211: full-panel derivative 0.731553
+  final initialization 307: full-panel derivative 0.423213
+  final initialization 401: full-panel derivative 0.867195
+  final initialization 503: full-panel derivative 0.930818
+  MDN NLL with/without shares 1.08888 / 1.38688; full-panel AMTE 0.72798
+pc_20
+  support: year curve 144 profiles; age curve 517; educ curve 431
+  fold 1/5 MDN with_shares: ((16,), 10, 50), held-out NLL 1.28656
+  fold 1/5 MDN without_shares: ((16,), 10, 50), held-out NLL 1.42050
+  fold 1/5 outcome validation complete
+  fold 2/5 MDN with_shares: ((16,), 3, 50), held-out NLL 1.53594
+  fold 2/5 MDN without_shares: ((32, 16), 10, 50), held-out NLL 1.53803
+  fold 2/5 outcome validation complete
+  fold 3/5 MDN with_shares: ((16,), 10, 50), held-out NLL 0.88888
+  fold 3/5 MDN without_shares: ((16,), 1, 50), held-out NLL 1.35549
+  fold 3/5 outcome validation complete
+  fold 4/5 MDN with_shares: ((16,), 10, 50), held-out NLL 0.74509
+  fold 4/5 MDN without_shares: ((16,), 1, 100), held-out NLL 1.26321
+  fold 4/5 outcome validation complete
+  fold 5/5 MDN with_shares: ((16,), 3, 50), held-out NLL 0.74855
+  fold 5/5 MDN without_shares: ((16,), 3, 50), held-out NLL 1.43920
+  fold 5/5 outcome validation complete
+  final initialization 101: full-panel derivative 1.07265
+  final initialization 211: full-panel derivative 1.17794
+  final initialization 307: full-panel derivative 1.3206
+  final initialization 401: full-panel derivative 1.06363
+  final initialization 503: full-panel derivative 1.21333
+  MDN NLL with/without shares 1.04343 / 1.40345; full-panel AMTE 1.16963
+vict_agreg
+  support: year curve 148 profiles; age curve 536; educ curve 425
+  fold 1/5 MDN with_shares: ((16,), 10, 50), held-out NLL 1.28613
+  fold 1/5 MDN without_shares: ((16,), 10, 50), held-out NLL 1.42285
+  fold 1/5 outcome validation complete
+  fold 2/5 MDN with_shares: ((16,), 3, 50), held-out NLL 1.53067
+  fold 2/5 MDN without_shares: ((32, 16), 10, 50), held-out NLL 1.53915
+  fold 2/5 outcome validation complete
+  fold 3/5 MDN with_shares: ((16,), 10, 50), held-out NLL 0.88887
+  fold 3/5 MDN without_shares: ((16,), 1, 50), held-out NLL 1.35777
+  fold 3/5 outcome validation complete
+  fold 4/5 MDN with_shares: ((16,), 10, 50), held-out NLL 0.74297
+  fold 4/5 MDN without_shares: ((16,), 1, 100), held-out NLL 1.25942
+  fold 4/5 outcome validation complete
+  fold 5/5 MDN with_shares: ((16,), 3, 50), held-out NLL 0.75087
+  fold 5/5 MDN without_shares: ((16,), 10, 50), held-out NLL 1.44867
+  fold 5/5 outcome validation complete
+  final initialization 101: full-panel derivative -0.275325
+  final initialization 211: full-panel derivative -0.00194179
+  final initialization 307: full-panel derivative -0.456886
+  final initialization 401: full-panel derivative 0.0359496
+  final initialization 503: full-panel derivative 0.263182
+  MDN NLL with/without shares 1.04234 / 1.40574; full-panel AMTE -0.08700
+Saved /Users/yuaozhou/Desktop/ML_Economists/ecma31350-project/npiv/neural/full_neural_heterogeneity/annual_educ; elapsed 961.4s

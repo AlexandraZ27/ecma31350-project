@@ -1,0 +1,29 @@
+{
+  "pc_19": {
+    "max_abs_difference": 5.83496917450077e-10,
+    "worst_target": "year_common/2017",
+    "density_max_abs_difference": {
+      "pi": 6.106226635438361e-16,
+      "mu": 4.440892098500626e-15,
+      "sigma": 2.220446049250313e-15
+    }
+  },
+  "pc_20": {
+    "max_abs_difference": 8.833338838165616e-09,
+    "worst_target": "group_year/age/low/2010",
+    "density_max_abs_difference": {
+      "pi": 2.1371793224034263e-15,
+      "mu": 1.5987211554602254e-14,
+      "sigma": 1.2212453270876722e-14
+    }
+  },
+  "vict_agreg": {
+    "max_abs_difference": 2.96516762532395e-10,
+    "worst_target": "year_common/2013",
+    "density_max_abs_difference": {
+      "pi": 1.5543122344752192e-15,
+      "mu": 7.993605777301127e-15,
+      "sigma": 6.661338147750939e-15
+    }
+  }
+}

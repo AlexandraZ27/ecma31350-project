@@ -1,0 +1,71 @@
+{
+  "controls": [
+    "age",
+    "male_share",
+    "educ_sec_2008"
+  ],
+  "response_inputs": [
+    "A",
+    "age",
+    "male_share",
+    "educ_sec_2008",
+    "year_2008",
+    "year_2009",
+    "year_2010",
+    "year_2011",
+    "year_2012",
+    "year_2013",
+    "year_2014",
+    "year_2015",
+    "year_2016",
+    "year_2017"
+  ],
+  "density_inputs_with_shares": [
+    "share2008_hai",
+    "share2008_per",
+    "share2008_col",
+    "share2008_ven",
+    "share2008_bol",
+    "share2008_arg",
+    "share2008_ecu",
+    "share2008_eeuu",
+    "share2008_esp",
+    "share2008_chi",
+    "share2008_bra",
+    "age",
+    "male_share",
+    "educ_sec_2008",
+    "year_2008",
+    "year_2009",
+    "year_2010",
+    "year_2011",
+    "year_2012",
+    "year_2013",
+    "year_2014",
+    "year_2015",
+    "year_2016",
+    "year_2017"
+  ],
+  "density_inputs_without_shares": [
+    "age",
+    "male_share",
+    "educ_sec_2008",
+    "year_2008",
+    "year_2009",
+    "year_2010",
+    "year_2011",
+    "year_2012",
+    "year_2013",
+    "year_2014",
+    "year_2015",
+    "year_2016",
+    "year_2017"
+  ],
+  "counts": {
+    "response": 14,
+    "density_with_shares": 24,
+    "density_without_shares": 13
+  },
+  "derivative_with_respect_to": "A = lnrate_stock_imm = log(1 + immigrants per 10,000), original units",
+  "sha256": "9407faeb3b6ff4c3d7d493dfa4b980d2ff5dc115e7cc192da0e816ae88dd2414"
+}

@@ -7,7 +7,7 @@ Paper: "Immigration, Crime, and Crime (Mis)Perceptions", AEJ: Applied 15(4), 202
 This file is the persistent project memory; the prior chat and the original machine's temporary environment are not required. All paths and commands below are relative to the Git repository root (called `project/` on the original machine). The repository is `AlexandraZ27/ecma31350-project`, branch `main`. Commit `495d0c3` contains the original completed full neural analysis and memo. The user's subsequent cleanup request removed all other NPIV implementations and results; the standalone retained implementation now lives in `npiv/neural/`.
 
 - **Completed:** both neural stages, held-out diagnostics, analytic treatment derivatives, common-profile year curves, and 399 commune-bootstrap draws per outcome. The selected specification and numerical results are recorded below. `NPIV.tex` / `aux/NPIV.pdf` contain the memo in the requested order: specification, fit settings, first-stage diagnostics, results and inference. The user's original model exposition and LaTeX template are preserved.
-- **Next requested research extension:** heterogeneous average marginal treatment effects by commune average age, commune education, and year. The section **Heterogeneous average marginal treatment effects: age, education, and year** is an implementation roadmap, not completed education results. Begin with the education-code audit in subsection 1; do not launch a new neural fit before validating the moderator. The current response allows the marginal effect of immigration to vary with commune mean age and year (immigration–age and immigration–year interactions). Education is absent, so an immigration–education interaction has not been fitted. Dedicated age/education subgroup estimates and inference have not been produced.
+- **Heterogeneity extension (completed 2026-11-30):** heterogeneous average marginal treatment effects by commune age, education and year are implemented, fitted for two education specifications, and bootstrapped (399 draws each). Read the section **Heterogeneity extension — session record (2026-11-30)** below and the memo `docs/memo_heterogeneity.md`. Headline: no age or education contrast survives the declared Holm correction, and the overall immigration effect is sensitive to how education enters the model. The roadmap section that follows the session record is retained as design rationale; its subsections 1–6 are now implemented, except the items listed there as outstanding.
 - **Decisions to retain:** full-panel average marginal derivatives as the primary target, with within-year 5th--95th percentile averages as sensitivity only; commune-year observations; eleven raw origin shares as instruments; flexible neural density and response; separate additive commune/year nuisance effects plus year inputs in the response; exact integrated second-stage loss; no explicit L2 penalty. The latest implemented specification supersedes earlier requests to put commune indicators inside the neural function. Use the current specification below, not the legacy notes, when extending it.
 - **Inputs outside Git:** the raw replication package and the external `adenc.sty` LaTeX style. Obtain the package using the instructions in root `requirements.txt`; confirm `rep_data/Replication/data/analysis/IV_panel.dta` exists. That root file is a data-download note, **not** a pip requirements file. Python dependencies are in `npiv/neural/requirements-neural.txt`. The committed PDF can be read without installing TeX or obtaining the style.
 - **Git hygiene and current scope:** run `git status --short --branch` before editing. The user explicitly requested removal of all other NPIV methods, including `results_series*`. Only `npiv/neural/` should remain under `npiv/`; do not restore kernel, forest, series, mixed-method comparison, or seed-experiment directories. Paper replication outside `npiv/` and reference papers are separate project materials. Keep `full_neural/` as the selected reference result and write future neural extensions separately.
@@ -23,7 +23,7 @@ Read `aux/NPIV.pdf`, this file's current-specification section, and the followin
 | `npiv/neural/full_neural/inference/time_inference.csv` and `time_endpoint_contrasts.csv` | Year curves and paired 2017-minus-2008 tests |
 | `npiv/neural/full_neural/validation.json` and `inference/validation.json` | Saved verification of the estimator and inference outputs |
 
-Outstanding substantive choices are annual versus 2008 baseline moderators and the harmonized education definition. Recommendations below are not already fitted choices. Audit the available data/dictionaries first; if the education mapping or intended target remains unresolved, explain the specific missing information before proceeding. Do not interpret a failure to reject zero as proof that immigration has no effect.
+The earlier open choices (annual versus 2008 baseline moderators, and the harmonized education definition) were resolved by the user and are recorded in the heterogeneity session record. For the extension, also read `npiv/neural/full_neural_heterogeneity/<spec>/results.json` and `<spec>/inference/heterogeneity_inference.csv`, `headline_contrasts.csv` and `joint_curve_tests.json`. Do not interpret a failure to reject zero as proof that immigration has no effect or that effects are homogeneous.
 
 ## Layout
 
@@ -33,6 +33,8 @@ Outstanding substantive choices are annual versus 2008 baseline moderators and t
 - `npiv/neural/full_neural/`: saved networks, diagnostics, derivatives and 399-draw inference. `bootstrap_full_neural.py` refits both neural stages under commune resampling with selected settings fixed.
 - `npiv/neural/verify_full_neural.py`: independent reconstruction of saved predictions, CV losses, derivatives and fixed effects; `full_neural/refactor_validation.json` records the historical cleanup audit (then-primary trimmed target). `verify_inference.py` verifies current full-panel and trimmed sensitivity inference.
 - `NPIV.tex` / `aux/NPIV.pdf`: preserved original exposition/template followed by the full neural memo. Edit memo prose in `npiv/neural/full_neural/memo_work/memo_body.tex` and regenerate with `npiv/neural/write_full_neural_memo.py`. The exact original exposition is stored separately in `memo_work/model_exposition.tex`, without archived superseded result sections.
+- `npiv/neural/heterogeneity/`: the heterogeneity extension (education crosswalk, named-feature wrapper, targets, point-fit runner, bootstrap). It imports the baseline modules unchanged and writes only to `npiv/neural/full_neural_heterogeneity/`. `npiv/neural/audit_heterogeneity_moderators.py` is the read-only moderator audit. See the heterogeneity session record.
+- `docs/memo_heterogeneity.md`: memo summarizing the heterogeneity results, interpretation and recommended diagnostics (Markdown; not yet integrated into `NPIV.tex`). `docs/memo_instruments_controls.md` is the separate data-construction and instruments memo.
 - `rep_scripts/replicate.py` and `rep_results/`: the original paper replication, outside the NPIV cleanup. `specifications.tex` records the paper's regression specifications.
 - Compile from the repository root with `latexmk -lualatex NPIV.tex`. The project `.latexmkrc` sends the PDF and all build intermediates to `aux/`; the final memo is `aux/NPIV.pdf`. Keep `NPIV.tex` in the root and do not restore a root PDF/build files. The template loads the external course style `../../../adenc.sty`.
 
@@ -105,17 +107,118 @@ Edit memo prose in `npiv/neural/full_neural/memo_work/memo_body.tex`; the genera
 
 **Refit only when intended:** `.venv/bin/python npiv/neural/run_full_neural.py --output npiv/neural/full_neural_rerun` fits the existing specification in a fresh directory. It reads `reference_design.json` for the original source hash/fold design and `reference_profiles/<outcome>.csv` for fixed time profiles. These are neural-only design inputs. `--reuse-density` can reuse compatible saved density checkpoints in the chosen output directory, but still retunes/refits the outcome stage and is not needed for the memo. A fresh directory alone does not add education to the feature construction.
 
-**Bootstrap only when intended:** `.venv/bin/python npiv/neural/bootstrap_full_neural.py --replicates 399 --workers 4` uses the existing baseline model and resumes its saved draws. For a new model, first change the source-directory handling as described in heterogeneity subsection 5. Its `--output` option changes only the inference destination, not the model being read. Never mix checkpoint draws after changing features, sample, tuning, or evaluation targets; use fresh directories and verify hashes. `memo_quadrature_check.py` performs additional numerical integration checks, not a new model selection. Existing completed results do not require rerunning fits or bootstrap for review.
+**Bootstrap only when intended:** `.venv/bin/python npiv/neural/bootstrap_full_neural.py --replicates 399 --workers 4` uses the existing baseline model and resumes its saved draws. It always reads `full_neural/`; for the education models use `npiv/neural/heterogeneity/bootstrap_heterogeneity.py`, which takes the model source as a parameter. Its `--output` option changes only the inference destination, not the model being read. Never mix checkpoint draws after changing features, sample, tuning, or evaluation targets; use fresh directories and verify hashes. `memo_quadrature_check.py` performs additional numerical integration checks, not a new model selection. Existing completed results do not require rerunning fits or bootstrap for review.
 
-## Heterogeneous average marginal treatment effects: age, education, and year
+## Heterogeneity extension — session record (2026-11-30)
+
+Implemented, fitted and bootstrapped for two specifications. Full results, interpretation and recommended diagnostics are in `docs/memo_heterogeneity.md`; this record is the operational summary. `full_neural/` was not modified.
+
+### Code
+
+- `npiv/neural/heterogeneity/education.py`: year-specific `nivel` crosswalk, codebook, and outcome-specific commune-year education moderators (`educ_sec`, `educ_sec_2008`, denominators, missingness).
+- `features.py`: `install(controls)` replaces the hard-coded positional functions at runtime (`panel.inputs`, `outcome_network.scaling` and `context`, `run_full_neural.continuous_inputs`) with versions driven by an ordered control list. The baseline files are imported unchanged, so their hashes are unchanged. `baseline_equivalence_check` confirms the replacements reproduce the originals exactly on `[age, male_share]`. `SPECS` defines the two specifications; `manifest` writes the named feature order. With one education input, the input counts are 24 (density with shares) / 13 (without shares) / 14 (response), as planned.
+- `targets.py`: target definitions on the original sample (`define`), the ordered target vector (`compute`, identical for point fit and bootstrap), support screens, scalar inference, simultaneous bands and flat-curve tests, and Holm adjustment.
+- `run_heterogeneity.py`: point fit. It reuses the baseline `tune_pipeline` and replaces `fit_final` with a version that omits the fixed three-coordinate time profiles and adds finite-difference derivative checks and target-consistency checks. It refuses to write inside `full_neural/` and verifies the source hash. `--check-only` builds and validates moderators, features and support without fitting. `--quick` uses tiny grids for smoke tests only; its output is not reportable.
+- `bootstrap_heterogeneity.py`: commune bootstrap with `--source` (model directory) and `--output`. It restores all saved grids and seeds from `results.json` in every worker, saves the full ordered target vector per draw, and records a compatibility hash so it refuses to resume from draws of a different fit. `--check-only` runs an identity refit (comparing densities, then targets) and one timed resample. `--summarize-only` rebuilds the inference tables from saved draws.
+- `npiv/neural/audit_heterogeneity_moderators.py`: read-only audit; outputs in `full_neural_heterogeneity/audit/`.
+
+### Moderators
+
+- **Education coding:** pooled Stata labels on `nivel` are valid only for 2015–2017. The 2008–2014 numbering was reconstructed by matching each old code's `curso`/`termino` profile to a 2015+ level (mapping and evidence in `CROSSWALK_PRE2015`). This is inferred, not confirmed against the INE dictionaries.
+- **Education measure:** share of eligible respondents aged 25+ with completed secondary or more. Tertiary counts as completed; secondary counts only with `termino == 1`. Codes 96 and 99 are missing, never zero. The uncertain old codes (1, 7, 8) do not affect this measure; mean years of schooling would and was not built. The share is aggregated over the same respondents as each outcome's cell means, and missing education never drops a respondent from the outcome sample.
+- **Validation:** the national share rises smoothly from about 0.555 (2008) to 0.66–0.67 (2017), with no 2015 break. 2014 is 3–4 points above trend, a survey-composition feature of that wave. `pc_19` cells in 2014 are small: the minimum is 11 valid respondents aged 25+, and all 12 cells with fewer than 30 are in 2014.
+- **Age:** annual mean respondent age is kept, as in the current fit. 47–57% of its variance is within commune, and its correlation with the 2008 value is 0.44–0.59, so roughly half of the within-commune variation is plausibly sampling noise.
+- **Unused alternative:** CASEN 2006 household-head `x_c06_years_educ` / `x_c06_esc` exist for all 101 communes (correlation 0.99). This is a pre-treatment baseline that needs no crosswalk.
+
+### Specifications (user decisions)
+
+| `--spec` | Role | Age | Education | Output |
+| --- | --- | --- | --- | --- |
+| `baseline_educ` | primary | annual mean | `educ_sec_2008`: 2008 share carried to all years | `full_neural_heterogeneity/baseline_educ/` |
+| `annual_educ` | secondary | annual mean | `educ_sec`: share in each commune-year | `full_neural_heterogeneity/annual_educ/` |
+
+Both specifications enter education in both stages: `Y_mt = alpha_m + b_t + g(A, age, male_share, educ, year) + u_mt`. Everything else equals the current specification: same grids, folds (seed 20261125), density seeds, outcome initializations, loss criteria and equal cell weights. Because age is annual in both, age comparisons are contemporaneous conditional moderation even in the primary specification. Annual education may itself respond to immigration.
+
+### Targets (fixed before any estimate was seen; `<outcome>/target_definitions.json`)
+
+- Full-panel and trimmed overall AMTE; observed-year averages; the common-profile year curve; and 2017 minus 2008 for both.
+- Age and education tercile groups. Baseline-constant moderators use terciles over the 101 communes; annual moderators use within-year terciles. Each has high-minus-low, trimmed versions and group-by-year averages.
+- Standardized curves at the moderator's 10/30/50/70/90th percentiles, with the 90th-minus-10th contrast.
+- Reference profiles must lie in every comparison bin's marginal 5–95% box and convex hull over all continuous coordinates. Year-curve profiles: 188/155/156 (primary) and 179/144/148 (secondary), against 300/266/261 in the current three-coordinate memo curve. These populations differ and should be reported side by side, not as replacements. Age-curve profiles are 517–560; education-curve profiles 469–515 (primary) and 403–431 (secondary). The annual-education support screen does not condition on year.
+- 112 targets per outcome. Group cutoffs, grids and profiles are held fixed in every draw.
+
+### Inference
+
+- 399 draws per outcome and specification, seed 20261127. The resampling design is the same as the baseline bootstrap: commune histories within original fold strata, both stages refitted, tuning fixed.
+- The two education specifications share seed and strata, so their draws are paired; check `commune_draws` before differencing. They are not paired with the `full_neural/` draws (seed 20261126).
+- P-values and intervals use the definitions already in this file. Additions are studentized-max simultaneous bands and flat-curve tests on curve-mean-centered points (`joint_curve_tests.json`). The declared Holm family is education high-minus-low, age high-minus-low and common-profile 2017-minus-2008, for each outcome (nine tests); everything else is unadjusted.
+- Outputs per specification are in `inference/`: `heterogeneity_inference.csv` (every target), `headline_contrasts.csv`, `joint_curve_tests.json`, `bootstrap_vectors_<outcome>.npz`, `bootstrap_draws.csv`, `identity_checks.json` and `draws/`.
+
+### Results (crime concerns / preventive behavior / victimization)
+
+| | Current fit | `baseline_educ` | `annual_educ` |
+| --- | --- | --- | --- |
+| Full-panel AMTE (SE), centered p | 0.884 (0.338) .055 / 1.132 (0.613) .088 / 0.980 (0.477) .078 | 0.381 (0.423) .43 / 0.245 (0.793) .79 / 0.033 (0.510) .97 | 0.728 (0.354) .11 / 1.170 (0.338) .01 / −0.087 (0.473) .88 |
+| Initialization range (not CI) | 0.73–1.02 / 0.86–1.38 / 0.83–1.23 | −0.05–0.73 / −0.34–0.79 / −0.34–0.40 | 0.42–0.93 / 1.06–1.32 / −0.46–0.26 |
+| Held-out MSE gain over FE-only | 0.197 / 0.346 / 0.287 | 0.144 / 0.197 / 0.129 | 0.147 / 0.516 / 0.197 |
+| Density gain from shares (folds improved, of 5) | 0.315 / 0.259 / 0.259 (4/4/4) | 0.320 / 0.373 / 0.373 (4/5/5) | 0.298 / 0.360 / 0.363 (4/5/5) |
+| 2017 − 2008, common profiles (p) | 0.253 (.028) / 1.303 (.005) / −0.023 (.81) | 0.145 (.065) / 1.218 (.018) / 0.037 (.70) | 0.181 (.053) / 0.065 (.81) / 0.047 (.53) |
+
+- **Age and education:** no contrast survives Holm in either specification; the minimum adjusted p is 0.48.
+  - Age contrasts are positive in both specifications (larger slopes in older communes), with unadjusted p between 0.06 and 0.55.
+  - Education contrasts are near zero or negative with baseline education (flat-curve p .64–.92) and positive with annual education (preventive-behavior curve contrast p = .065).
+- **Year:** the crime-concerns rise from 2008 to 2017 is the most stable pattern across all three fits. The preventive-behavior increase disappears with annual education. The primary preventive-behavior year curve dips sharply in 2014 (−0.83), which cannot come from the annual education swing.
+- **Interpretation:** the overall effect is sensitive to allowing education-specific trends. With baseline education, the slope is weakly pinned down: nearly equal training losses, sign-changing initializations. Competing explanations are set out in the memo (§4). Do not report the drop as established or the annual education pattern as a finding without the memo's §7 diagnostics.
+
+### Verification and environment
+
+- Analytic derivatives agree with finite differences to about 2–4e-10, and quadrature agrees with Hermite64 to about 1e-10. Feature equivalence checks pass, and the FE-only held-out MSE is identical to the current fit (same sample and folds).
+- Bootstrap identity refits pass for both specifications; in the smoke test, densities matched to 1e-15 and targets to 6e-10.
+- The partner's environment is Python 3.14.8, torch 2.15.0, numpy 2.5.5 (macOS; the recorded fit used 3.9.6 and torch 2.8.0). The current fit reproduces in it within 1e-6, checked with `.venv/bin/python npiv/neural/bootstrap_full_neural.py --check-only --output /tmp/baseline_identity`. `--output` keeps that check out of `full_neural/`.
+- Runtimes on the partner's MacBook Air: point fit about 16 minutes for three outcomes; bootstrap 13–15 minutes for 399 draws × 3 outcomes with four workers.
+- Pitfalls found and fixed:
+  - Bootstrap workers originally restored only the outcome initializations, so a `--quick` fit was refitted with the wrong density seeds. The fix restores every saved setting, and the identity check now compares densities before targets.
+  - `Delaunay.find_simplex` stalled intermittently in the support screen and was replaced by a convex-hull facet test.
+
+### Commands
+
+```sh
+.venv/bin/python npiv/neural/audit_heterogeneity_moderators.py
+.venv/bin/python npiv/neural/heterogeneity/run_heterogeneity.py --spec baseline_educ --check-only    # moderators, features, support
+.venv/bin/python npiv/neural/heterogeneity/run_heterogeneity.py --spec baseline_educ                 # point fit (or --spec annual_educ)
+.venv/bin/python npiv/neural/heterogeneity/bootstrap_heterogeneity.py --spec baseline_educ --check-only
+caffeinate -i .venv/bin/python npiv/neural/heterogeneity/bootstrap_heterogeneity.py --spec baseline_educ --replicates 399 --workers 4
+.venv/bin/python npiv/neural/heterogeneity/bootstrap_heterogeneity.py --spec baseline_educ --summarize-only --replicates 399
+```
+
+Smoke tests use `--outcomes pc_19 --quick`, writing to `<spec>_quick/`, followed by the bootstrap `--check-only` with `--source` pointing at that directory. Delete `full_neural_heterogeneity/baseline_educ_quick/` before committing.
+
+### Outstanding
+
+- The memo's §7 diagnostics, none yet run:
+  - paired comparison of the two education specifications from saved draws;
+  - a paired comparison with the current fit, which needs a `--seed` option and one rerun at 20261126;
+  - education versus the shares and their year interactions;
+  - cell-level slope comparison across the three fits;
+  - 20-initialization refit of the primary specification;
+  - CASEN 2006 education as the baseline moderator;
+  - whether annual education responds to immigration;
+  - annual-education support by year;
+  - 2014 sensitivity.
+- Confirm the crosswalk against the INE 2008–2014 dictionaries.
+- Extend `verify_full_neural.py` (or add a dedicated verifier) for the new fits.
+- Integrate the results into `NPIV.tex` through a separate generator that leaves the existing exposition and template untouched.
+- Review `git status` and `git diff --check`; commit code, `docs/memo_heterogeneity.md` and intended results only, keeping `rep_data/` and the quick directory out.
+
+## Heterogeneous average marginal treatment effects: age, education, and year (design roadmap)
 
 **Meaning of heterogeneity:** immigration is the treatment throughout. Age and education are commune characteristics that may moderate its effect. The target is the immigration derivative `partial g(A, age, educ, male_share, t) / partial A`, averaged at different age or education values or within prespecified groups. These comparisons concern immigration–age and immigration–education interactions, with immigration–year interactions for time heterogeneity; they do not estimate the causal effects of changing age or education. A joint nonlinear network can represent these interactions without explicit linear product terms.
 
-This section is the requested implementation roadmap. The education extension and age/education subgroup inference have **not** been fitted in this session. Preserve `full_neural/` as the reference result; write the extension to a new `npiv/neural/full_neural_heterogeneity/` directory.
+This section is the original implementation roadmap, retained as design rationale. It has been implemented as recorded in the session record above; where the two differ, the session record describes what was actually done. `full_neural/` remains the reference result, and the extension lives in `npiv/neural/full_neural_heterogeneity/`.
 
 ### Exposition: how heterogeneous immigration effects are computed
 
-Use this explanation when briefing the project partner. Distinguish the fitted response, the derivative of that response, and the population over which derivatives are averaged. The year results already exist; the age and education extensions below must not be described as completed analyses.
+Use this explanation when briefing the project partner. Distinguish the fitted response, the derivative of that response, and the population over which derivatives are averaged. The age and education extensions have since been fitted; use the session record above for what was actually done and found.
 
 #### What varies, and what remains the treatment
 
@@ -169,9 +272,9 @@ The memo currently provides pointwise year bands and the paired 2017-minus-2008 
 | --- | --- |
 | Immigration derivative at each observed commune-year | Estimated and saved for all three outcomes |
 | Full-panel average and trimmed sensitivity average | Reported with separate bootstrap inference |
-| Immigration–year heterogeneity at fixed common profiles | Reported with pointwise bootstrap bands and an endpoint contrast |
-| Immigration–age heterogeneity | Allowed by the current response; dedicated age curves/groups and their inference have not been produced |
-| Immigration–education heterogeneity | Not fitted; requires validated education data, expansion of both stages and new target-specific bootstrap calculations |
+| Immigration–year heterogeneity at fixed common profiles | Current fit: pointwise bands and endpoint contrast. Education fits: also observed-year averages, simultaneous bands and flat-curve tests |
+| Immigration–age heterogeneity | Groups, standardized curves and paired-contrast inference produced in both education fits (`full_neural_heterogeneity/`); none survives Holm |
+| Immigration–education heterogeneity | Fitted with the inferred-crosswalk education share in both stages, baseline and annual specifications, with 399-draw inference; none survives Holm; results differ in sign between specifications |
 
 The short explanation to give the partner is: "We fit an IV response function, calculate its immigration slope at a specified profile, and average those slopes over a clearly defined set of profiles. We then compare the averages across age, education or year, using paired commune-bootstrap calculations to assess uncertainty in the differences."
 

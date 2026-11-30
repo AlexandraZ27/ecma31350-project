@@ -1,0 +1,51 @@
+{
+  "nivel": {
+    "variable_label": "R6: Nivel más alto alcanzado",
+    "value_label_set": "labels9",
+    "values": {
+      "0": "Nunca asistió",
+      "1": "Sala cuna / Jardín infantil",
+      "2": "Prekinder/Kinder",
+      "3": "Básica",
+      "4": "Primaria o Preparatoria",
+      "5": "Media científico-humanista",
+      "6": "Humanidades (sistema antiguo)",
+      "7": "Media Técnico Profesional",
+      "8": "Técnica Comercial, Industrial o Normalista (sistema antiguo)",
+      "9": "Técnico de Nivel Superior",
+      "10": "Profesional",
+      "11": "Postítulo",
+      "12": "Magíster",
+      "13": "Doctorado/Postdoctorado",
+      "90": "Educación diferencial",
+      "96": "Sin dato",
+      "99": "Nivel Ignorado"
+    }
+  },
+  "curso": {
+    "variable_label": "R5: Último curso aprobado",
+    "value_label_set": "labels8",
+    "values": {
+      "0": "Nunca asistió/ Cursando 1° básico/Cursando Sala Cuna/ Cursando Pre Kínder y kinder/Cursando Educación Diferencial",
+      "1": "Primer año",
+      "2": "Segundo año",
+      "3": "Tercer año",
+      "4": "Cuarto año",
+      "5": "Quinto año",
+      "6": "Sexto año",
+      "7": "Séptimo año",
+      "8": "Octavo año",
+      "9": "Curso ignorado",
+      "96": "Sin dato"
+    }
+  },
+  "termino": {
+    "variable_label": "R7: ¿Completó el nivel educacional anteriormente declarado?",
+    "value_label_set": "labels10",
+    "values": {
+      "1": "Si",
+      "2": "No",
+      "96": "Sin dato"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "measure": "share of eligible respondents aged 25+ with completed secondary or more",
+  "crosswalk_source": "inferred from curso/termino profiles in the moderator audit; confirm with INE dictionaries",
+  "missing_codes": [
+    96,
+    99
+  ],
+  "outcomes": {
+    "pc_19": {
+      "cells": 1010,
+      "communes": 101,
+      "min_valid_per_cell": 11,
+      "cells_under_30_valid": 12,
+      "total_missing_age_plus": 199,
+      "national_share_by_year": {
+        "2008": 0.55754,
+        "2009": 0.58954,
+        "2010": 0.61129,
+        "2011": 0.58834,
+        "2012": 0.6086,
+        "2013": 0.6285,
+        "2014": 0.66833,
+        "2015": 0.63006,
+        "2016": 0.65878,
+        "2017": 0.67347
+      },
+      "largest_year_to_year_change": 0.039826565880288656,
+      "year_of_largest_change": 2014,
+      "change_2014_to_2015": -0.038267070202980036
+    },
+    "pc_20": {
+      "cells": 1010,
+      "communes": 101,
+      "min_valid_per_cell": 37,
+      "cells_under_30_valid": 0,
+      "total_missing_age_plus": 320,
+      "national_share_by_year": {
+        "2008": 0.55454,
+        "2009": 0.58584,
+        "2010": 0.59884,
+        "2011": 0.57791,
+        "2012": 0.59695,
+        "2013": 0.61816,
+        "2014": 0.64916,
+        "2015": 0.61847,
+        "2016": 0.63974,
+        "2017": 0.65599
+      },
+      "largest_year_to_year_change": 0.031302248179449266,
+      "year_of_largest_change": 2009,
+      "change_2014_to_2015": -0.0306905410680407
+    },
+    "vict_agreg": {
+      "cells": 1010,
+      "communes": 101,
+      "min_valid_per_cell": 37,
+      "cells_under_30_valid": 0,
+      "total_missing_age_plus": 327,
+      "national_share_by_year": {
+        "2008": 0.55552,
+        "2009": 0.58625,
+        "2010": 0.59929,
+        "2011": 0.57874,
+        "2012": 0.59805,
+        "2013": 0.6192,
+        "2014": 0.64954,
+        "2015": 0.61905,
+        "2016": 0.64011,
+        "2017": 0.65612
+      },
+      "largest_year_to_year_change": 0.0307228613561894,
+      "year_of_largest_change": 2009,
+      "change_2014_to_2015": -0.030493452366030738
+    }
+  }
+}

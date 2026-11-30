@@ -1,0 +1,425 @@
+{
+  "checks": {
+    "baseline_numerical_self_checks": {
+      "MDN_log_loss_matches_torch_distribution": true,
+      "numpy_and_torch_density_agree": true,
+      "quadrature_recovers_mixture_moments": true,
+      "numpy_and_torch_integrated_predictions_agree": true,
+      "integration_does_not_use_observed_target_treatment": true,
+      "integrated_gradient_matches_finite_difference": true,
+      "grouped_integration_preserves_row_order_and_predictions": true
+    },
+    "pc_19_feature_equivalence": {
+      "generic_feature_functions_match_baseline_originals": true
+    },
+    "pc_20_feature_equivalence": {
+      "generic_feature_functions_match_baseline_originals": true
+    },
+    "vict_agreg_feature_equivalence": {
+      "generic_feature_functions_match_baseline_originals": true
+    }
+  },
+  "outcomes": {
+    "pc_19": {
+      "data": {
+        "file_rows": 244115,
+        "eligible_respondents": 180039,
+        "cells": 1010,
+        "communes": 101,
+        "years": [
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017
+        ],
+        "min_cell_count": 17,
+        "max_cell_count": 761,
+        "instrument_mode": "raw_shares",
+        "countries": [
+          "hai",
+          "per",
+          "col",
+          "ven",
+          "bol",
+          "arg",
+          "ecu",
+          "eeuu",
+          "esp",
+          "chi",
+          "bra"
+        ],
+        "components_sum_max_error": 2.8198708434956643e-06,
+        "shares_constant_within_commune": true,
+        "shocks_nonzero_and_common_within_year": true,
+        "education_min_valid_per_cell": 11
+      },
+      "feature_manifest": {
+        "controls": [
+          "age",
+          "male_share",
+          "educ_sec"
+        ],
+        "response_inputs": [
+          "A",
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "density_inputs_with_shares": [
+          "share2008_hai",
+          "share2008_per",
+          "share2008_col",
+          "share2008_ven",
+          "share2008_bol",
+          "share2008_arg",
+          "share2008_ecu",
+          "share2008_eeuu",
+          "share2008_esp",
+          "share2008_chi",
+          "share2008_bra",
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "density_inputs_without_shares": [
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "counts": {
+          "response": 14,
+          "density_with_shares": 24,
+          "density_without_shares": 13
+        },
+        "derivative_with_respect_to": "A = lnrate_stock_imm = log(1 + immigrants per 10,000), original units",
+        "sha256": "687bb43dd4d0d81352460f12759b7457f963a59ca9897e7b21ac67122689428e"
+      }
+    },
+    "pc_20": {
+      "data": {
+        "file_rows": 244115,
+        "eligible_respondents": 243096,
+        "cells": 1010,
+        "communes": 101,
+        "years": [
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017
+        ],
+        "min_cell_count": 49,
+        "max_cell_count": 1013,
+        "instrument_mode": "raw_shares",
+        "countries": [
+          "hai",
+          "per",
+          "col",
+          "ven",
+          "bol",
+          "arg",
+          "ecu",
+          "eeuu",
+          "esp",
+          "chi",
+          "bra"
+        ],
+        "components_sum_max_error": 2.8198708434956643e-06,
+        "shares_constant_within_commune": true,
+        "shocks_nonzero_and_common_within_year": true,
+        "education_min_valid_per_cell": 37
+      },
+      "feature_manifest": {
+        "controls": [
+          "age",
+          "male_share",
+          "educ_sec"
+        ],
+        "response_inputs": [
+          "A",
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "density_inputs_with_shares": [
+          "share2008_hai",
+          "share2008_per",
+          "share2008_col",
+          "share2008_ven",
+          "share2008_bol",
+          "share2008_arg",
+          "share2008_ecu",
+          "share2008_eeuu",
+          "share2008_esp",
+          "share2008_chi",
+          "share2008_bra",
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "density_inputs_without_shares": [
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "counts": {
+          "response": 14,
+          "density_with_shares": 24,
+          "density_without_shares": 13
+        },
+        "derivative_with_respect_to": "A = lnrate_stock_imm = log(1 + immigrants per 10,000), original units",
+        "sha256": "687bb43dd4d0d81352460f12759b7457f963a59ca9897e7b21ac67122689428e"
+      }
+    },
+    "vict_agreg": {
+      "data": {
+        "file_rows": 244115,
+        "eligible_respondents": 244115,
+        "cells": 1010,
+        "communes": 101,
+        "years": [
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017
+        ],
+        "min_cell_count": 50,
+        "max_cell_count": 1013,
+        "instrument_mode": "raw_shares",
+        "countries": [
+          "hai",
+          "per",
+          "col",
+          "ven",
+          "bol",
+          "arg",
+          "ecu",
+          "eeuu",
+          "esp",
+          "chi",
+          "bra"
+        ],
+        "components_sum_max_error": 2.8198708434956643e-06,
+        "shares_constant_within_commune": true,
+        "shocks_nonzero_and_common_within_year": true,
+        "education_min_valid_per_cell": 37
+      },
+      "feature_manifest": {
+        "controls": [
+          "age",
+          "male_share",
+          "educ_sec"
+        ],
+        "response_inputs": [
+          "A",
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "density_inputs_with_shares": [
+          "share2008_hai",
+          "share2008_per",
+          "share2008_col",
+          "share2008_ven",
+          "share2008_bol",
+          "share2008_arg",
+          "share2008_ecu",
+          "share2008_eeuu",
+          "share2008_esp",
+          "share2008_chi",
+          "share2008_bra",
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "density_inputs_without_shares": [
+          "age",
+          "male_share",
+          "educ_sec",
+          "year_2008",
+          "year_2009",
+          "year_2010",
+          "year_2011",
+          "year_2012",
+          "year_2013",
+          "year_2014",
+          "year_2015",
+          "year_2016",
+          "year_2017"
+        ],
+        "counts": {
+          "response": 14,
+          "density_with_shares": 24,
+          "density_without_shares": 13
+        },
+        "derivative_with_respect_to": "A = lnrate_stock_imm = log(1 + immigrants per 10,000), original units",
+        "sha256": "687bb43dd4d0d81352460f12759b7457f963a59ca9897e7b21ac67122689428e"
+      }
+    }
+  },
+  "education_audit": {
+    "pc_19": {
+      "cells": 1010,
+      "communes": 101,
+      "min_valid_per_cell": 11,
+      "cells_under_30_valid": 12,
+      "total_missing_age_plus": 199,
+      "national_share_by_year": {
+        "2008": 0.55754,
+        "2009": 0.58954,
+        "2010": 0.61129,
+        "2011": 0.58834,
+        "2012": 0.6086,
+        "2013": 0.6285,
+        "2014": 0.66833,
+        "2015": 0.63006,
+        "2016": 0.65878,
+        "2017": 0.67347
+      },
+      "largest_year_to_year_change": 0.039826565880288656,
+      "year_of_largest_change": 2014,
+      "change_2014_to_2015": -0.038267070202980036
+    },
+    "pc_20": {
+      "cells": 1010,
+      "communes": 101,
+      "min_valid_per_cell": 37,
+      "cells_under_30_valid": 0,
+      "total_missing_age_plus": 320,
+      "national_share_by_year": {
+        "2008": 0.55454,
+        "2009": 0.58584,
+        "2010": 0.59884,
+        "2011": 0.57791,
+        "2012": 0.59695,
+        "2013": 0.61816,
+        "2014": 0.64916,
+        "2015": 0.61847,
+        "2016": 0.63974,
+        "2017": 0.65599
+      },
+      "largest_year_to_year_change": 0.031302248179449266,
+      "year_of_largest_change": 2009,
+      "change_2014_to_2015": -0.0306905410680407
+    },
+    "vict_agreg": {
+      "cells": 1010,
+      "communes": 101,
+      "min_valid_per_cell": 37,
+      "cells_under_30_valid": 0,
+      "total_missing_age_plus": 327,
+      "national_share_by_year": {
+        "2008": 0.55552,
+        "2009": 0.58625,
+        "2010": 0.59929,
+        "2011": 0.57874,
+        "2012": 0.59805,
+        "2013": 0.6192,
+        "2014": 0.64954,
+        "2015": 0.61905,
+        "2016": 0.64011,
+        "2017": 0.65612
+      },
+      "largest_year_to_year_change": 0.0307228613561894,
+      "year_of_largest_change": 2009,
+      "change_2014_to_2015": -0.030493452366030738
+    }
+  }
+}

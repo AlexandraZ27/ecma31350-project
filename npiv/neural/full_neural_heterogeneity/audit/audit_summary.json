@@ -1,0 +1,71 @@
+{
+  "source_sha256": "c25801db03634d76a533d9f379a86e405c3d3f87e8191c3b6cd6f5d73348271a",
+  "respondent_rows": 244115,
+  "min_age_for_attainment": 25,
+  "pooled_kinder_label_codes": [
+    2
+  ],
+  "pooled_kinder_label_share_by_year": {
+    "2008": 0.2404,
+    "2009": 0.22,
+    "2010": 0.2161,
+    "2011": 0.2283,
+    "2012": 0.2246,
+    "2013": 0.2094,
+    "2014": 0.1925,
+    "2015": 0.0,
+    "2016": 0.0,
+    "2017": 0.0
+  },
+  "outcome_cells": {
+    "pc_19": 1010,
+    "pc_20": 1010,
+    "vict_agreg": 1010
+  },
+  "min_respondents_age_plus_per_cell": {
+    "pc_19": 11,
+    "pc_20": 37,
+    "vict_agreg": 37
+  },
+  "casen06": {
+    "available": true,
+    "sample_communes": 101,
+    "matched": 101,
+    "unmatched_codes": [],
+    "describe": {
+      "esc": {
+        "count": 101.0,
+        "mean": 9.5648,
+        "std": 1.6652,
+        "min": 6.2506,
+        "25%": 8.4089,
+        "50%": 9.3603,
+        "75%": 10.3143,
+        "max": 16.0858
+      },
+      "years_educ": {
+        "count": 101.0,
+        "mean": 10.0536,
+        "std": 1.3597,
+        "min": 7.2074,
+        "25%": 9.1675,
+        "50%": 9.9483,
+        "75%": 10.714,
+        "max": 15.0829
+      },
+      "age": {
+        "count": 101.0,
+        "mean": 51.3606,
+        "std": 2.6185,
+        "min": 40.9337,
+        "25%": 50.092,
+        "50%": 51.7885,
+        "75%": 53.1555,
+        "max": 56.7922
+      }
+    },
+    "corr_esc_years_educ": 0.9945218322844552,
+    "corr_casen06_age_vs_enusc2008_age_pc19": 0.4416442494209377
+  },
+  "note": "Audit only. Pooled value labels are reported for comparison and must not be used as a cross-year crosswalk without the year-specific ENUSC dictionaries."
+}

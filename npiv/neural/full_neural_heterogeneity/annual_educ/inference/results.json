@@ -1,0 +1,21 @@
+{
+  "method": "commune pairs bootstrap within original fold strata; both expanded stages refitted",
+  "replicates": 399,
+  "seed": 20261127,
+  "compatibility_sha256": "7023e100dbdcdf0d999665d9ccaa5695a4b4fb3193093400096c020fbc2aa747",
+  "compatibility_parts": {
+    "results": "61d5c6267d2a3db4c5984116dfbc998b6ac9e4462a256a9a6c1c72eff260911e",
+    "boot_seed": 20261127,
+    "runner": "cddcf1d3f8bdeba21d932eee6144f53c9fd72d3dddf5517ecaf05d9a96c41c08",
+    "targets": "ba7d99544312cb190af75a90a00c2382fedca036688b48bccffff652f87162b5",
+    "features": "c6f5133efa0feb7fbd22b1012604d1e7a243e20e30683a89c42f76cca40e8253",
+    "pc_19_definitions": "42dc3be2c861d3f3803af5427bedcbb1697888e5de40be24300b175ee59c0049",
+    "pc_20_definitions": "f6de79c28ed854ad5be029457cc67faf8546c55104de30399d2f37c7266b8b4b",
+    "vict_agreg_definitions": "0aca502f8a47b1651d4cbce319b81a281574aa02bb7558486d7db5052fca9655"
+  },
+  "held_fixed": "architectures, mixture counts, stopping steps, initialization seeds, fold strata, group cutoffs, curve grids, reference profiles (fixed evaluation targets)",
+  "p_value": "centered bootstrap, (1 + #|e_b| >= |theta|)/(B+1); symmetric CI from the ceil(.95(B+1)) absolute error",
+  "joint_tests": "studentized max simultaneous bands; flat-curve omnibus test on curve-mean-centered points",
+  "multiplicity": "Holm across the declared headline family: educ high-minus-low, age high-minus-low and common-profile 2017-minus-2008, for every outcome; all other p-values unadjusted",
+  "limitations": "conditional on selection; no theorem for early-stopped neural NPIV derivatives; no weak-IV robustness; communes independent conditional on common time shocks"
+}
