@@ -1,0 +1,37 @@
+% Standalone wrapper for previewing the triple-selection section.
+% In the main paper, just \input{triple_selection_section} and add the
+% .bib entries; this file is only for compiling the section on its own.
+% Compile from the repository root (the PDF goes to aux/ via .latexmkrc):
+%   latexmk -lualatex triple_selection_standalone.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+%\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{setspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\onehalfspacing
+
+\title{Heterogeneous Effects of Immigration on Crime Perceptions\\[4pt]
+\large Section draft: High-Dimensional IV via Triple Selection}
+\author{Oscar Barnes \and Alex Zhao \and Alexandra Zhou \and Yuao Zhou}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\input{triple_selection_section}
+
+\bibliographystyle{plainnat}
+\bibliography{triple_selection_refs}
+
+\end{document}
