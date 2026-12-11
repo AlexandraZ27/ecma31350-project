@@ -1,0 +1,60 @@
+Control pool: 98 candidates; dropped 15 missing for > 15%; mean-imputed 36; 83 used.
+  dropped: x_pre03_del_problema3, x_pre03_del_calvida3, x_pre03_del_inseg5, x_pre03_del_vict, x_pre03_del_tend_barrio, x_pre03_del_tend_com, x_pre03_del_tend_pais, x_pre03_del_arma, x_pre03_vict_hurto, x_pre03_vict_robosorpr, x_pre03_vict_robovehi, x_pre03_vict_roboviv, x_pre03_vict_lesiones, x_pre03_vict_roboviolent, x_pre03_vict_agreg
+  imputed: x_c03_hombre, x_c03_age, x_c03_ypc, x_c00_hombre, x_c00_age, x_c00_ypc, x_pre05_del_problema3, x_pre05_del_calvida3, x_pre05_del_inseg5, x_pre05_del_vict, x_pre05_del_tend_barrio, x_pre05_del_tend_com, x_pre05_del_tend_pais, x_pre05_del_arma, x_pre05_vict_hurto, x_pre05_vict_robosorpr, x_pre05_vict_robovehi, x_pre05_vict_roboviv, x_pre05_vict_lesiones, x_pre05_vict_roboviolent, x_pre05_vict_agreg, x_pre06_del_problema3, x_pre06_del_calvida3, x_pre06_del_inseg5, x_pre06_del_vict, x_pre06_del_tend_barrio, x_pre06_del_tend_com, x_pre06_del_tend_pais, x_pre06_del_arma, x_pre06_vict_hurto, x_pre06_vict_robosorpr, x_pre06_vict_robovehi, x_pre06_vict_roboviv, x_pre06_vict_lesiones, x_pre06_vict_roboviolent, x_pre06_vict_agreg
+
+AMSE first-stage choice (Ma, Navjeevan & Salahub 2026), N = 101
+Candidates: bartik (lambda = 0); paper11 (lambda = 0 and grid); primary, broad (grid). Grid: kappa x BCCH plug-in, kappa = 2^a, a = -6..2 by 0.5 (17 values). KKT tolerance 0.001 x lambda.
+
+=== Controls: paper ===
+outcome              q   selected   kappa   d  IV-LASSO    (SE) | BCCH-primary    (SE)   d |   pilot rho_hat   alt pilot sel.
+del_problema3        3    paper11   0.354   4      9.33 ( 4.03) |        11.67 ( 4.77)   2 |   18.61   -0.73     primary@0.25
+del_afecta3          3    paper11   0.354   4     10.27 ( 4.81) |        14.26 ( 5.43)   2 |   14.94   -0.50 paper11@0.353553
+del_calvida3         3    paper11   0.354   4     12.34 ( 4.36) |        16.40 ( 5.01)   2 |   16.07   -0.46 paper11@0.353553
+del_inseg5           3      broad  0.0442  42      7.40 ( 2.14) |         7.61 ( 4.07)   2 |    4.79    0.18  broad@0.0441942
+del_vict             3    primary    0.25  14     11.86 ( 3.39) |        16.20 ( 5.40)   2 |   16.91   -0.51     primary@0.25
+pc_19                3    paper11   0.354   4     10.26 ( 3.36) |        12.57 ( 3.93)   2 |   13.58   -0.53 paper11@0.353553
+del_tend_barrio      3      broad  0.0884  35     10.63 ( 2.75) |        12.86 ( 5.66)   2 |   13.44   -0.29  broad@0.0441942
+del_tend_com         3      broad  0.0156  56      6.96 ( 2.51) |         6.67 ( 5.54)   2 |    8.74   -0.19   broad@0.015625
+del_tend_pais        3      broad  0.0442  42      3.05 ( 1.34) |        -0.22 ( 2.67)   2 |    1.71    0.16    primary@0.125
+Index_Vivienda       3    paper11   0.354   4      6.83 ( 2.64) |         7.08 ( 2.94)   2 |   10.03   -0.63     primary@0.25
+Index_Vecinos        3    paper11   0.354   4      7.41 ( 2.04) |         8.82 ( 2.42)   2 |   12.44   -0.88 paper11@0.353553
+del_arma             3      broad  0.0442  42      0.55 ( 0.79) |        -0.50 ( 1.16)   2 |    0.92   -0.18  broad@0.0883883
+pc_20                3    paper11   0.354   4      7.18 ( 2.17) |         7.97 ( 2.48)   2 |   11.44   -0.82 paper11@0.353553
+vict_hurto           3      broad  0.0156  56      0.78 ( 1.13) |         0.32 ( 2.14)   2 |    0.32    0.16   broad@0.015625
+vict_robosorpr       3      broad  0.0442  42      0.15 ( 0.73) |        -1.04 ( 1.41)   2 |   -0.60    0.18  broad@0.0441942
+vict_robovehi        3    paper11   0.354   4     -0.21 ( 0.44) |         0.04 ( 0.46)   2 |   -0.95    0.59  broad@0.0441942
+vict_roboviv         3      broad  0.0884  35      2.05 ( 0.61) |         2.98 ( 0.94)   2 |    1.13    0.30  broad@0.0883883
+vict_lesiones        3    primary    0.25  14      0.44 ( 0.76) |         1.97 ( 0.95)   2 |    1.87   -0.55 paper11@0.353553
+vict_roboviolent     3    primary    0.25  14      1.19 ( 0.71) |         2.07 ( 1.20)   2 |    3.09   -0.53     primary@0.25
+vict_agreg           3      broad  0.0156  56      3.11 ( 1.68) |         5.58 ( 2.90)   2 |    3.50   -0.09  broad@0.0883883
+
+=== Controls: main ===
+outcome              q   selected   kappa   d  IV-LASSO    (SE) | BCCH-primary    (SE)   d |   pilot rho_hat   alt pilot sel.
+del_problema3       11    paper11   0.125   8      7.21 ( 2.68) |         9.00 ( 3.63)   1 |   12.83   -0.81    paper11@0.125
+del_afecta3         12    paper11  0.0156  10      7.27 ( 3.21) |         6.76 ( 3.79)   1 |   11.43   -0.60    primary@0.125
+del_calvida3        10    primary   0.177  14      9.51 ( 3.66) |         6.85 ( 6.99)   1 |    9.89   -0.27    broad@0.03125
+del_inseg5          11    paper11  0.0442   9     -0.62 ( 2.87) |          nan (  nan)   0 |  -10.68    0.60 paper11@0.0441942
+del_vict            11    primary   0.177  14     11.18 ( 5.18) |        15.67 ( 7.30)   1 |   13.98   -0.30 primary@0.176777
+pc_19               10    primary   0.177  14      5.54 ( 2.22) |         7.16 ( 4.00)   1 |    7.21   -0.34 primary@0.176777
+del_tend_barrio     11    paper11  0.0312   9     16.79 ( 5.81) |        17.05 ( 7.11)   1 |   23.65   -0.61     primary@0.25
+del_tend_com        12      broad  0.0221  50      4.15 ( 2.84) |        -1.96 ( 5.71)   1 |    8.37   -0.19 primary@0.353553
+del_tend_pais       10      broad  0.0625  41      2.94 ( 1.86) |         1.89 ( 4.91)   1 |    4.91   -0.28   broad@0.015625
+Index_Vivienda      13    paper11  0.0312   9      6.57 ( 2.77) |          nan (  nan)   0 |    8.10   -0.67  paper11@0.03125
+Index_Vecinos       13    paper11  0.0221   9      4.23 ( 2.14) |         3.43 ( 2.31)   1 |    8.97   -0.79     primary@0.25
+del_arma            12    primary   0.177  14     -0.59 ( 0.69) |        -1.45 ( 1.20)   1 |   -2.43    0.56 primary@0.176777
+pc_20               15    paper11  0.0156   9      5.62 ( 2.27) |          nan (  nan)   0 |   12.14   -0.92 paper11@0.015625
+vict_hurto          10      broad  0.0156  57     -0.44 ( 0.85) |         0.76 ( 2.53)   1 |   -0.04   -0.05     broad@0.0625
+vict_robosorpr      11    paper11  0.0221   9      2.05 ( 0.92) |         3.72 ( 1.68)   1 |    4.07   -0.73 paper11@0.0220971
+vict_robovehi       11    primary   0.177  14      0.15 ( 0.22) |         0.01 ( 0.43)   1 |   -0.19    0.23  broad@0.0220971
+vict_roboviv        12    paper11  0.0312   9     -0.20 ( 1.28) |        -2.57 ( 1.72)   1 |   -4.48    0.70  paper11@0.03125
+vict_lesiones       11    paper11  0.0442   9     -0.78 ( 0.45) |         0.56 ( 1.00)   1 |    1.00   -0.55 paper11@0.0441942
+vict_roboviolent    11    paper11  0.0156   9      2.61 ( 1.37) |          nan (  nan)   0 |   11.35   -0.97 paper11@0.015625
+vict_agreg          11    primary   0.177  14      2.33 ( 1.90) |         5.44 ( 4.42)   1 |    4.38   -0.35 primary@0.176777
+
+=== Summary ===
+Controls paper: selected dictionary counts {'broad': 9, 'paper11': 8, 'primary': 3}; median d 14 (range 4-56); kappa among penalized choices: [0.016, 0.044, 0.088, 0.25, 0.354]
+  alternative pilot (BCCH-primary IV-LASSO) gives the same choice for 60% of outcomes; max-h pilot: median |sig_ev| 0.038 vs 0.381 with the Bartik pilot
+Controls main: selected dictionary counts {'paper11': 11, 'primary': 6, 'broad': 3}; median d 10 (range 8-57); kappa among penalized choices: [0.016, 0.022, 0.031, 0.044, 0.062, 0.125, 0.177]
+  alternative pilot (BCCH-primary IV-LASSO) gives the same choice for 60% of outcomes; max-h pilot: median |sig_ev| 0.048 vs 0.530 with the Bartik pilot
+Numerical checks: max KKT violation among retained candidates 1.11e-10 (x lambda); candidates dropped for KKT violations: 0; max |h - (||g||^2/n + lam||pi||_1)| = 4.59e-14
+Notes: IV-LASSO uses the Lasso-fitted first stage as a single instrument; SEs are HC0 treating it as fixed. BCCH-primary is the same estimator at the plug-in penalty on the 35 primary shares. Pilot: Bartik 2SLS with the same controls. rho_hat: implied corr(eps, v) at the selected candidate. 'alt pilot sel.': choice when the pilot is BCCH-primary IV-LASSO.
