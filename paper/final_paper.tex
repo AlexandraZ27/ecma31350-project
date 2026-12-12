@@ -45,7 +45,7 @@
 \section{Introduction}
 
 % Original outline prompt, retained verbatim.
-We estimate the causal effect of immigration on crime perceptions in Chile and examine whether it varies across communes and over time. Using data for 101 municipalities from 2008--2017, we apply neural nonparametric instrumental variables (NPIV) to a commune-year panel and triple-selection Lasso IV to changes between 2008 and 2017. Lasso IV finds a significant positive effect on crime concerns and NPIV finds one on preventive behavior, while neither main specification detects a total-victimization effect at the 5\% level and NPIV provides no robust evidence of heterogeneity.
+We estimate the causal effect of immigration on crime perceptions in Chile and examine whether it varies across communes and over time. Using data for 101 municipalities from 2008 to 2017, we apply neural nonparametric instrumental variables (NPIV) to a commune-year panel and triple-selection Lasso IV to changes between 2008 and 2017. Lasso IV finds a significant positive effect on crime concerns and NPIV finds one on preventive behavior, while neither main specification detects a total-victimization effect at the 5\% level and NPIV provides no robust evidence of heterogeneity.
 
 % BEGIN SOURCE block-01: paper/background_section_compact.tex
 \label{sec:intro}
@@ -60,9 +60,9 @@ We address these limitations with two extensions. In the paper's cross-section o
 
 The two extensions support different parts of the original findings. Triple-selection Lasso IV retains a significant effect on crime concerns but weaker evidence for preventive behavior, whereas the full-panel NPIV estimates yield a significant overall effect only on preventive behavior; neither main specification detects an effect on total victimization at the 5\% level. The nine NPIV age-group, education-group, and time contrasts are insignificant after the Holm correction, and no flat-curve test rejects constant slopes at the 5\% level.
 
-These results leave substantial uncertainty about how immigration effects differ across communes and over time. Instrument validity, weak identification, the small sample, specification sensitivity, and contemporaneous covariates in the NPIV panel limit the strength of the causal conclusions.
+% These results leave substantial uncertainty about how immigration effects differ across communes and over time. Instrument validity, weak identification, the small sample, specification sensitivity, and contemporaneous covariates in the NPIV panel limit the strength of the causal conclusions.
 
-Sections~\ref{sec:lit}--\ref{sec:design} review the literature, describe our data, and set out the original design; Sections~\ref{sec:npiv} and~\ref{sec:ts} present our two analyses, and Section~\ref{sec:conclusion} concludes.
+We structure the remainder of the paper as follows. Sections~\ref{sec:lit}--\ref{sec:design} review the literature, describe our data, and set out the original design; Sections~\ref{sec:npiv} and~\ref{sec:ts} present our two analyses, and Section~\ref{sec:conclusion} concludes.
 
 % =====================================================================
 % END SOURCE block-01
@@ -90,11 +90,11 @@ Sections~\ref{sec:lit}--\ref{sec:design} review the literature, describe our dat
 
 We build two datasets from the replication package of \citet{ajzenman2023}; Table~\ref{tab:data_overview} summarizes them and Appendix~\ref{app:data} details their construction.
 
-\emph{Sources and immigration measures.} Immigration comes from about 2.39 million individual records of visas and permanent-residence permits granted in 2005--2018. Following the paper, a municipality's immigrant stock is its 2002 Census count of foreign-born residents plus all permits granted since 2005, divided by its 2010 population. Outcomes come from the ENUSC victimization survey, whose 2008--2017 waves cover about 250,000 respondents in 101 municipalities. Earlier survey waves, the 2000--2006 CASEN household surveys, and the census supply pre-treatment controls.
+\emph{Sources and immigration measures.} Immigration comes from about 2.39 million individual records of visas and permanent-residence permits granted in 2005--2018. Following the paper, we define a municipality's immigrant stock as its 2002 Census count of foreign-born residents plus all permits granted since 2005, divided by its 2010 population. Outcomes come from the ENUSC victimization survey, whose 2008--2017 waves cover about 250,000 respondents in 101 municipalities. Earlier survey waves, the 2000--2006 CASEN household surveys, and the census supply pre-treatment controls.
 
-\emph{Nationality shares.} Besides the paper's 2008 shares for its 11 countries, we construct 2008 shares for every nationality, combining 2002 Census counts with 2005--2008 permits in both numerator and denominator. Of the 123 nationalities present in 2008, we keep those passing thresholds fixed before estimation: 35 in a primary tier (at least 500 immigrants and presence in at least 25 municipalities), including 10 of the paper's 11, and 68 in a broader tier. Rebuilt from the raw records, the paper's shares match the published values to within $3 \times 10^{-8}$.
+\emph{Nationality shares.} Besides the paper's 2008 shares for its 11 countries, we construct 2008 shares for every nationality, combining 2002 Census counts with 2005--2008 permits in both numerator and denominator. Of the 123 nationalities present in 2008, we keep those passing thresholds fixed before estimation: 35 in a primary tier (at least 500 immigrants and a presence in at least 25 municipalities), including 10 of the paper's 11, and 68 in a broader tier. Rebuilt from the raw records, the paper's shares match the published values to within $3 \times 10^{-8}$.
 
-\emph{Cross-section.} For the high-dimensional IV, each of the 101 municipalities contributes 2017$-$2008 changes in the paper's 20 outcomes, covering crime concerns, perceived crime trends, preventive behavior, and victimization, scaled to percentage points. The endogenous variable is the change in log immigrants per capita. It contains all candidate instruments and 98 pre-treatment candidate controls, and reproduces the paper's estimates exactly.
+\emph{Cross-section.} For the high-dimensional IV, each of the 101 municipalities contributes 2017$-$2008 changes in the paper's 20 outcomes, covering crime concerns, perceived crime trends, preventive behavior, and victimization, scaled to percentage points. The endogenous variable is the change in log immigrants per capita. The dataset contains all candidate instruments and 98 pre-treatment candidate controls, and reproduces the paper's estimates exactly.
 
 \emph{Panel.} For the NPIV, we average the paper's individual-level file into 1,010 commune-year cells (101 communes over 2008--2017), separately for three outcomes: the crime-concern index, the preventive-behavior index, and total victimization. The endogenous variable is the log of immigrants per 10,000 residents; the instruments are the paper's 11 shares, which enter the first stage together with year, mean age, share male, and education; and commune and year effects are absorbed. Commune education is the share of respondents aged 25 and over with completed secondary schooling. It is measured separately in each commune-year and enters both NPIV stages for all reported AMTEs and heterogeneity estimates.
 
@@ -119,15 +119,7 @@ where $\theta^{n}_{m,2008}$ is nationality $n$'s 2008 share of the municipality'
 \subsection{Limitations}
 
 % BEGIN SOURCE block-05: paper/background_section_compact.tex
-This design has three limitations; these are highlighted below.
-
-\emph{A fixed combination of a restricted set of shares.} The index weights the shares by UN shifts chosen for exogeneity, not to predict immigration to Chile; furthermore, UN coverage limits it to 11 of 123 nationalities, although under share exogeneity all are valid instruments \citep{borusyak2025}. Because Rotemberg weights sum to one, Peru's weight of 2.225 implies negative weights for some countries, so with heterogeneous effects the estimate is hard to interpret \citep{goldsmithpinkham2020}.
-
-\emph{A weak first stage, especially for heterogeneity.} The instrument explains only a tenth of the variation in immigration growth (partial $R^2$ of 0.104). Heterogeneity by time, age, or education requires instrumenting immigration's interactions with each moderator, which one instrument cannot identify and the 11 shares identify only weakly: the \citet{kleibergen2006} rank Wald $F$-statistic for immigration and its time, age, and education interactions, with commune-clustered standard errors, is 2.57 (Section~\ref{sec:weak-tsls}).
-
-\emph{A linear, constant effect.} One slope cannot reveal whether the effect changes with the level of immigration, across communes, or over time.
-
-Our high-dimensional IV (Section~\ref{sec:ts}) addresses the first two, keeping the linear second stage but letting Lasso select expanded shares and controls. Our NPIV (Section~\ref{sec:npiv}) addresses the last two by letting the effect vary flexibly, at the cost of stronger assumptions: mean independence, completeness, and instruments strong enough to detect nonlinearity \citep{newey2003, newey2013}.
+The original design has three limitations: a fixed combination of a restricted set of nationality shares, a weak first stage for heterogeneous effects, and a linear, constant treatment effect. Our high-dimensional IV specification (Section~\ref{sec:ts}) lets Lasso select expanded shares and controls, while NPIV (Section~\ref{sec:npiv}) allows the effect to vary flexibly under stronger identification assumptions \citep{newey2003, newey2013}.
 % END SOURCE block-05
 
 \subsubsection{Limitation of the shift-share instrument}
@@ -153,10 +145,7 @@ Using all eleven origin shares still yields a weak linear first stage when the m
     D_{mt}=\Pi' Z_m+\Gamma' W_{mt}+v_{mt},
     \quad \Pi\in \RR^{11\times4}.
 \]
-The Kleibergen--Paap rk Wald \(F\)-statistic with commune-clustered standard errors is 2.57, indicating weak instruments for this specification.
-
-These first-stage limitations motivate the NPIV and high-dimensional IV analyses that follow.
-% END ADAPTED SOURCE block-07
+The Kleibergen--Paap rk Wald \(F\)-statistic with commune-clustered standard errors is 2.57, indicating weak instruments for this specification. These first-stage limitations motivate the NPIV and high-dimensional IV analyses that follow, since these methods can improve first-stage predictive performance by allowing for more flexible functional forms and more relevant instruments.
 
 \section{Nonparametric instrumental variables}
 \label{sec:npiv}
@@ -241,67 +230,14 @@ Commune-level bootstrap resampling measures uncertainty in the marginal treatmen
 
 \subsection{First-stage diagnostics}
 
-% BEGIN ADAPTED SOURCE block-12: presentation-Alexandra.tex
-Out-of-sample treatment prediction provides a common measure of first-stage performance for NPIV and linear TSLS. We divide the communes into five folds, \(\{\cI_k\}_{k=1}^5\), and fit the treatment density for each held-out fold using only the remaining communes. For an observation \(i\in\cI_k\), the predicted treatment is the mean of this fitted density, and the benchmark prediction is the training-sample mean:
-\[
-    \hat\mu_i^{(-k)}=\int a\,\hat p^{(-k)}(a\mid Z_i,X_i)\dd{a},
-    \quad
-    \overline A_{-k}=\frac{1}{\abs{\cI_{-k}}}\sum_{j\in\cI_{-k}}A_j.
-\]
-Both predictions are constructed without using the held-out commune's treatment observations.
-
-The out-of-sample \(R^2\) measures the reduction in squared prediction error relative to the training-sample mean. We compute
-\[
-    R^2=1-
-    \frac{\sum_{k=1}^5\sum_{i\in\cI_k}(A_i-\hat\mu_i^{(-k)})^2}
-    {\sum_{k=1}^5\sum_{i\in\cI_k}(A_i-\overline A_{-k})^2}.
-\]
-For the linear TSLS first stage, we replace \(\hat\mu_i^{(-k)}\) with the OLS prediction \(\hat A_i\), fitted on the same training folds. Comparing models with and without the origin shares then shows how much these instruments contribute to held-out treatment prediction.
-
-Including the origin shares improves prediction for both methods, with larger gains under NPIV. Table~\ref{tab:npiv-first-stage} reports an increase in out-of-sample \(R^2\) of 0.493 for NPIV and 0.331 for OLS in the crime-concerns sample. The corresponding gains are 0.468 and 0.333 in both the preventive-behavior and victimization samples. These comparisons establish a predictive contribution from the shares; they do not by themselves establish instrument validity or identification of the response function.
-% END ADAPTED SOURCE block-12
-
-\begingroup
-% BEGIN SOURCE block-13: presentation-Alexandra.tex
-% Inline table for Overleaf. NPIV: NPIV.tex, Section 3, saved nested diagnostics.
-% TSLS: python3 rep_scripts/compare_npiv_tsls_first_stage.py
-% Full precision and fold checks: rep_results/npiv_first_stage_comparison/diagnostics.json
-\begin{table}[H]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{threeparttable}
-\caption{Out-of-sample first-stage predictive performance}
-\label{tab:npiv-first-stage}
-\small
-\begin{tabular}{@{}l c c c c@{}}
-\toprule
-& & \multicolumn{3}{c}{Out-of-sample \(R^2\)}\\
-\cmidrule(lr){3-5}
-Outcome sample & Model & Without shares & With shares & Gain\\
-\midrule
-Crime concerns & NPIV & 0.151 & 0.644 & 0.493\\
-               & OLS  & 0.149 & 0.480 & 0.331\\
-\addlinespace
-Preventive behavior & NPIV & 0.166 & 0.633 & 0.468\\
-                    & OLS  & 0.144 & 0.477 & 0.333\\
-\addlinespace
-Victimization & NPIV & 0.165 & 0.633 & 0.468\\
-              & OLS  & 0.144 & 0.477 & 0.333\\
-\bottomrule
-\end{tabular}
-\end{threeparttable}
-\end{adjustbox}
-\end{table}
-
-% END SOURCE block-13
-\endgroup
+Including the origin shares improves prediction for both methods, with larger gains under NPIV. Table~\ref{tab:npiv-first-stage} reports an increase in out-of-sample \(R^2\) of 0.493 for NPIV and 0.331 for OLS in the crime-concerns sample. The corresponding gains are 0.468 and 0.333 in both the preventive-behavior and victimization samples. These comparisons establish a predictive contribution from the shares; they do not by themselves establish instrument validity or identification of the response function. Appendix~\ref{app:npiv-diagnostics} provides the diagnostic formulas.
 
 \subsection{Average marginal treatment effects}
 \label{sec:npiv-amte}
 
 We find that only preventive behavior has a statistically significant overall AMTE at the 5\% level in the full-panel estimates in Table~\ref{tab:annual-education} ($p=0.010$), while crime concerns and victimization are insignificant ($p=0.110$ and $p=0.875$). This supports the findings of \citet{ajzenman2023} for preventive behavior and the absence of a statistically detectable victimization effect, but does not recover their significant effect on crime concerns.
 
-The table also compares averages of the same fitted marginal effects across age and education groups defined by percentile cutoffs, alongside standardized percentile and time contrasts. To account for multiple testing, we apply the Holm correction \citep{holm1979} to testing for significance in the differences in AMTE between the high and low age and education terciles and that between the AMTE in 2017 versus 2008. None of these contrasts is statistically significant at the 5\% level after adjustment. The following subsection examines these patterns using standardized heterogeneity curves and confidence bands.
+The table also compares averages of the same fitted marginal effects across age and education groups defined by percentile cutoffs, alongside standardized percentile and time contrasts. To account for multiple testing, we apply the Holm correction \citep{holm1979} to testing for significance in the differences in AMTE between the high and low age and education terciles and between the AMTEs in 2017 and 2008. None of these contrasts is statistically significant at the 5\% level after adjustment. The following subsection examines these patterns using standardized heterogeneity curves and confidence bands.
 
 % Full-panel annual-education results: overall AMTEs and contrasts share the saved fits.
 \begin{table}[H]
@@ -381,57 +317,56 @@ in outcome units per unit of $A$. We report equal-weight averages of these slope
 \item \emph{Standardized curves} vary one component $V$ of $X$ while holding the other components fixed, as defined by $\widehat\beta_V(v)$ in \eqref{eqn:marginal_effects}. We report the change from the moderator's 10th to its 90th percentile.
 \item \emph{Time contrasts} compare the AMTE at the same reference profiles in 2017 and 2008. Taking year as component $V$ of $X$, the contrast is $\widehat\beta_{\mathrm{year}}(2017)-\widehat\beta_{\mathrm{year}}(2008)$.
 \end{itemize}
-To prevent extrapolation, reference profiles must lie inside the marginal 5--95\% range and the convex hull of the other covariates in every comparison bin. These comparisons describe how the immigration slope varies with a particular characteristic, not effects of changing it.
+To prevent extrapolation, reference profiles must lie inside the marginal 5--95\% range and the convex hull of the other covariates in every comparison bin. These comparisons describe how the immigration slope varies with a particular characteristic, not effects of changing it. We have the following findings.
 
 % ==================================================================
-\subsubsection{Results}
-\label{sec:results}
+% \subsubsection{Results}
+% \label{sec:results}
 % ==================================================================
 
 
 
-\Needspace{0.50\textheight}
 \emph{Age.} Older communes have larger estimated immigration slopes for all three outcomes, but the differences do not survive multiple-testing correction. The high-minus-low tercile contrasts are 0.024, 0.089, and 0.110 for crime concerns, preventive behavior, and victimization, respectively. Their Holm-adjusted $p$-values are 1.000, 1.000, and 0.480. The standardized curves in Figure~\ref{fig:heterogeneity-age} also increase with age, but no flat-curve test rejects at the 5\% level.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{heterogeneity_age.pdf}
-\caption{Standardized immigration slopes by commune age}
-\label{fig:heterogeneity-age}
-\begin{minipage}{\linewidth}
-\footnotesize
-\textit{Notes:} Each panel shows $\widehat\beta_{\mathrm{age}}(v)$ in the annual-education specification, evaluated at the outcome-specific 10th, 30th, 50th, 70th, and 90th percentiles of mean respondent age within commune-years. Treatment and the other covariates remain fixed at the supported reference profiles. Shading gives 95\% simultaneous confidence bands over the five plotted points within each panel, using the studentized maximum statistic from 399 commune pairs-bootstrap draws that refit both stages. Bands are computed separately for each outcome and moderator. Lines connect the evaluated points.
-\end{minipage}
-\end{figure}
 
-\Needspace{0.50\textheight}
+
 \emph{Education.} Education contrasts are positive but imprecise. The high-minus-low tercile differences are 0.057, 0.105, and 0.087, and all three Holm-adjusted $p$-values equal 1.000. For preventive behavior, the standardized curve rises by 0.305 between the 10th and 90th education percentiles ($p=0.065$), while its flat-curve test gives $p=0.068$; neither rejects at the 5\% level. Figure~\ref{fig:heterogeneity-education} plots the standardized education curves and their confidence bands.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{heterogeneity_education.pdf}
-\caption{Standardized immigration slopes by annual education}
-\label{fig:heterogeneity-education}
-\begin{minipage}{\linewidth}
-\footnotesize
-\textit{Notes:} Each panel shows $\widehat\beta_E(v)$ in the annual-education specification, evaluated at the outcome-specific 10th, 30th, 50th, 70th, and 90th percentiles of the commune-year share of respondents aged 25 or older who completed secondary education or more. The horizontal axis expresses this share as a percentage. Treatment and the other covariates remain fixed at the supported reference profiles. Shading gives 95\% simultaneous confidence bands over the five plotted points within each panel, computed separately for each outcome and moderator from 399 commune pairs-bootstrap draws using the studentized maximum statistic. Lines connect the evaluated points.
-\end{minipage}
-\end{figure}
+
 
 The education-group contrasts and the standardized curves average immigration slopes over different populations. The high-minus-low tercile rows compare averages of $\widehat\tau_{mt}$ among commune-years actually in the highest and lowest education groups, evaluated at each cell's observed characteristics. Each point $\widehat\beta_E(v)$ on the standardized curve instead assigns the same education share $v$ to every profile in a fixed reference sample while retaining each profile's treatment level and other covariates, and then averages the resulting slopes. Group contrasts can therefore reflect differences in other characteristics across observed groups, whereas the curve holds their distribution fixed. This standardization describes how the fitted immigration slope varies with education; it does not identify the causal effect of changing education itself.
 
 
-\Needspace{0.55\textheight}
 \emph{Time.} The time contrasts provide only weak evidence that immigration slopes change over the period. At fixed reference profiles, the crime-concerns slope is 0.181 larger in 2017 than in 2008 ($p=0.053$), with a Holm-adjusted $p$-value of 0.473. The corresponding differences are 0.065 for preventive behavior ($p=0.805$) and 0.047 for victimization ($p=0.530$). No flat-curve test rejects equality across all ten years at the 5\% level. Figure~\ref{fig:heterogeneity-time} plots the standardized time curves with their confidence bands.
 
-\begin{figure}[H]
+\begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth]{heterogeneity_time.pdf}
-\caption{Standardized immigration slopes over time}
+\captionsetup[subfigure]{font=small,skip=2pt}
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=0.92\linewidth]{heterogeneity_age.pdf}
+\caption{Commune age}
+\label{fig:heterogeneity-age}
+\end{subfigure}
+\par\vspace{2pt}
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=0.92\linewidth]{heterogeneity_education.pdf}
+\caption{Annual education}
+\label{fig:heterogeneity-education}
+\end{subfigure}
+\par\vspace{2pt}
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=0.92\linewidth]{heterogeneity_time.pdf}
+\caption{Time}
 \label{fig:heterogeneity-time}
+\end{subfigure}
+\caption{Standardized immigration slopes by age, education, and time}
+\label{fig:heterogeneity}
 \begin{minipage}{\linewidth}
 \footnotesize
-\textit{Notes:} Each panel shows $\widehat\beta_{\mathrm{year}}(t)$ in the annual-education specification for 2008--2017, holding each supported reference profile's treatment, age, sex composition, and annual education share unchanged as the year varies. Shading gives 95\% simultaneous confidence bands over the ten plotted years within each panel, computed separately for each outcome and moderator from 399 commune pairs-bootstrap draws using the studentized maximum statistic. Lines connect the evaluated years. These bands describe uncertainty in slope levels; the paired time contrasts and flat-curve tests in Table~\ref{tab:annual-education} assess changes in slopes.
+\textit{Notes:} Each row shows standardized immigration slopes in the annual-education specification. Age and education are evaluated at the outcome-specific 10th, 30th, 50th, 70th, and 90th percentiles. Age is mean respondent age within commune-years; education is the commune-year share of respondents aged 25 or older who completed secondary education or more, expressed as a percentage. The time curves cover 2008--2017. Treatment and the other covariates remain fixed at the supported reference profiles. Shading gives 95\% simultaneous confidence bands over the plotted points within each outcome panel, computed separately for each outcome and moderator from 399 commune pairs-bootstrap draws using the studentized maximum statistic. Both stages are refitted in each draw. Lines connect the evaluated points. The paired contrasts and flat-curve tests in Table~\ref{tab:annual-education} assess changes in slopes.
 \end{minipage}
 \end{figure}
 
@@ -439,7 +374,7 @@ The education-group contrasts and the standardized curves average immigration sl
 % END SOURCE block-15
 
 \FloatBarrier
-\section{High dimensional IV with triple selection}
+\section{High-dimensional IV with triple selection}
 
 % BEGIN SOURCE block-16: paper/triple_selection_section.tex
 \label{sec:ts}
@@ -458,6 +393,349 @@ Let $m = 1, \dots, n$ index municipalities ($n = 101$, grouped into 15 regions).
   D_m &= Z_m'\pi + W_m'\gamma + v_m, \label{ts:eq:first}
 \end{align}
 where $Y_m$ is the 2017$-$2008 change in one of the 20 outcomes in Tables~VI--IX of \citet{ajzenman2023}, multiplied by 100; $D_m \equiv \Delta migr_m$ is the 2008--2017 change in log immigrants per capita; $Z_m \in \mathbb{R}^L$ is a vector of candidate instruments; and $W_m \in \mathbb{R}^p$ is a vector of candidate controls. The parameter $\beta$ is identified if the instruments are uncorrelated with $\varepsilon_m$ conditional on the controls. Coefficients are in percentage points per unit change in log immigration. The procedure relies on \emph{approximate sparsity}: the conditional expectations of $Y_m$, $D_m$, and the instrument-driven component of $D_m$ given $W_m$ are well approximated by a small number $s \ll n$ of the candidate controls, and only a few of the $L$ shares carry first-stage information \citep{belloni2012, belloni2014}.
+
+Our main candidate set contains the 2008 shares of the 35 nationalities with at least 500 immigrants in 2008 that are present in at least 25 sample municipalities. The pool of pre-treatment controls contains 98 candidates drawn from the CASEN household surveys (2000, 2003, 2006), the 2002 census, administrative immigration records, and the ENUSC victimization survey (2003--2008). The missing-value rule leaves 83 candidate controls. Tables~\ref{ts:tab:instruments} and~\ref{ts:tab:pool} in Appendix~\ref{app:ts-candidates} give the construction details.
+
+% ---------------------------------------------------------------------
+\subsection{The Triple-Selection Procedure}
+\label{ts:procedure}
+
+The logic of triple selection follows from the omitted-variable formula for IV. Leaving a candidate control out of~\eqref{ts:eq:second} biases the 2SLS estimate only if that control is correlated \emph{both} with the instrument-driven variation in $D_m$ and with $Y_m$. A single Lasso of $D_m$ on $(Z_m, W_m)$ is not enough to guard against this bias. Because the instruments absorb much of the predictive power for $D_m$, controls that are correlated with the instrument-driven component of $D_m$ tend to be dropped in that step, even though omitting them is exactly what would bias $\hat\beta$ when the shares are not randomly assigned. Triple selection therefore keeps every control that strongly predicts $D_m$, $Y_m$, or the instrument-driven part of $D_m$. Any control left out is then at most weakly related to both the instrument and the outcome, so the resulting bias is of second order, the product of two small approximation errors. This is what makes conventional inference after selection valid uniformly over approximately sparse models \citep{belloni2014, chernozhukov2015}.
+
+Let $F_m$ denote any controls forced into the model (the intercept, and in one specification the paper's age and gender controls). For each outcome, the procedure is:
+
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*, start=0]
+  \item \textit{Partial out forced controls.} Residualize $Y_m$, $D_m$, $Z_m$, and $W_m$ on $F_m$ (Frisch--Waugh--Lovell), so that forced controls are never penalized.
+  \item \textit{First stage.} Run a Lasso of $D_m$ on $(Z_m, W_m)$, penalizing both. Keep the selected instruments $Z_{S,m}$ and controls $W_{1,m}$, and form the post-Lasso fitted value $\hat D_m = Z_{S,m}'\hat\pi + W_{1,m}'\hat\gamma$ from an OLS regression of $D_m$ on $(Z_{S,m}, W_{1,m})$. When the single Bartik index is the only instrument, it is left unpenalized (partialled out) and only controls are selected.
+  \item \textit{Outcome.} Run a Lasso of $Y_m$ on $W_m$ and keep the selected controls $W_{2,m}$. This is the only outcome-specific step.
+  \item \textit{Instrument-driven variation.} Run a Lasso of $\hat D_m$ on $W_m$ and keep the selected controls $W_{3,m}$.
+  \item \textit{Post-selection 2SLS.} Estimate~\eqref{ts:eq:second} by unpenalized 2SLS, controlling for $F_m$ and $W_{U,m} = W_{1,m} \cup W_{2,m} \cup W_{3,m}$ and instrumenting $D_m$ with $Z_{S,m}$.
+\end{enumerate}
+
+\noindent Two rules complete the procedure. If no instrument survives Step~1, the first stage is too weak at that penalty and we report no estimate. If the selected shares are nearly collinear with each other or with the intercept, the smallest selected share (by mean) is dropped; this rule never binds in our specifications.
+
+We use the plug-in penalty of \citet{belloni2012} with heteroskedasticity-robust loadings. The plug-in level is chosen so that, with high probability, the penalty dominates the noise in the Lasso score, which is the condition the post-selection theory requires. We report results at $0.5\lambda$ and $2\lambda$ to gauge sensitivity. Appendix~\ref{app:ts-penalty} gives the penalty formula and discusses the AMSE alternative.
+
+Our preferred inference uses region-clustered Anderson--Rubin tests with a wild cluster bootstrap, using 999 replications at the level of the 15 regions. This test is robust both to weak instruments \citep{andrews2019} and to the small number of clusters, for which conventional clustered standard errors are unreliable. We also report HC0 standard errors. Appendix~\ref{app:ts-inference} details the inference procedures and the partialling-out diagnostic.
+
+% ---------------------------------------------------------------------
+\subsection{Specification}
+\label{ts:specs}
+
+We estimate ten specifications for all 20 outcomes. The \emph{paper} specification uses the Bartik index with age and gender and no selection, and serves as a replication anchor. \emph{Bartik with selected controls} keeps the paper's index but replaces age and gender with Lasso-selected controls. The \emph{main} specification applies full triple selection to the 35 primary-tier 2008 shares. Variants of the main specification force in the paper's age and gender controls, replace the candidate instruments with the paper's 11 shares, the 68 broad-tier shares, or the 35 primary-tier 2002 shares, scale the plug-in penalty by $0.5$ or $2$, or use the alternative endogenous variable.
+
+% ---------------------------------------------------------------------
+% \subsection{What does lasso select?}
+% \label{ts:selection}
+
+% \subsubsection{Selection of instruments}
+
+Lasso consistently keeps two shares, Argentina and Germany, from both the 35- and the 68-share candidate sets. Both selected shares enter the first stage with a \emph{negative} sign: municipalities with large, established Argentine or German communities in 2008 received less immigration over the following decade. The source of identifying variation therefore changes, and the exclusion restriction now concerns these shares rather than Peru's. Tables~\ref{ts:tab:selected} and~\ref{ts:tab:shares} in Appendix~\ref{app:ts-selection} report the detailed comparisons.
+
+% \subsubsection{Selection of controls}
+
+In the main specification the outcome-independent steps select a small and interpretable set of controls. Step~2 usually selects only the outcome's own 2008 level, which is chosen for 17 of 20 outcomes in every specification at the plug-in penalty (and for all 20 at half the penalty). In total, the final control set contains 9 to 14 variables per outcome. Table~\ref{ts:tab:controls} in Appendix~\ref{app:ts-selection} reports selection frequencies and the confounders flagged ex ante.
+
+% ---------------------------------------------------------------------
+\subsection{Results}
+\label{ts:results}
+
+Table~\ref{ts:tab:main} in Appendix~\ref{app:ts-full-results} reports the paper's estimates for all 20 outcomes alongside the two specifications we emphasize: the paper's Bartik index with selected controls, which isolates the effect of selecting controls, and the main specification, which selects both instruments and controls. Table~\ref{ts:tab:indices} compares the three summary indices across all instrument sets. When we use the same specification as the paper, Tables~VI--IX of \citet{ajzenman2023} are reproduced exactly, including 18.61 (6.79) for crime as a top concern and a first-stage $F$ of 17.35. Under our preferred test, however, even the paper's own concern-index estimate is only marginally significant ($p = 0.104$), while its preventive index remains significant ($p = 0.011$).
+
+\begin{table}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{threeparttable}
+\caption{Summary indices across instrument sets}
+\label{ts:tab:indices}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l cccccccc@{}}
+\toprule
+ & & Bartik + & Paper's & Main & Age, gender & Broad & 2002 & Alt.\ endog. \\
+ & Paper & sel.\ controls & 11 shares & (35 shares) & forced & (68 shares) & shares & variable \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Concern index      & 13.58 & 13.98 & 6.11 & 9.81 & 10.03 & 9.03 & 9.37 & 5.22 \\
+                   & (5.32) & (5.40) & (5.42) & (4.13) & (4.22) & (4.30) & (4.09) & (4.30) \\
+                   & [0.104] & [0.045] & [0.356] & [0.021] & [0.075] & [0.047] & [0.063] & [0.349] \\
+\addlinespace
+Preventive index   & 11.44 & 11.04 & 6.40 & 8.52 & 6.43 & 6.70 & 5.51 & 4.36 \\
+                   & (4.04) & (5.79) & (4.23) & (3.36) & (2.79) & (2.87) & (2.08) & (2.24) \\
+                   & [0.011] & [0.005] & [0.153] & [0.077] & [0.121] & [0.130] & [0.204] & [0.453] \\
+\addlinespace
+Any victimization  & 3.50 & 10.77 & 1.50 & 5.09 & 2.39 & 5.23 & 6.04 & 1.07 \\
+                   & (5.21) & (6.15) & (3.92) & (4.23) & (3.41) & (4.19) & (3.73) & (3.89) \\
+                   & [0.745] & [0.111] & [0.456] & [0.064] & [0.250] & [0.001] & [0.024] & [0.585] \\
+\midrule
+Instruments used   & 1 & 1 & 1 & 2 & 2 & 2 & 3 & 2 \\
+First-stage $F$    & 17.3 & 5.9--13.1 & 3.4--4.3 & 5.6--6.8 & 6.7--7.9 & 5.7--6.7 & 11.3--13.1 & 5.1--6.0 \\
+Controls           & 2 & 11--16 & 11--14 & 9--14 & 11--15 & 8--13 & 9--14 & 9--13 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} $N = 101$. Coefficient, HC0 standard error in parentheses, and wild cluster bootstrap Anderson--Rubin $p$-value in brackets (15 regions). First-stage $F$ and the number of controls are ranges across the three indices; the controls count includes forced-in controls. Column~(8) uses the main specification's candidate sets with an endogenous variable based on all foreign-born residents in 2002.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+
+\emph{Crime concerns.}
+The effect on the concern index survives data-driven selection at a smaller size. The main specification gives 9.81 (4.13), about 28\% below the paper's 13.58, with a wild cluster AR $p$-value of 0.021. The estimate is stable across share-based candidate sets, ranging from 9.03 to 10.03 with $p$-values between 0.021 and 0.075 (Table~\ref{ts:tab:indices}, columns~4--7). Among the components, the effects on crime affecting personal life and quality of life remain sizeable (11.83 and 13.84; $p = 0.090$ and $0.081$), whereas the effect on naming crime a top-two problem falls to 7.31 and is no longer significant ($p = 0.224$). The concern-index result is not robust to the alternative endogenous variable (5.22, $p = 0.349$) or to selecting among the paper's 11 shares (6.11, $p = 0.356$), the latter with a very weak first stage.
+
+\emph{Preventive behavior.}
+The preventive index weakens more. The main estimate is 8.52 (3.36) with $p = 0.077$, and the alternative share sets give 5.51 to 6.70 with $p$-values from 0.12 to 0.20. Of the components, the home-security index remains significant (6.71, $p = 0.042$) and the neighbor-security index is marginal (10.31, $p = 0.067$).
+
+\emph{Victimization.}
+Any victimization is not significant at the 5\% level under HC0 standard errors in any specification, consistent with the paper's null. The region-robust AR test does reject for the broad-share and 2002-share sets ($p = 0.001$ and $0.024$), and in the main specification individual categories such as robbery by surprise ($p = 0.026$) and burglary ($p = 0.016$, with a negative sign) appear significant. As we show in Section~\ref{ts:robustness}, these apparent effects disappear once each outcome's own 2008 level is dropped from the controls.
+
+We note that keeping the paper's Bartik index but selecting controls leaves the concern and preventive estimates nearly unchanged (13.98 and 11.04) and lowers the AR $p$-values for all three indices. Victimization rises to 10.77, mainly because its 2008 level enters the control set; without it the estimate is 2.36. The first stage weakens to $F = 5.9$--$13.1$ once the selected controls absorb part of the variation in the index.
+
+% \paragraph{Weaker shares and penalty variation.}
+% Letting the data weight the paper's 11 shares gives weaker and imprecise estimates (concern index 6.11, SE 5.42; $F = 3.4$). At half the plug-in penalty the concern index falls to 2.64 (2.55); at twice the penalty no share survives Step~1.
+
+% ---------------------------------------------------------------------
+\subsection{Limitations}
+\label{ts:robustness}
+
+\begin{table}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{threeparttable}
+\caption{Sensitivity of the main specification}
+\label{ts:tab:sensitivity}
+\small
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+ & Post-Lasso & Without own & CHS & \\
+ & 2SLS (main) & 2008 level & partialling-out & $0.5\times\lambda$ \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+Crime is a top-two problem & 7.31    & 17.87   & 1.39    & 5.03 \\
+                           & (3.33)  & (6.63)  & (3.58)  & (3.20) \\
+Robbery by surprise        & 2.61    & $-4.72$ & $-0.10$ & $-0.04$ \\
+                           & (1.39)  & (2.47)  & (1.42)  & (0.72) \\
+\addlinespace
+Concern index              & 9.81    & --      & 4.39    & 2.64 \\
+                           & (4.13)  &         & (4.25)  & (2.55) \\
+Preventive index           & 8.52    & 8.58    & 0.63    & 0.54 \\
+                           & (3.36)  & (3.49)  & (2.01)  & (1.90) \\
+Any victimization          & 5.09    & $-0.92$ & $-1.99$ & $-0.50$ \\
+                           & (4.23)  & (4.13)  & (3.41)  & (2.45) \\
+\midrule
+Controls per outcome       & 9--14   & 8--13   & 9--14   & 25--35 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} $N = 101$. HC0 standard errors in parentheses. Column~(1) repeats the main specification. Column~(2) removes the outcome's own 2008 level from the selected controls; for the concern index it is not selected, so the entry is omitted. Column~(3) is the orthogonal estimator~\eqref{ts:eq:orth} on the same selected sets. Column~(4) halves the plug-in penalty, which selects six instruments.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+
+We acknowledge several limitations with our high-dimensional IV identification strategy. First, the validity of the selected instruments remains an unverified assumption. The Argentina and Germany shares carry the identification, but the paper's pre-trend evidence and its Rotemberg-weight argument \citep{goldsmithpinkham2020} concern Peru. Balance and pre-trend diagnostics for the two selected shares have not yet been run, and selecting them for predictive power does not establish their exogeneity.
+
+Second, weak first stages and the small sample limit the reliability of conventional inference. Across outcomes, the median first-stage $F$ is about 7 in the main specification (range 5.0--8.9), compared with 17.35 in the paper, and the sample contains only 101 municipalities in 15 regions. The weak first stages make conventional HC0 $t$-tests unreliable \citep{staiger1997}, while the small number of regions limits the reliability of conventional clustered standard errors. We therefore treat the wild cluster AR $p$-values as the headline inference, combining weak-instrument-robust testing with a bootstrap that accounts for regional dependence \citep{andrews2019, cameron2008}.
+
+Finally, the estimates are sensitive to the penalty level, baseline outcome controls, and estimator (Table~\ref{ts:tab:sensitivity}). Halving the plug-in penalty reduces the concern-index estimate from 9.81 to 2.64 and the preventive-index estimate from 8.52 to 0.54; doubling it leaves no selected instrument. Removing each outcome's own 2008 level changes the estimate for crime as a top-two problem from 7.31 to 17.87 and for any victimization from 5.09 to $-0.92$. This control partly predicts the change mechanically because the 2008 survey sampling error enters the 2017$-$2008 change with the opposite sign. The partialling-out estimator also gives smaller concern and preventive effects (4.39 and 0.63), suggesting that the asymptotic approximation is strained at this sample size and first-stage strength. Appendix~\ref{app:ts-robustness} reports the AMSE-based first-stage exercise and the municipality-indicator and over-identification diagnostics.
+
+% ---------------------------------------------------------------------
+% END SOURCE block-16
+
+
+\FloatBarrier
+\section{Conclusion}
+\label{sec:conclusion}
+\label{ts:summary}
+
+Our interest in heterogeneous immigration effects motivates an NPIV extension of the original paper. The linear IV specification of \citet{ajzenman2023} imposes a common effect and therefore cannot reveal how the immigration slope varies with commune age, education, or time. We use neural NPIV to allow these effects to vary flexibly. In the full panel, preventive behavior is the only outcome with a positive, statistically significant overall AMTE at the 5\% level. By contrast, crime concerns and victimization are insignificant. These findings support the original paper's results for preventive behavior and the absence of a statistically detectable victimization effect, but do not recover its significant effect on crime concerns. None of the nine age-group, education-group, or time contrasts is significant after the Holm adjustment for multiple testing, and no flat-curve test rejects constant slopes at the 5\% level. The confidence intervals still allow meaningful differences, so the lack of significant heterogeneity does not establish that immigration effects are identical across groups or years.
+
+% Instrument validity, weak identification, and contemporaneous covariates limit the interpretation of the NPIV estimates. Identification requires the origin shares, interacted with time, to be unrelated to other commune trends \citep{gpss2020}, and our inference is not robust to weak identification \citep{andrewsstocksun2019}. The bootstrap is a conditional approximation without theory for early-stopped neural NPIV derivatives, and the sample of 101 communes limits power to detect differences in slopes. Age and education are measured contemporaneously and may themselves respond to immigration, so conditioning on them does not automatically identify the total causal effect of immigration or moderation by predetermined traits.
+
+Further work should assess the identifying variation and the stability of the estimated effects in the reported specification. Examining how the origin shares and their interactions with year relate to age, male share, and education would help assess how much identifying variation remains after conditioning on these covariates. Refitting with more initializations would help separate optimization noise from sampling uncertainty. Using household-head schooling from the 2006 CASEN survey as a robustness check would retain education as a covariate while providing a predetermined measure that does not rely on the crosswalk. These checks would clarify how much the estimated differences reflect stable commune characteristics rather than contemporaneous population composition.
+
+Triple-selection Lasso IV supports the paper's central finding that immigration raised crime-related concerns in Chilean municipalities. The concern-index effect survives data-driven selection of both instruments and controls, shrinks by about 28\%, and is, if anything, more significant under weak-instrument-robust inference than the paper's own estimate. The evidence for preventive behavior is weaker, and victimization remains insignificant under conventional inference, in line with the paper's null result for crime itself. Choosing the first stage with the AMSE criterion of \citet{ma2026} instead of the plug-in penalty selects much richer first stages but leaves the direction of the concern and preventive-behavior effects unchanged.
+
+These conclusions rest on a different source of identification from the paper's, namely the Argentina and Germany shares rather than Peru, on weak first stages, and on choices about the penalty level and baseline outcome controls to which the estimates are sensitive. Several extensions would sharpen these conclusions. We could conduct balance and pre-trend tests for the Argentina and Germany shares and compare the results with those for Peru. A pre-specified rule could determine whether each outcome's 2008 level may enter the pool, with pre-2008 levels as the natural alternative. We could also drop single-municipality indicators from the pool or report results both with and without them. Finally, a robustness check could force in the confounders flagged ex ante (the 2008 immigrant stock, log income, and the university share of 2002 immigrants).
+
+\FloatBarrier
+\printbibliography
+\clearpage
+\appendix
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+\renewcommand*{\theHequation}{\thesection.\arabic{equation}}
+
+% BEGIN SOURCE block-17: paper/background_appendix.tex
+% Appendix to the background sections (compact version).
+% Detailed data construction, the dataset overview table, and the full design equations.
+% In the main paper, \input{background_appendix} after \appendix.
+
+\section{Data Construction}
+\label{app:data}
+
+This appendix details the construction of the two datasets summarized in Section~\ref{sec:data}.
+
+{\renewcommand{\thetable}{A.\arabic{table}}
+\begin{table}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{threeparttable}
+\caption{Overview of the two datasets}
+\label{tab:data_overview}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}
+                >{\raggedright\arraybackslash}p{0.39\textwidth}
+                >{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+ & \textbf{Cross-section} (high-dimensional IV) & \textbf{Panel} (NPIV) \\
+\midrule
+Sources & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.80\textwidth}@{}}{ENUSC victimization survey (2003--2017); visa and residence-permit records (2005--2018); 2002 Census; CASEN household surveys (2000--2006; cross-section only); INE population projections} \\
+\midrule
+Unit and sample & 101 municipalities; 2017$-$2008 changes & 101 communes $\times$ 10 years (2008--2017); 1,010 cells \\
+Outcomes & The paper's 20 outcomes: crime concerns, perceived crime trends, preventive behavior, victimization & Three indices: crime concerns, preventive behavior, total victimization \\
+Endogenous variable & Change in log immigrants per capita & Log immigrants per capita \\
+Instruments & 2008 nationality shares: 35 primary-tier nationalities (main); paper's 11; 68 broad-tier; 2002 shares; Bartik index & 2008 nationality shares of the paper's 11 nationalities \\
+Controls and moderators & 98 pre-treatment municipal characteristics, selected by Lasso; paper's age and gender controls & Commune and year effects; respondents' mean age and share male; moderators: age, education, year \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+
+\subsection{Sources}
+\label{app:sources}
+
+\emph{Immigration.} The Chilean Department of State records every visa and permanent-residence permit it grants, with the holder's nationality, municipality of residence, and date. The replication package contains about 2.39 million such records for 2005--2018. They cover authorized immigration only. Because permits measure flows, the paper builds stocks from a starting point: the 2002 Census, which records every resident's country of birth. Following the paper's code, we exclude foreign-born residents who reported living abroad five years before the census; this leaves 184,271 foreign-born residents matched to their municipalities and countries of birth.
+
+\emph{Outcomes.} The Encuesta Nacional Urbana de Seguridad Ciudadana (ENUSC) is an annual victimization survey run by Chile's National Institute of Statistics. Its 2008--2017 waves contain about 250,000 respondents in 101 municipalities, which together hold about 80 percent of the national population and about 95 percent of its immigrants. In each sampled household, one randomly selected member answers the questions on crime concerns, perceived crime trends, preventive behavior, and victimization. The survey's methodology changed in 2008, so the earlier waves (2003, 2005, and 2006) are not directly comparable; we use them only as pre-period controls.
+
+\emph{Other sources.} The CASEN household survey provides municipal socioeconomic characteristics; we use its 2000, 2003, and 2006 waves, all before the period of analysis. Population counts for computing immigration rates come from the National Institute of Statistics' municipal projection for 2010, which the paper applies to every year. Finally, the UN bilateral migrant-stock data supply the shifts of the paper's shift-share instrument; we use them only to reproduce the paper's estimates.
+
+\subsection{Immigration Measures and Nationality Shares}
+
+A municipality's immigrant stock in year $t$ is its 2002 Census count of foreign-born residents plus all permits granted to its residents from 2005 through $t$. The two datasets inherit two versions of this measure from the paper. In the cross-section, the census base counts only the 13 nationalities in the paper's instrument and controls (the 11 instrument countries plus Germany and Italy), and the endogenous variable is the 2008--2017 change in $\ln(1 + 1000\cdot\text{immigrants per 100,000 residents})$. In the panel, the census base counts all foreign-born residents, and the endogenous variable is $A_{mt} = \ln(1 + \text{immigrants per 10,000 residents})$. Both are approximately the log of the immigrant stock per capita. The cross-section also includes the paper's separate measures for permanent-residence permits and for visas.
+
+The instruments are built from each municipality's 2008 nationality mix. For the paper's 11 countries we use the paper's shares, which divide each nationality's 2008 stock by the 13-nationality total. For the expanded instrument set we construct new shares for every nationality, applying the same definition in the numerator and the denominator: each nationality's 2002 Census count plus its 2005--2008 permits, divided by the corresponding total over all nationalities. Chile is excluded, and the 4,153 census residents (2.3 percent) whose country of birth is coded without a name enter only the denominators. In the sample, 123 nationalities had immigrants in 2008. We keep those that pass one of two thresholds, fixed before estimation. The primary tier requires at least 500 immigrants in 2008 across the 101 municipalities and a presence in at least 25 of them; 35 nationalities qualify, including 10 of the paper's 11 (Haiti, with 406, does not). The broad tier requires at least 50 immigrants and a presence in at least 10 municipalities; 68 nationalities qualify. We also construct the corresponding shares from the 2002 Census alone, which predate the permit flows entirely.
+
+Two checks confirm the construction. Rebuilding the paper's 2008 shares from the raw permit and census records reproduces the published values to within $3 \times 10^{-8}$, and our expanded shares for the paper's 11 countries have correlations of 0.94 to 0.98 with the paper's, differing only because of their broader census base. In building the expanded shares we also harmonize municipality codes: the census files use the pre-2010 codes for Quilpu\'e, Limache, and Villa Alemana, while the permit records and the ENUSC use the codes adopted when the Marga Marga province was created in 2010.
+
+\subsection{The Cross-Sectional Dataset}
+
+The cross-section has one observation for each of the 101 municipalities, and follows the paper's design in measuring variables as 2017$-$2008 changes. Its outcomes are the 20 outcomes of the paper's Tables~6--9, each a municipal mean of individual responses, multiplied by 100 so that coefficients are in percentage points. They cover four groups: crime concerns (five indicators and a summary index), perceived crime trends in the respondent's neighborhood, municipality, and country, crime-preventive behavior (indices of home and neighborhood security measures, weapon ownership, and a summary index), and victimization (six offense types and their total). The summary indices are first principal components of their component indicators, estimated on the pooled 2008 and 2017 respondents and rescaled to lie between 0 and 100.
+
+The dataset contains every candidate instrument: the paper's Bartik index, the paper's 11 shares and their permit-type variants, the primary- and broad-tier expanded shares, and the 2002 shares. It also contains the paper's two controls, the mean age and share male of household heads. The paper's text describes these as 2017 values, but its code takes them from the 2006 CASEN, so they too are pre-treatment. The pool of candidate controls for the triple-selection procedure contains 98 pre-treatment variables: CASEN 2000, 2003, and 2006 income, schooling, and demographics; the education, age, and sex composition of the 2002 foreign-born population; 2008 immigration levels; the 2008 levels of the outcomes; their 2003, 2005, and 2006 levels from the earlier ENUSC waves, with indicators for municipalities those waves do not cover; the 2008 ethnic distance between immigrants and Chileans; and log population. We exclude variables that could respond to immigration, such as later CASEN waves, and local radio coverage, which is measured only in 2019. Reproducing the paper's estimates on this dataset gives the same 2SLS coefficient for crime as a top concern, 18.61 (s.e.\ 6.79), as its Table~6.
+
+\subsection{The Panel Dataset}
+\label{app:panel}
+
+The panel starts from the paper's individual-level file, which links each ENUSC respondent from 2008 to 2017 to the immigration measures of his or her commune and year. For each outcome, we keep the respondents with no missing values in that outcome, age, sex, the endogenous variable, or the paper's instrument (180,039, 243,096, and 244,115 respondents for the three outcomes), and average them within commune-years. The result is a balanced panel of 101 communes over 10 years, or 1,010 cells, which receive equal weight in estimation.
+
+The panel has three outcomes, each multiplied by 100: the crime-concern summary index, the preventive-behavior summary index, and total victimization. The two summary indices are the paper's panel versions, whose principal components are normalized over all 2008--2017 respondents. The endogenous variable is $A_{mt}$, defined above. The instruments are the paper's 11 nationality shares, which are fixed within a commune; they enter the first-stage density model together with age, male share, education, and year, so the network can learn how the shares' predictive power varies over time. The paper's Bartik index and UN shifts are kept only to verify the sample: multiplying the shares by the shifts and summing reproduces the paper's instrument to within $10^{-5}$. The controls are the mean age and share male of the same respondents who define each outcome's cell means, together with the annual education share defined below; year enters as a categorical variable. Commune and year effects are absorbed in estimation.
+
+All reported AMTEs and heterogeneity estimates include an annual education covariate: the share of respondents aged 25 or older who completed secondary school or more. The ENUSC renumbered its education categories in 2015, so we map the 2008--2014 codes to the 2015 scheme by matching each code's distribution of last grade completed and completion status. This crosswalk is inferred rather than taken from the official survey documentation, but the completed-secondary share does not depend on the codes whose mapping is uncertain. Codes for missing or unknown education are treated as missing, never as no schooling. With the crosswalk, the national share rises smoothly from 0.555 in 2008 to about 0.66 in 2017, without a break in 2015; the 2014 wave sits 3 to 4 points above trend, which reflects the composition of that wave's sample. The moderator is measured separately in each commune-year and enters both NPIV stages. Age is the contemporaneous cell mean.
+
+\subsection{Limitations of the Data in Detail}
+
+Several features of the data qualify the analysis. First, the cross-section and the panel use different census bases for the endogenous variable, inherited from the paper, so their coefficients are on somewhat different scales and should not be compared directly. Second, the summary indices are normalized differently in the two datasets, so their 2017$-$2008 changes differ slightly across them. Third, the immigrant stock cumulates permits without subtracting departures, and counts a person who receives a visa and later permanent residence twice. Fourth, because the paper's census files and permit records use different codes for the three Marga Marga municipalities, the paper's own 2008 shares for those municipalities omit their 2002 census base; our expanded shares correct this, but we keep the paper's shares unchanged for replication. Fifth, shares fixed in 2008 cannot predict the large Haitian and Venezuelan arrivals of 2016--2017, which came from communities that were small in 2008, so the instruments identify the effect mainly from the growth of established communities. Finally, the panel's age, sex, and annual education controls are contemporaneous: since the ENUSC samples all residents, they may partly reflect the composition changes that immigration itself causes.
+}
+
+\section{The Original Design}
+\label{app:design}
+
+{\renewcommand{\theequation}{B.\arabic{equation}}\setcounter{equation}{0}
+The paper follows \citet{bianchi2012} in decomposing a municipality's immigration growth by nationality. Let $migr_{m}$ denote the log of immigrants per capita in municipality $m$, and $MIGR^{n}_{m}$ the stock of immigrants of nationality $n$. The 2008--2017 change in immigration is approximately
+\begin{equation}
+\Delta migr_{m} \approx \sum_{n} \theta^{n}_{m,2008}\, \Delta \ln MIGR^{n}_{m} - \Delta pop_{m},
+\qquad
+\theta^{n}_{m,2008} = \frac{MIGR^{n}_{m,2008}}{\sum_{n'} MIGR^{n'}_{m,2008}},
+\label{eq:decomposition}
+\end{equation}
+where $\Delta pop_{m}$ is the change in log population and $\theta^{n}_{m,2008}$ is nationality $n$'s share of the municipality's immigrants in 2008. Because local growth rates $\Delta \ln MIGR^{n}_{m}$ may respond to local conditions, the instrument replaces them with each nationality's growth in destinations other than Chile, $\Delta \ln MIGR^{n}_{-\mathrm{Chile}}$, measured from UN bilateral migrant-stock data:
+\begin{equation}
+\widehat{\Delta migr}_{m} = \sum_{n} \theta^{n}_{m,2008}\, \Delta \ln MIGR^{n}_{-\mathrm{Chile}}.
+\label{eq:bartik_app}
+\end{equation}
+The UN data cover 11 origin countries, which account for 87 percent of the permits granted in 2008. The paper then estimates, across the 101 municipalities,
+\begin{equation}
+\Delta y_{m} = \beta\, \Delta migr_{m} + X_{m}'\delta + \varepsilon_{m},
+\qquad
+\Delta migr_{m} = \pi\, \widehat{\Delta migr}_{m} + X_{m}'\gamma + v_{m},
+\label{eq:tsls}
+\end{equation}
+by two-stage least squares, where $\Delta y_{m}$ is the 2008--2017 change in an outcome and $X_{m}$ contains the municipal mean age and share male of household heads.
+}
+% END SOURCE block-17
+
+
+\clearpage
+\section{NPIV First-Stage Diagnostics}
+\label{app:npiv-details}
+\label{app:npiv-diagnostics}
+
+% BEGIN ADAPTED SOURCE block-12: presentation-Alexandra.tex
+Out-of-sample treatment prediction provides a common measure of first-stage performance for NPIV and linear TSLS. We divide the communes into five folds, \(\{\cI_k\}_{k=1}^5\), and fit the treatment density for each held-out fold using only the remaining communes. For an observation \(i\in\cI_k\), the predicted treatment is the mean of this fitted density, and the benchmark prediction is the training-sample mean:
+\[
+    \hat\mu_i^{(-k)}=\int a\,\hat p^{(-k)}(a\mid Z_i,X_i)\dd{a},
+    \quad
+    \overline A_{-k}=\frac{1}{\abs{\cI_{-k}}}\sum_{j\in\cI_{-k}}A_j.
+\]
+Both predictions are constructed without using the held-out commune's treatment observations.
+
+The out-of-sample \(R^2\) measures the reduction in squared prediction error relative to the training-sample mean. We compute
+\[
+    R^2=1-
+    \frac{\sum_{k=1}^5\sum_{i\in\cI_k}(A_i-\hat\mu_i^{(-k)})^2}
+    {\sum_{k=1}^5\sum_{i\in\cI_k}(A_i-\overline A_{-k})^2}.
+\]
+For the linear TSLS first stage, we replace \(\hat\mu_i^{(-k)}\) with the OLS prediction \(\hat A_i\), fitted on the same training folds. Comparing models with and without the origin shares then shows how much these instruments contribute to held-out treatment prediction.
+
+% END ADAPTED SOURCE block-12
+
+\begingroup
+% BEGIN SOURCE block-13: presentation-Alexandra.tex
+% Inline table for Overleaf. NPIV: NPIV.tex, Section 3, saved nested diagnostics.
+% TSLS: python3 rep_scripts/compare_npiv_tsls_first_stage.py
+% Full precision and fold checks: rep_results/npiv_first_stage_comparison/diagnostics.json
+\begin{table}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{threeparttable}
+\caption{Out-of-sample first-stage predictive performance}
+\label{tab:npiv-first-stage}
+\small
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+& & \multicolumn{3}{c}{Out-of-sample \(R^2\)}\\
+\cmidrule(lr){3-5}
+Outcome sample & Model & Without shares & With shares & Gain\\
+\midrule
+Crime concerns & NPIV & 0.151 & 0.644 & 0.493\\
+               & OLS  & 0.149 & 0.480 & 0.331\\
+\addlinespace
+Preventive behavior & NPIV & 0.166 & 0.633 & 0.468\\
+                    & OLS  & 0.144 & 0.477 & 0.333\\
+\addlinespace
+Victimization & NPIV & 0.165 & 0.633 & 0.468\\
+              & OLS  & 0.144 & 0.477 & 0.333\\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+
+% END SOURCE block-13
+\endgroup
+
+\clearpage
+\section{Triple-Selection IV: Specification, Inference, and Detailed Results}
+\label{app:ts-details}
+
+\subsection{Candidate variables}
+\label{app:ts-candidates}
 
 All variables are constructed from the \citet{ajzenman2023} replication package by our dataset-construction script, which reproduces the paper's estimates exactly: the effect on naming crime as a top concern is 18.61 (SE 6.79), with a first-stage $F$ of 17.35. Nothing is constructed for this analysis beyond what that build produces. As a robustness check we replace the paper's endogenous variable with an alternative measure of the change in the immigrant stock that uses the 2002 census count of \emph{all} foreign-born residents as its base, rather than the 13 nationalities used in the paper.
 
@@ -524,25 +802,9 @@ Total & 98 & 83 after the missing-value rule \\
 \end{adjustbox}
 \end{table}
 
-% ---------------------------------------------------------------------
-\subsection{The Triple-Selection Procedure}
-\label{ts:procedure}
-
-The logic of triple selection follows from the omitted-variable formula for IV. Leaving a candidate control out of~\eqref{ts:eq:second} biases the 2SLS estimate only if that control is correlated \emph{both} with the instrument-driven variation in $D_m$ and with $Y_m$. A single Lasso of $D_m$ on $(Z_m, W_m)$ is not enough to guard against this bias. Because the instruments absorb much of the predictive power for $D_m$, controls that are correlated with the instrument-driven component of $D_m$ tend to be dropped in that step, even though omitting them is exactly what would bias $\hat\beta$ when the shares are not randomly assigned. Triple selection therefore keeps every control that strongly predicts $D_m$, $Y_m$, or the instrument-driven part of $D_m$. Any control left out is then at most weakly related to both the instrument and the outcome, so the resulting bias is of second order, the product of two small approximation errors. This is what makes conventional inference after selection valid uniformly over approximately sparse models \citep{belloni2014, chernozhukov2015}.
-
-Let $F_m$ denote any controls forced into the model (the intercept, and in one specification the paper's age and gender controls). For each outcome, the procedure is:
-
-\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*, start=0]
-  \item \textit{Partial out forced controls.} Residualize $Y_m$, $D_m$, $Z_m$, and $W_m$ on $F_m$ (Frisch--Waugh--Lovell), so that forced controls are never penalized.
-  \item \textit{First stage.} Run a Lasso of $D_m$ on $(Z_m, W_m)$, penalizing both. Keep the selected instruments $Z_{S,m}$ and controls $W_{1,m}$, and form the post-Lasso fitted value $\hat D_m = Z_{S,m}'\hat\pi + W_{1,m}'\hat\gamma$ from an OLS regression of $D_m$ on $(Z_{S,m}, W_{1,m})$. When the single Bartik index is the only instrument, it is left unpenalized (partialled out) and only controls are selected.
-  \item \textit{Outcome.} Run a Lasso of $Y_m$ on $W_m$ and keep the selected controls $W_{2,m}$. This is the only outcome-specific step.
-  \item \textit{Instrument-driven variation.} Run a Lasso of $\hat D_m$ on $W_m$ and keep the selected controls $W_{3,m}$.
-  \item \textit{Post-selection 2SLS.} Estimate~\eqref{ts:eq:second} by unpenalized 2SLS, controlling for $F_m$ and $W_{U,m} = W_{1,m} \cup W_{2,m} \cup W_{3,m}$ and instrumenting $D_m$ with $Z_{S,m}$.
-\end{enumerate}
-
-\noindent Two rules complete the procedure. If no instrument survives Step~1, the first stage is too weak at that penalty and we report no estimate. If the selected shares are nearly collinear with each other or with the intercept, the smallest selected share (by mean) is dropped; this rule never binds in our specifications.
-
-\subsubsection{Penalty choice}
+\FloatBarrier
+\subsection{Penalty choice}
+\label{app:ts-penalty}
 Each Lasso solves
 \begin{equation}
   \hat b = \arg\min_{b}\; \frac{1}{n}\sum_{m=1}^{n} \bigl(u_m - x_m'b\bigr)^2 + \frac{\lambda}{n}\sum_{j=1}^{p_{\mathrm{pen}}} \psi_j \lvert b_j \rvert ,
@@ -559,9 +821,11 @@ with $c = 1.1$ and $\gamma_{\mathrm{pen}} = 0.1/\log n$ ($= 0.0217$ at $n = 101$
 
 The plug-in rule controls first-stage estimation error but does not target the precision of $\hat\beta$. \citet{ma2026} propose a rule that does. For a prespecified list of first-stage candidates, each pairing a dictionary of instruments with a penalty, they derive a feasible approximate mean squared error (AMSE) criterion for the IV-Lasso estimator and select the candidate that minimizes it. The criterion trades off how well the Lasso-fitted instrument approximates the optimal instrument $\mathbb{E}(D_m \mid Z_m)$ against a complexity cost that grows with the effective number of selected instruments and with the squared covariance between the first-stage and structural errors, the Lasso analogue of many-instrument bias \citep{donald2001}. Because every sufficiently accurate first stage yields the same first-order distribution for $\hat\beta$ \citep{belloni2012}, this second-order criterion can rank implementations that conventional theory treats as equivalent.
 
-We nevertheless keep the plug-in penalty, for four reasons. First, the criterion chooses only the first stage, and its guarantees require the same fixed set of controls for every candidate. In triple selection the controls are themselves selected, and the Step-3 set depends on the Step-1 penalty through $\hat D_m$, so this requirement fails; the criterion also offers no guidance for Steps~2 and~3, whose purpose is to detect confounders rather than to sharpen the first stage. Second, the theory covers the IV-Lasso estimator, which uses the shrunken Lasso fit as a single instrument, rather than post-Lasso 2SLS on the selected shares, on which our Anderson--Rubin and Hansen $J$ tests rely. Third, the theory assumes strong identification, homoskedastic and independent errors, and a growing number of clearly nonzero first-stage coefficients, so that the effective number of instruments concentrates around its mean. Our design has $n = 101$, first-stage $F$ statistics of about 5--9, two selected shares, and errors that may be correlated within 15 regions. Fourth, the criterion uses the outcome, through residuals from a pilot estimate of $\beta$, so the selected instruments become outcome-specific, and our weak-instrument-robust tests, which presume instruments chosen without reference to $Y_m$, would no longer apply. We therefore report the AMSE criterion as a robustness check (Section~\ref{ts:robustness}) rather than adopt it as the main penalty rule.
+We nevertheless keep the plug-in penalty, for four reasons. First, the criterion chooses only the first stage, and its guarantees require the same fixed set of controls for every candidate. In triple selection the controls are themselves selected, and the Step-3 set depends on the Step-1 penalty through $\hat D_m$, so this requirement fails; the criterion also offers no guidance for Steps~2 and~3, whose purpose is to detect confounders rather than to sharpen the first stage. Second, the theory covers the IV-Lasso estimator, which uses the shrunken Lasso fit as a single instrument, rather than post-Lasso 2SLS on the selected shares, on which our Anderson--Rubin and Hansen $J$ tests rely. Third, the theory assumes strong identification, homoskedastic and independent errors, and a growing number of clearly nonzero first-stage coefficients, so that the effective number of instruments concentrates around its mean. Our design has $n = 101$, first-stage $F$ statistics of about 5--9, two selected shares, and errors that may be correlated within 15 regions. Fourth, the criterion uses the outcome, through residuals from a pilot estimate of $\beta$, so the selected instruments become outcome-specific, and our weak-instrument-robust tests, which presume instruments chosen without reference to $Y_m$, would no longer apply. We therefore report the AMSE criterion as a robustness check (Appendix~\ref{app:ts-robustness}) rather than adopt it as the main penalty rule.
 
-\subsubsection{Conducting inference}
+\FloatBarrier
+\subsection{Conducting inference}
+\label{app:ts-inference}
 The final 2SLS regression treats the selected sets as fixed, which is justified under approximate sparsity \citep{belloni2014}. For each specification and outcome we report:
 \begin{enumerate}[label=(\roman*), leftmargin=*]
   \item heteroskedasticity-robust (HC0) standard errors with normal $p$-values, matching the paper's \texttt{ivreg2, robust} baseline, and the HC1-robust first-stage Wald $F$ statistic for the excluded instruments, which reproduces the paper's $F = 17.35$;
@@ -576,15 +840,9 @@ The final 2SLS regression treats the selected sets as fixed, which is justified 
   Under the maintained assumptions $\check\beta$ and the post-Lasso 2SLS estimate are asymptotically equivalent, so a large gap between them is a warning sign.
 \end{enumerate}
 
-% ---------------------------------------------------------------------
-\subsection{Specification}
-\label{ts:specs}
-
-We estimate ten specifications for all 20 outcomes. The \emph{paper} specification uses the Bartik index with age and gender and no selection, and serves as a replication anchor. \emph{Bartik with selected controls} keeps the paper's index but replaces age and gender with Lasso-selected controls. The \emph{main} specification applies full triple selection to the 35 primary-tier 2008 shares. Variants of the main specification force in the paper's age and gender controls, replace the candidate instruments with the paper's 11 shares, the 68 broad-tier shares, or the 35 primary-tier 2002 shares, scale the plug-in penalty by $0.5$ or $2$, or use the alternative endogenous variable.
-
-% ---------------------------------------------------------------------
-% \subsection{What does lasso select?}
-% \label{ts:selection}
+\FloatBarrier
+\subsection{Selection of instruments and controls}
+\label{app:ts-selection}
 
 \subsubsection{Selection of instruments}
 
@@ -696,11 +954,9 @@ Control & (of 7 specs.) & (of 140) & (of 140) \\
 \end{adjustbox}
 \end{table}
 
-% ---------------------------------------------------------------------
-\subsection{Results}
-\label{ts:results}
-
-Table~\ref{ts:tab:main} reports the paper's estimates for all 20 outcomes alongside the two specifications we emphasize: the paper's Bartik index with selected controls, which isolates the effect of selecting controls, and the main specification, which selects both instruments and controls. Table~\ref{ts:tab:indices} compares the three summary indices across all instrument sets. When we use the same specification as the paper, Tables~VI--IX of \citet{ajzenman2023} is reproduced exactly, including 18.61 (6.79) for crime as a top concern and a first-stage $F$ of 17.35. Under our preferred test, however, even the paper's own concern-index estimate is only marginally significant ($p = 0.104$), while its preventive index remains significant ($p = 0.011$).
+\clearpage
+\subsection{Results for all outcomes}
+\label{app:ts-full-results}
 
 \begin{table}[!htbp]
 \centering
@@ -752,234 +1008,6 @@ Outcome & Coef. & (SE) & [$p$] & Coef. & (SE) & [$p$] & Coef. & (SE) & [$p$] \\
 \end{threeparttable}
 \end{adjustbox}
 \end{table}
-
-\begin{table}[!htbp]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{threeparttable}
-\caption{Summary indices across instrument sets}
-\label{ts:tab:indices}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l cccccccc@{}}
-\toprule
- & & Bartik + & Paper's & Main & Age, gender & Broad & 2002 & Alt.\ endog. \\
- & Paper & sel.\ controls & 11 shares & (35 shares) & forced & (68 shares) & shares & variable \\
- & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
-\midrule
-Concern index      & 13.58 & 13.98 & 6.11 & 9.81 & 10.03 & 9.03 & 9.37 & 5.22 \\
-                   & (5.32) & (5.40) & (5.42) & (4.13) & (4.22) & (4.30) & (4.09) & (4.30) \\
-                   & [0.104] & [0.045] & [0.356] & [0.021] & [0.075] & [0.047] & [0.063] & [0.349] \\
-\addlinespace
-Preventive index   & 11.44 & 11.04 & 6.40 & 8.52 & 6.43 & 6.70 & 5.51 & 4.36 \\
-                   & (4.04) & (5.79) & (4.23) & (3.36) & (2.79) & (2.87) & (2.08) & (2.24) \\
-                   & [0.011] & [0.005] & [0.153] & [0.077] & [0.121] & [0.130] & [0.204] & [0.453] \\
-\addlinespace
-Any victimization  & 3.50 & 10.77 & 1.50 & 5.09 & 2.39 & 5.23 & 6.04 & 1.07 \\
-                   & (5.21) & (6.15) & (3.92) & (4.23) & (3.41) & (4.19) & (3.73) & (3.89) \\
-                   & [0.745] & [0.111] & [0.456] & [0.064] & [0.250] & [0.001] & [0.024] & [0.585] \\
-\midrule
-Instruments used   & 1 & 1 & 1 & 2 & 2 & 2 & 3 & 2 \\
-First-stage $F$    & 17.3 & 5.9--13.1 & 3.4--4.3 & 5.6--6.8 & 6.7--7.9 & 5.7--6.7 & 11.3--13.1 & 5.1--6.0 \\
-Controls           & 2 & 11--16 & 11--14 & 9--14 & 11--15 & 8--13 & 9--14 & 9--13 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \textit{Notes:} $N = 101$. Coefficient, HC0 standard error in parentheses, and wild cluster bootstrap Anderson--Rubin $p$-value in brackets (15 regions). First-stage $F$ and the number of controls are ranges across the three indices; the controls count includes forced-in controls. Column~(8) uses the main specification's candidate sets with an endogenous variable based on all foreign-born residents in 2002.
-\end{tablenotes}
-\end{threeparttable}
-\end{adjustbox}
-\end{table}
-
-\emph{Crime concerns.}
-The effect on the concern index survives data-driven selection at a smaller size. The main specification gives 9.81 (4.13), about 28\% below the paper's 13.58, with a wild cluster AR $p$-value of 0.021. The estimate is stable across share-based candidate sets, ranging from 9.03 to 10.03 with $p$-values between 0.021 and 0.075 (Table~\ref{ts:tab:indices}, columns~4--7). Among the components, the effects on crime affecting personal life and quality of life remain sizeable (11.83 and 13.84; $p = 0.090$ and $0.081$), whereas the effect on naming crime a top-two problem falls to 7.31 and is no longer significant ($p = 0.224$). The concern-index result is not robust to the alternative endogenous variable (5.22, $p = 0.349$) or to selecting among the paper's 11 shares (6.11, $p = 0.356$), the latter with a very weak first stage.
-
-\emph{Preventive behavior.}
-The preventive index weakens more. The main estimate is 8.52 (3.36) with $p = 0.077$, and the alternative share sets give 5.51 to 6.70 with $p$-values from 0.12 to 0.20. Of the components, the home-security index remains significant (6.71, $p = 0.042$) and the neighbor-security index is marginal (10.31, $p = 0.067$).
-
-\emph{Victimization.}
-Any victimization is not significant at the 5\% level under HC0 standard errors in any specification, consistent with the paper's null. The region-robust AR test does reject for the broad-share and 2002-share sets ($p = 0.001$ and $0.024$), and in the main specification individual categories such as robbery by surprise ($p = 0.026$) and burglary ($p = 0.016$, with a negative sign) appear significant. As we show in Section~\ref{ts:robustness}, these apparent effects disappear once each outcome's own 2008 level is dropped from the controls.
-
-We note that keeping the paper's Bartik index but selecting controls leaves the concern and preventive estimates nearly unchanged (13.98 and 11.04) and lowers the AR $p$-values for all three indices. Victimization rises to 10.77, mainly because its 2008 level enters the control set; without it the estimate is 2.36. The first stage weakens to $F = 5.9$--$13.1$ once the selected controls absorb part of the variation in the index.
-
-% \paragraph{Weaker shares and penalty variation.}
-% Letting the data weight the paper's 11 shares gives weaker and imprecise estimates (concern index 6.11, SE 5.42; $F = 3.4$). At half the plug-in penalty the concern index falls to 2.64 (2.55); at twice the penalty no share survives Step~1.
-
-% ---------------------------------------------------------------------
-\subsection{Limitations}
-\label{ts:robustness}
-
-\begin{table}[!htbp]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{threeparttable}
-\caption{Sensitivity of the main specification}
-\label{ts:tab:sensitivity}
-\small
-\begin{tabular}{@{}l cccc@{}}
-\toprule
- & Post-Lasso & Without own & CHS & \\
- & 2SLS (main) & 2008 level & partialling-out & $0.5\times\lambda$ \\
- & (1) & (2) & (3) & (4) \\
-\midrule
-Crime is a top-two problem & 7.31    & 17.87   & 1.39    & 5.03 \\
-                           & (3.33)  & (6.63)  & (3.58)  & (3.20) \\
-Robbery by surprise        & 2.61    & $-4.72$ & $-0.10$ & $-0.04$ \\
-                           & (1.39)  & (2.47)  & (1.42)  & (0.72) \\
-\addlinespace
-Concern index              & 9.81    & --      & 4.39    & 2.64 \\
-                           & (4.13)  &         & (4.25)  & (2.55) \\
-Preventive index           & 8.52    & 8.58    & 0.63    & 0.54 \\
-                           & (3.36)  & (3.49)  & (2.01)  & (1.90) \\
-Any victimization          & 5.09    & $-0.92$ & $-1.99$ & $-0.50$ \\
-                           & (4.23)  & (4.13)  & (3.41)  & (2.45) \\
-\midrule
-Controls per outcome       & 9--14   & 8--13   & 9--14   & 25--35 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \textit{Notes:} $N = 101$. HC0 standard errors in parentheses. Column~(1) repeats the main specification. Column~(2) removes the outcome's own 2008 level from the selected controls; for the concern index it is not selected, so the entry is omitted. Column~(3) is the orthogonal estimator~\eqref{ts:eq:orth} on the same selected sets. Column~(4) halves the plug-in penalty, which selects six instruments.
-\end{tablenotes}
-\end{threeparttable}
-\end{adjustbox}
-\end{table}
-
-We acknowledge several limitations with our high-dimensional IV identification strategy. First, the validity of the selected instruments remains an unverified assumption. The Argentina and Germany shares carry the identification, but the paper's pre-trend evidence and its Rotemberg-weight argument \citep{goldsmithpinkham2020} concern Peru. Balance and pre-trend diagnostics for the two selected shares have not yet been run, and selecting them for predictive power does not establish their exogeneity.
-
-Second, weak first stages and the small sample limit the reliability of conventional inference. Across outcomes, the median first-stage $F$ is about 7 in the main specification (range 5.0--8.9), compared with 17.35 in the paper, and the sample contains only 101 municipalities in 15 regions. The weak first stages make conventional HC0 $t$-tests unreliable \citep{staiger1997}, while the small number of regions limits the reliability of conventional clustered standard errors. We therefore treat the wild cluster AR $p$-values as the headline inference, combining weak-instrument-robust testing with a bootstrap that accounts for regional dependence \citep{andrews2019, cameron2008}.
-
-Finally, the estimates are sensitive to the penalty level, baseline outcome controls, and estimator (Table~\ref{ts:tab:sensitivity}). Halving the plug-in penalty reduces the concern-index estimate from 9.81 to 2.64 and the preventive-index estimate from 8.52 to 0.54; doubling it leaves no selected instrument. Removing each outcome's own 2008 level changes the estimate for crime as a top-two problem from 7.31 to 17.87 and for any victimization from 5.09 to $-0.92$. This control partly predicts the change mechanically because the 2008 survey sampling error enters the 2017$-$2008 change with the opposite sign. The partialling-out estimator also gives smaller concern and preventive effects (4.39 and 0.63), suggesting that the asymptotic approximation is strained at this sample size and first-stage strength. Appendix~\ref{app:ts-robustness} reports the AMSE-based first-stage exercise and the municipality-indicator and over-identification diagnostics.
-
-% ---------------------------------------------------------------------
-% END SOURCE block-16
-
-
-\FloatBarrier
-\section{Conclusion}
-\label{sec:conclusion}
-\label{ts:summary}
-
-Our interest in heterogeneous immigration effects motivates an NPIV extension of the original paper. The linear IV specification of \citet{ajzenman2023} imposes a common effect and therefore cannot reveal how the immigration slope varies with commune age, education, or time. We use neural NPIV to allow these effects to vary flexibly. In the full panel, preventive behavior is the only outcome with a positive, statistically significant overall AMTE at the 5\% level. By contrast,\subsection{Results} crime concerns and victimization are insignificant. These findings support the original paper's results for preventive behavior and the absence of a statistically detectable victimization effect, but do not recover its significant effect on crime concerns. None of the nine age-group, education-group, or time contrasts is significant after the Holm adjustment for multiple testing, and no flat-curve test rejects constant slopes at the 5\% level. The confidence intervals still allow meaningful differences, so the lack of significant heterogeneity does not establish that immigration effects are identical across groups or years.
-
-% Instrument validity, weak identification, and contemporaneous covariates limit the interpretation of the NPIV estimates. Identification requires the origin shares, interacted with time, to be unrelated to other commune trends \citep{gpss2020}, and our inference is not robust to weak identification \citep{andrewsstocksun2019}. The bootstrap is a conditional approximation without theory for early-stopped neural NPIV derivatives, and the sample of 101 communes limits power to detect differences in slopes. Age and education are measured contemporaneously and may themselves respond to immigration, so conditioning on them does not automatically identify the total causal effect of immigration or moderation by predetermined traits.
-
-Further work should assess the identifying variation and the stability of the estimated effects in the reported specification. Examining how the origin shares and their interactions with year relate to age, male share, and education would help assess how much identifying variation remains after conditioning on these covariates. Refitting with more initializations would help separate optimization noise from sampling uncertainty. Using household-head schooling from the 2006 CASEN survey as a robustness check would retain education as a covariate while providing a predetermined measure that does not rely on the crosswalk. These checks would clarify how much the estimated differences reflect stable commune characteristics rather than contemporaneous population composition.
-
-Triple-selection Lasso IV supports the paper's central finding that immigration raised crime-related concerns in Chilean municipalities. The concern-index effect survives data-driven selection of both instruments and controls, shrinks by about 28\%, and is, if anything, more significant under weak-instrument-robust inference than the paper's own estimate. The evidence for preventive behavior is weaker, and victimization remains insignificant under conventional inference, in line with the paper's null result for crime itself. Choosing the first stage with the AMSE criterion of \citet{ma2026} instead of the plug-in penalty selects much richer first stages but leaves the direction of the concern and preventive-behavior effects unchanged.
-
-These conclusions rest on a different source of identification from the paper's, namely the Argentina and Germany shares rather than Peru, on weak first stages, and on choices about the penalty level and baseline outcome controls to which the estimates are sensitive. Several extensions would sharpen these conclusions. We could conduct balance and pre-trend tests for the Argentina and Germany shares and compare the results with those for Peru. A pre-specified rule could determine whether each outcome's 2008 level may enter the pool, with pre-2008 levels as the natural alternative. We could also drop single-municipality indicators from the pool or report results both with and without them. Finally, a robustness check could force in the confounders flagged ex ante (the 2008 immigrant stock, log income, and the university share of 2002 immigrants).
-
-\FloatBarrier
-\printbibliography
-\clearpage
-\appendix
-\counterwithin{table}{section}
-\renewcommand*{\theHequation}{\thesection.\arabic{equation}}
-
-% BEGIN SOURCE block-17: paper/background_appendix.tex
-% Appendix to the background sections (compact version).
-% Detailed data construction, the dataset overview table, and the full design equations.
-% In the main paper, \input{background_appendix} after \appendix.
-
-\section{Data Construction}
-\label{app:data}
-
-This appendix details the construction of the two datasets summarized in Section~\ref{sec:data}.
-
-{\renewcommand{\thetable}{A.\arabic{table}}
-\begin{table}[htbp]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{threeparttable}
-\caption{Overview of the two datasets}
-\label{tab:data_overview}
-\footnotesize
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}
-                >{\raggedright\arraybackslash}p{0.39\textwidth}
-                >{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
-\toprule
- & \textbf{Cross-section} (high-dimensional IV) & \textbf{Panel} (NPIV) \\
-\midrule
-Sources & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.80\textwidth}@{}}{ENUSC victimization survey (2003--2017); visa and residence-permit records (2005--2018); 2002 Census; CASEN household surveys (2000--2006; cross-section only); INE population projections} \\
-\midrule
-Unit and sample & 101 municipalities; 2017$-$2008 changes & 101 communes $\times$ 10 years (2008--2017); 1,010 cells \\
-Outcomes & The paper's 20 outcomes: crime concerns, perceived crime trends, preventive behavior, victimization & Three indices: crime concerns, preventive behavior, total victimization \\
-Endogenous variable & Change in log immigrants per capita & Log immigrants per capita \\
-Instruments & 2008 nationality shares: 35 primary-tier nationalities (main); paper's 11; 68 broad-tier; 2002 shares; Bartik index & 2008 nationality shares of the paper's 11 nationalities \\
-Controls and moderators & 98 pre-treatment municipal characteristics, selected by Lasso; paper's age and gender controls & Commune and year effects; respondents' mean age and share male; moderators: age, education, year \\
-\bottomrule
-\end{tabular}
-\end{threeparttable}
-\end{adjustbox}
-\end{table}
-
-\subsection{Sources}
-\label{app:sources}
-
-\emph{Immigration.} The Chilean Department of State records every visa and permanent-residence permit it grants, with the holder's nationality, municipality of residence, and date. The replication package contains about 2.39 million such records for 2005--2018. They cover authorized immigration only. Because permits measure flows, the paper builds stocks from a starting point: the 2002 Census, which records every resident's country of birth. Following the paper's code, we exclude foreign-born residents who reported living abroad five years before the census; this leaves 184,271 foreign-born residents matched to their municipalities and countries of birth.
-
-\emph{Outcomes.} The Encuesta Nacional Urbana de Seguridad Ciudadana (ENUSC) is an annual victimization survey run by Chile's National Institute of Statistics. Its 2008--2017 waves contain about 250,000 respondents in 101 municipalities, which together hold about 80 percent of the national population and about 95 percent of its immigrants. In each sampled household, one randomly selected member answers the questions on crime concerns, perceived crime trends, preventive behavior, and victimization. The survey's methodology changed in 2008, so the earlier waves (2003, 2005, and 2006) are not directly comparable; we use them only as pre-period controls.
-
-\emph{Other sources.} The CASEN household survey provides municipal socioeconomic characteristics; we use its 2000, 2003, and 2006 waves, all before the period of analysis. Population counts for computing immigration rates come from the National Institute of Statistics' municipal projection for 2010, which the paper applies to every year. Finally, the UN bilateral migrant-stock data supply the shifts of the paper's shift-share instrument; we use them only to reproduce the paper's estimates.
-
-\subsection{Immigration Measures and Nationality Shares}
-
-A municipality's immigrant stock in year $t$ is its 2002 Census count of foreign-born residents plus all permits granted to its residents from 2005 through $t$. The two datasets inherit two versions of this measure from the paper. In the cross-section, the census base counts only the 13 nationalities in the paper's instrument and controls (the 11 instrument countries plus Germany and Italy), and the endogenous variable is the 2008--2017 change in $\ln(1 + 1000\cdot\text{immigrants per 100,000 residents})$. In the panel, the census base counts all foreign-born residents, and the endogenous variable is $A_{mt} = \ln(1 + \text{immigrants per 10,000 residents})$. Both are approximately the log of the immigrant stock per capita. The cross-section also includes the paper's separate measures for permanent-residence permits and for visas.
-
-The instruments are built from each municipality's 2008 nationality mix. For the paper's 11 countries we use the paper's shares, which divide each nationality's 2008 stock by the 13-nationality total. For the expanded instrument set we construct new shares for every nationality, applying the same definition in the numerator and the denominator: each nationality's 2002 Census count plus its 2005--2008 permits, divided by the corresponding total over all nationalities. Chile is excluded, and the 4,153 census residents (2.3 percent) whose country of birth is coded without a name enter only the denominators. In the sample, 123 nationalities had immigrants in 2008. We keep those that pass one of two thresholds, fixed before estimation. The primary tier requires at least 500 immigrants in 2008 across the 101 municipalities and a presence in at least 25 of them; 35 nationalities qualify, including 10 of the paper's 11 (Haiti, with 406, does not). The broad tier requires at least 50 immigrants and a presence in at least 10 municipalities; 68 nationalities qualify. We also construct the corresponding shares from the 2002 Census alone, which predate the permit flows entirely.
-
-Two checks confirm the construction. Rebuilding the paper's 2008 shares from the raw permit and census records reproduces the published values to within $3 \times 10^{-8}$, and our expanded shares for the paper's 11 countries have correlations of 0.94 to 0.98 with the paper's, differing only because of their broader census base. In building the expanded shares we also harmonize municipality codes: the census files use the pre-2010 codes for Quilpu\'e, Limache, and Villa Alemana, while the permit records and the ENUSC use the codes adopted when the Marga Marga province was created in 2010.
-
-\subsection{The Cross-Sectional Dataset}
-
-The cross-section has one observation for each of the 101 municipalities, and follows the paper's design in measuring variables as 2017$-$2008 changes. Its outcomes are the 20 outcomes of the paper's Tables~6--9, each a municipal mean of individual responses, multiplied by 100 so that coefficients are in percentage points. They cover four groups: crime concerns (five indicators and a summary index), perceived crime trends in the respondent's neighborhood, municipality, and country, crime-preventive behavior (indices of home and neighborhood security measures, weapon ownership, and a summary index), and victimization (six offense types and their total). The summary indices are first principal components of their component indicators, estimated on the pooled 2008 and 2017 respondents and rescaled to lie between 0 and 100.
-
-The dataset contains every candidate instrument: the paper's Bartik index, the paper's 11 shares and their permit-type variants, the primary- and broad-tier expanded shares, and the 2002 shares. It also contains the paper's two controls, the mean age and share male of household heads. The paper's text describes these as 2017 values, but its code takes them from the 2006 CASEN, so they too are pre-treatment. The pool of candidate controls for the triple-selection procedure contains 98 pre-treatment variables: CASEN 2000, 2003, and 2006 income, schooling, and demographics; the education, age, and sex composition of the 2002 foreign-born population; 2008 immigration levels; the 2008 levels of the outcomes; their 2003, 2005, and 2006 levels from the earlier ENUSC waves, with indicators for municipalities those waves do not cover; the 2008 ethnic distance between immigrants and Chileans; and log population. We exclude variables that could respond to immigration, such as later CASEN waves, and local radio coverage, which is measured only in 2019. Reproducing the paper's estimates on this dataset gives the same 2SLS coefficient for crime as a top concern, 18.61 (s.e.\ 6.79), as its Table~6.
-
-\subsection{The Panel Dataset}
-\label{app:panel}
-
-The panel starts from the paper's individual-level file, which links each ENUSC respondent from 2008--2017 to the immigration measures of his or her commune and year. For each outcome, we keep the respondents with no missing values in that outcome, age, sex, the endogenous variable, or the paper's instrument (180,039, 243,096, and 244,115 respondents for the three outcomes), and average them within commune-years. The result is a balanced panel of 101 communes over 10 years, or 1,010 cells, which receive equal weight in estimation.
-
-The panel has three outcomes, each multiplied by 100: the crime-concern summary index, the preventive-behavior summary index, and total victimization. The two summary indices are the paper's panel versions, whose principal components are normalized over all 2008--2017 respondents. The endogenous variable is $A_{mt}$, defined above. The instruments are the paper's 11 nationality shares, which are fixed within a commune; they enter the first-stage density model together with age, male share, education, and year, so the network can learn how the shares' predictive power varies over time. The paper's Bartik index and UN shifts are kept only to verify the sample: multiplying the shares by the shifts and summing reproduces the paper's instrument to within $10^{-5}$. The controls are the mean age and share male of the same respondents who define each outcome's cell means, together with the annual education share defined below; year enters as a categorical variable. Commune and year effects are absorbed in estimation.
-
-All reported AMTEs and heterogeneity estimates include an annual education covariate: the share of respondents aged 25 or older who completed secondary school or more. The ENUSC renumbered its education categories in 2015, so we map the 2008--2014 codes to the 2015 scheme by matching each code's distribution of last grade completed and completion status. This crosswalk is inferred rather than taken from the official survey documentation, but the completed-secondary share does not depend on the codes whose mapping is uncertain. Codes for missing or unknown education are treated as missing, never as no schooling. With the crosswalk, the national share rises smoothly from 0.555 in 2008 to about 0.66 in 2017, without a break in 2015; the 2014 wave sits 3 to 4 points above trend, which reflects the composition of that wave's sample. The moderator is measured separately in each commune-year and enters both NPIV stages. Age is the contemporaneous cell mean.
-
-\subsection{Limitations of the Data in Detail}
-
-Several features of the data qualify the analysis. First, the cross-section and the panel use different census bases for the endogenous variable, inherited from the paper, so their coefficients are on somewhat different scales and should not be compared directly. Second, the summary indices are normalized differently in the two datasets, so their 2017$-$2008 changes differ slightly across them. Third, the immigrant stock cumulates permits without subtracting departures, and counts a person who receives a visa and later permanent residence twice. Fourth, because the paper's census files and permit records use different codes for the three Marga Marga municipalities, the paper's own 2008 shares for those municipalities omit their 2002 census base; our expanded shares correct this, but we keep the paper's shares unchanged for replication. Fifth, shares fixed in 2008 cannot predict the large Haitian and Venezuelan arrivals of 2016--2017, which came from communities that were small in 2008, so the instruments identify the effect mainly from the growth of established communities. Finally, the panel's age, sex, and annual education controls are contemporaneous: since the ENUSC samples all residents, they may partly reflect the composition changes that immigration itself causes.
-}
-
-\section{The Original Design}
-\label{app:design}
-
-{\renewcommand{\theequation}{B.\arabic{equation}}\setcounter{equation}{0}
-The paper follows \citet{bianchi2012} in decomposing a municipality's immigration growth by nationality. Let $migr_{m}$ denote the log of immigrants per capita in municipality $m$, and $MIGR^{n}_{m}$ the stock of immigrants of nationality $n$. The 2008--2017 change in immigration is approximately
-\begin{equation}
-\Delta migr_{m} \approx \sum_{n} \theta^{n}_{m,2008}\, \Delta \ln MIGR^{n}_{m} - \Delta pop_{m},
-\qquad
-\theta^{n}_{m,2008} = \frac{MIGR^{n}_{m,2008}}{\sum_{n'} MIGR^{n'}_{m,2008}},
-\label{eq:decomposition}
-\end{equation}
-where $\Delta pop_{m}$ is the change in log population and $\theta^{n}_{m,2008}$ is nationality $n$'s share of the municipality's immigrants in 2008. Because local growth rates $\Delta \ln MIGR^{n}_{m}$ may respond to local conditions, the instrument replaces them with each nationality's growth in destinations other than Chile, $\Delta \ln MIGR^{n}_{-\mathrm{Chile}}$, measured from UN bilateral migrant-stock data:
-\begin{equation}
-\widehat{\Delta migr}_{m} = \sum_{n} \theta^{n}_{m,2008}\, \Delta \ln MIGR^{n}_{-\mathrm{Chile}}.
-\label{eq:bartik_app}
-\end{equation}
-The UN data cover 11 origin countries, which account for 87 percent of the permits granted in 2008. The paper then estimates, across the 101 municipalities,
-\begin{equation}
-\Delta y_{m} = \beta\, \Delta migr_{m} + X_{m}'\delta + \varepsilon_{m},
-\qquad
-\Delta migr_{m} = \pi\, \widehat{\Delta migr}_{m} + X_{m}'\gamma + v_{m},
-\label{eq:tsls}
-\end{equation}
-by two-stage least squares, where $\Delta y_{m}$ is the 2008--2017 change in an outcome and $X_{m}$ contains the municipal mean age and share male of household heads.
-}
-% END SOURCE block-17
-
 
 \clearpage
 \section{Additional Robustness Checks for Triple-Selection IV}

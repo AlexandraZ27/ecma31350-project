@@ -1,8 +1,11 @@
-# Data requirements
-
-# The rep_data/ folder is excluded from this repository.
-# To reproduce the analysis, download the replication data from:
-# https://www.openicpsr.org/openicpsr/project/161061/version/V1/view
-
-# Unzip the downloaded file and place its contents in
-# a folder named rep_data/ in the project root.
+# Dependencies for the scripts supporting paper/final_paper.tex.
+# This is not an exact reproduction lock file; see README.md and saved run manifests.
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+torch
+matplotlib
+threadpoolctl
+# Optional: pyarrow (the dataset builder falls back to Stata .dta output).

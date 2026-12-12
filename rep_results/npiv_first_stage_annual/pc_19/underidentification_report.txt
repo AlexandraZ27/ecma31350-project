@@ -1,5 +1,0 @@
-Commune-clustered KP rk LM: chi-square(8) = 16.511014, p = 0.03562331.
-H0: rank(Pi) < 4; H1: rank(Pi) = 4.
-Reject underidentification at 5%, but not at 1%.
-Rejection does not establish strong identification; this is distinct from the rk Wald F diagnostic.
-Reproduce: python3 rep_scripts/npiv_underidentification.py --outcome pc_19

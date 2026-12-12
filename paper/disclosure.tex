@@ -1,0 +1,33 @@
+% Compile from paper/: latexmk -lualatex -synctex=1 disclosure.tex
+% The PDF and build intermediates are written to paper/aux/ by .latexmkrc.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+
+% Use the same shared course style as final_paper.tex.
+\IfFileExists{../../../adenc.sty}{%
+  \usepackage[header=false,clearsection=false]{../../../adenc}
+}{%
+  \usepackage[header=false,clearsection=false]{../../../../adenc}
+}
+\emergencystretch=2em
+
+\title{Heterogeneous Effects of Immigration on Crime Perceptions\\[0.5em]
+\large Author Contributions and AI Use Disclosure}
+\author{Oscar Barnes \and Alex Zhao \and Alexandra Zhou \and Yuao Zhou}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Delegation of responsibilities}
+
+Oscar Barnes reviewed the literature, described the original paper's methods and findings, and constructed the datasets. Alex Zhao researched and implemented triple selection for high-dimensional IV. Alexandra Zhou described and implemented the NPIV estimator. Yuao Zhou conducted inference on heterogeneous treatment effects using NPIV.
+
+Each member drafted their corresponding section, and Alexandra Zhou edited the final draft. All members contributed to brainstorming the project's objectives and identification strategies.
+
+\section{AI use disclosure}
+
+We developed the analysis scripts in close collaboration with generative AI, which also helped prepare the paper's \LaTeX{} source. We remain responsible for the identification strategy, methodological research, model specification, implementation decisions, and economic narrative.
+
+\end{document}

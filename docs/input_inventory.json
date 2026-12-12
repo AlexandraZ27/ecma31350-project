@@ -1,0 +1,175 @@
+{
+  "checked_on": "2026-12-12",
+  "scope": "Input paths for retained scripts; data availability was recorded before any archive moves. Optional inputs can still matter for exactly reproducing the saved candidate set.",
+  "derived_cross_section_present_before_cleanup": false,
+  "inputs": [
+    {
+      "path": "rep_data/Replication/data/analysis/enusc_IV.dta",
+      "present_before_cleanup": true,
+      "bytes": 270101,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/analysis/enusc_IV_share2002.dta",
+      "present_before_cleanup": true,
+      "bytes": 270101,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/analysis/IV_panel.dta",
+      "present_before_cleanup": true,
+      "bytes": 228462501,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/analysis/TableI.dta",
+      "present_before_cleanup": true,
+      "bytes": 35155,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/analysis/enusc_OLS.dta",
+      "present_before_cleanup": true,
+      "bytes": 184493001,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Original-paper fixed-effects replication."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/IV_panel.dta",
+      "present_before_cleanup": true,
+      "bytes": 1012063,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/CensoInmigr2002.dta",
+      "present_before_cleanup": true,
+      "bytes": 51387,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/censo_etnias.dta",
+      "present_before_cleanup": true,
+      "bytes": 19726803,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/controlesCASEN06.dta",
+      "present_before_cleanup": true,
+      "bytes": 34215,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/controlesCASEN03.dta",
+      "present_before_cleanup": true,
+      "bytes": 15023,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/controlesCASEN00.dta",
+      "present_before_cleanup": true,
+      "bytes": 17463,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/controlesCASEN06_17.dta",
+      "present_before_cleanup": true,
+      "bytes": 174995,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/collapse2002.dta",
+      "present_before_cleanup": true,
+      "bytes": 92091,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/collapse2002_2.dta",
+      "present_before_cleanup": true,
+      "bytes": 20859,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/pre03.dta",
+      "present_before_cleanup": true,
+      "bytes": 47342,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/pre05.dta",
+      "present_before_cleanup": true,
+      "bytes": 49403,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/pre06.dta",
+      "present_before_cleanup": true,
+      "bytes": 49403,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/intermediate/distance_index.dta",
+      "present_before_cleanup": true,
+      "bytes": 141195,
+      "present_after_cleanup": true,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/raw/immigration_Correciones.dta",
+      "present_before_cleanup": false,
+      "bytes": null,
+      "present_after_cleanup": false,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/raw/countTS.dta",
+      "present_before_cleanup": false,
+      "bytes": null,
+      "present_after_cleanup": false,
+      "required_for_dataset_builder": false,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    },
+    {
+      "path": "rep_data/Replication/data/raw/cod_com.dta",
+      "present_before_cleanup": false,
+      "bytes": null,
+      "present_after_cleanup": false,
+      "required_for_dataset_builder": true,
+      "purpose": "Read by the dataset builder; panel and moderator scripts also use analysis/IV_panel.dta and intermediate/controlesCASEN06.dta."
+    }
+  ]
+}
