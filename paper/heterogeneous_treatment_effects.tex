@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\def\bibfont{\small}
+\setlength{\bibsep}{2pt}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Heterogeneous Marginal Effects of Immigration by Age, Education, and Time}
+\end{center}
+
+% ==================================================================
+\section{Methodology}
+\label{sec:method}
+% ==================================================================
+
+We extend the full neural panel NPIV specification, which applies the approach of \citet{deepiv} to the commune panel of \citet{immigration}, to ask whether the marginal effect of immigration varies with commune age, commune education, and year. The data cover 101 communes from 2008 to 2017 ($n=1{,}010$ commune-years). Outcomes are cell means of crime concerns, preventive behavior, and victimization, multiplied by 100 respectively. Specifically, treatment is $A_{mt}=\log(1+r_{mt})$, where $r_{mt}$ is immigrants per 10,000 residents, and the instruments are the eleven 2008 origin shares (where for each commune, the shares describe its immigrant population in 2008, before the decade's large immigration increase, broken down by country of origin.) For each outcome we estimate
+\begin{equation}
+Y_{mt}=\alpha_m+b_t+g(A_{mt},W_{mt},t)+u_{mt},\qquad W_{mt}=(\mathit{age}_{mt},\mathit{male}_{mt},E_{mt}),
+\label{eq:model}
+\end{equation}
+where $g$ is a neural network taking treatment, controls, and year jointly, and $\alpha_m$, $b_t$ are commune and year effects. The only change from the specification without education (the \emph{reference specification}) is the education measure $E_{mt}$, which enters both stages. In other words, the new fit is identical -- same data, networks, tuning, folds and random seeds -- except that education is added as an input to both networks. Under completeness \citep{neweypowell}, the slope $\partial_a g$ is identified, and because $g$ takes all inputs jointly, it may vary with age, education, and year.
+
+\paragraph{Moderators.} Age is the annual mean age of respondents. Education is the share of respondents aged 25+ who completed secondary education or more. The survey's education codes changed in 2015 (before 2015, code 3 meant general secondary school; from 2015, general secondary school is code 5), and the pooled labels are valid only from 2015; we reconstructed the 2008--2014 coding by matching each old code's grade and completion profile to a post-2015 level. With this crosswalk, the national share rises smoothly from 0.56 to 0.66, with no break in 2015. Our main specification fixes education at the commune's 2008 value. This measure predates the decade's immigration and therefore cannot itself respond to the treatment, a ``bad control'' risk for the annual measure \citep[Section 3.2.3]{angristpischke2009}. It also asks the more useful question of whether communes that began the period more educated responded differently. Appendix Table~\ref{tab:app} reports a specification with annual education.
+
+\paragraph{Estimation.} Following \citet{deepiv}, a mixture density network \citep{bishop1994} estimates the conditional density of treatment given the shares, controls, and year, cross-fitted over five commune folds. A response network then minimizes the squared outcome residual after integrating $g$ over the fitted density and projecting out the fixed effects. Tuning grids, folds, and seeds match the reference specification, and the final estimate averages five networks trained from different initializations.
+
+\paragraph{Targets.} Let $\widehat\tau_{mt}=\partial_a\widehat g(A_{mt},W_{mt},t)$ be the cell-level marginal effect, in outcome units per unit of $A$. We report equal-weight averages of these slopes, called average marginal treatment effects (AMTEs), defined before any estimate was computed:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Group contrasts}: the AMTE in the highest minus the lowest tercile of the moderator. Terciles are taken over communes for 2008 education and within each year for annual age.
+\item \emph{Standardized curves}: $\widehat\beta_V(v)=|\mathcal R|^{-1}\sum_{r\in\mathcal R}\partial_a\widehat g(a_r,w_r^{(V=v)},t_r)$. Only moderator $V$ is set to $v$, on a fixed set $\mathcal R$ of reference profiles, and we report the change from its 10th to its 90th percentile.
+\item \emph{Time}: the AMTE at the same reference profiles in 2017 minus 2008.
+\end{itemize}
+To prevent extrapolation, reference profiles must lie inside the marginal 5--95\% range and the convex hull of the other covariates in every comparison bin. These comparisons describe how the immigration slope varies with a particular characteristic, not effects of changing it.
+
+\paragraph{Inference.} We use 399 draws of a commune pairs bootstrap \citep{cameron2008}, resampling complete commune histories within the original fold strata. Each draw refits both stages, holding tuning, group cutoffs, and reference profiles fixed. Contrasts are computed within each draw, so they are paired. $P$-values are two-sided centered-bootstrap tail probabilities. A flat-curve test uses the studentized maximum deviation of each curve's points from their mean. Holm adjustments \citep{holm1979} cover the nine declared headline tests: the age, education, and time contrasts for three outcomes.
+
+% ==================================================================
+\section{Results}
+\label{sec:results}
+% ==================================================================
+
+Table~\ref{tab:main} reports all results for the baseline-education specification, with the reference specification shown for comparison.
+
+\paragraph{Overall effect.} Adding 2008 education sharply reduces the estimated marginal effect of immigration: from 0.884 to 0.381 for crime concerns, from 1.132 to 0.245 for preventive behavior, and from 0.980 to 0.033 for victimization. None is significant, and standard errors rise by up to 29\%. The first stage remains strong, but the five response networks reach nearly the same training loss while disagreeing on the sign of the slope. The immigration effect is therefore weakly determined when education enters the model flexibly.
+
+\paragraph{Age.} Older communes have larger estimated immigration slopes for all three outcomes. The tercile contrasts are 0.046, 0.176, and 0.055, and the standardized curves agree. None is statistically reliable: the Holm-adjusted $p$-values are at least 0.945, and no flat-curve test rejects equality.
+
+\paragraph{Education.} We find no education gradient. Tercile contrasts are $-0.013$, $-0.023$, and 0.034, and the flat-curve tests give $p$-values between 0.64 and 0.92. For crime concerns and victimization, the intervals rule out large gradients. For preventive behavior, the standard error of 0.178 leaves differences comparable to the overall effect possible.
+
+\paragraph{Time.} Time is the only dimension with some evidence of heterogeneity. At fixed profiles, the preventive-behavior slope is 1.218 larger in 2017 than in 2008 ($p=0.018$), close to the reference estimate of 1.303, and a constant slope across all ten years is rejected ($p=0.010$). The crime-concerns slope rises by 0.145 ($p=0.065$), and victimization shows no change. These results do not survive the Holm correction (adjusted $p=0.158$ for preventive behavior.
+
+\paragraph{Annual education.} With education measured each year (Appendix Table~\ref{tab:app}), the overall AMTE largely recovers for crime concerns (0.728) and preventive behavior (1.170, $p=0.010$), while victimization remains near zero, echoing the paper's original finding that immigration changes do not have significant effect on actual crime committed. Age and education contrasts remain insignificant after correction. However, the preventive-behavior increase over time disappears (0.065). Both the overall effect and the time pattern thus depend on how education enters the model.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Heterogeneity in the marginal effect of immigration (baseline-education specification)}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+ & Crime concerns & Preventive behavior & Victimization \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A. Overall AMTE}} \\
+Reference (no education) & 0.884$^{*}$ (0.338) & 1.132$^{*}$ (0.613) & 0.980$^{*}$ (0.477) \\
+Baseline education & 0.381 (0.423) & 0.245 (0.793) & 0.033 (0.510) \\
+\quad Initialization range & [$-$0.05, 0.73] & [$-$0.34, 0.79] & [$-$0.34, 0.40] \\[3pt]
+\multicolumn{4}{l}{\textit{Panel B. Age}} \\
+High $-$ low tercile & 0.046 (0.040) & 0.176 (0.116) & 0.055 (0.062) \\
+\quad Holm-adjusted $p$ & 1.000 & 0.945 & 1.000 \\
+90th $-$ 10th percentile curve & 0.087 (0.059) & 0.323$^{*}$ (0.178) & 0.073 (0.090) \\
+\quad Flat-curve $p$ & 0.230 & 0.150 & 0.550 \\[3pt]
+\multicolumn{4}{l}{\textit{Panel C. 2008 education}} \\
+High $-$ low tercile & $-$0.013 (0.045) & $-$0.023 (0.178) & 0.034 (0.074) \\
+\quad Holm-adjusted $p$ & 1.000 & 1.000 & 1.000 \\
+90th $-$ 10th percentile curve & $-$0.038 (0.064) & $-$0.185 (0.219) & 0.033 (0.069) \\
+\quad Flat-curve $p$ & 0.715 & 0.640 & 0.920 \\[3pt]
+\multicolumn{4}{l}{\textit{Panel D. Time: 2017 $-$ 2008 at common profiles}} \\
+Baseline education & 0.145$^{*}$ (0.064) & 1.218$^{**}$ (0.378) & 0.037 (0.085) \\
+\quad Holm-adjusted $p$ & 0.520 & 0.158 & 1.000 \\
+\quad Flat-curve $p$, all years & 0.050 & 0.010 & 0.740 \\
+Reference specification & 0.253$^{**}$ (0.079) & 1.303$^{***}$ (0.353) & $-$0.023 (0.099) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} AMTEs and their differences, in outcome units per unit of $A=\log(1+r)$; 1,010 commune-years, 101 communes. Bootstrap standard errors in parentheses (399 commune pairs-bootstrap draws). Stars use unadjusted centered-bootstrap $p$-values: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$. The initialization range gives the smallest and largest AMTE across the five averaged networks; it is not a confidence interval. Holm adjustment over the nine headline contrasts. Reference profiles differ between specifications, so the two rows of Panel D are not exactly comparable.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% ==================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==================================================================
+
+We find no reliable evidence that the marginal effect of immigration varies with commune age or education. Age contrasts are consistently positive but imprecise, and education contrasts are near zero. For preventive behavior, the intervals still allow meaningful differences, so the right summary is ``no detectable heterogeneity,'' not homogeneity. Time provides the only suggestive evidence: the slope for crime concerns rises in every specification, and the preventive-behavior slope rises when education is fixed at 2008. Most consequentially, the overall effect of immigration is not robust to allowing commune education into the flexible model, and the reference estimates should be presented together with this sensitivity.
+
+\paragraph{Limitations.} Identification requires the origin shares, interacted with time, to be unrelated to other commune trends \citep{gpss2020}. Education is plausibly correlated with origin composition. A flexible network can then use education-by-year terms to mimic the identifying variation, which is consistent with the weakly determined slope we find, and our inference is not robust to weak identification \citep{andrewsstocksun2019}. The bootstrap is a conditional approximation without theory for early-stopped neural NPIV derivatives. With 101 communes, power to detect differences in slopes is limited. Also, the 2008--2014 education crosswalk is inferred, not documented. Age is measured contemporaneously (that is, measured in the same year as the immigration and the outcome), so the age comparisons describe conditional associations rather than moderation by predetermined traits.
+
+\paragraph{Next steps.} The priority is to understand why education changes the overall effect. First, the two education specifications resampled identical communes, so their saved draws allow a paired test of whether they differ. Second, a regression of 2008 education on the origin shares, and of the share-by-year variation on education-by-year terms, would show whether education absorbs the identifying variation. Third, refitting with more initializations (the neural network initial randomly chosen weights) would better help us separate the optimization noise from sampling uncertainty. Fourth, household-head schooling from the 2006 CASEN survey offers a predetermined education measure that does not rely on the crosswalk. Until these diagnostics are complete, claims that immigration effects differ by commune characteristics should still not be treated as completely mature.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\newpage
+\appendix
+\section*{Appendix: Annual-education specification}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Heterogeneity in the marginal effect of immigration (annual-education specification)}
+\label{tab:app}
+\begin{tabular}{lccc}
+\toprule
+ & Crime concerns & Preventive behavior & Victimization \\
+\midrule
+Overall AMTE & 0.728 (0.354) & 1.170$^{**}$ (0.338) & $-$0.087 (0.473) \\
+\quad Initialization range & [0.42, 0.93] & [1.06, 1.32] & [$-$0.46, 0.26] \\[3pt]
+Age: high $-$ low tercile & 0.024 (0.041) & 0.089 (0.086) & 0.110$^{*}$ (0.057) \\
+\quad Holm-adjusted $p$ & 1.000 & 1.000 & 0.480 \\
+Age: 90th $-$ 10th curve & 0.075 (0.061) & 0.216 (0.146) & 0.144$^{*}$ (0.085) \\[3pt]
+Education: high $-$ low tercile & 0.057 (0.046) & 0.105 (0.152) & 0.087 (0.075) \\
+\quad Holm-adjusted $p$ & 1.000 & 1.000 & 1.000 \\
+Education: 90th $-$ 10th curve & 0.149 (0.078) & 0.305$^{*}$ (0.164) & 0.096 (0.077) \\[3pt]
+Time: 2017 $-$ 2008 & 0.181$^{*}$ (0.059) & 0.065 (0.257) & 0.047 (0.078) \\
+\quad Holm-adjusted $p$ & 0.473 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Education is measured in each commune-year; education terciles are formed within each year. The bootstrap uses the same seed and fold strata as Table~\ref{tab:main}. See the notes to Table~\ref{tab:main}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\end{document}
