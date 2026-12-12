@@ -1,0 +1,33 @@
+{
+  "moment_max_error": 9.094947017729282e-13,
+  "coefficient_max_error": 1.1102230246251565e-15,
+  "cluster_covariance_max_error": 9.367506770274758e-17,
+  "real_respondent_ols_check": {
+    "coefficient_max_error": 2.2026824808563106e-13,
+    "cluster_covariance_max_error": 8.54361026370043e-12,
+    "residual_sse_relative_error": 0.0,
+    "scalar_first_stage_coefficient": 5.160690698385105,
+    "scalar_first_stage_cluster_se": 1.2265811430847677
+  },
+  "all_eligible": {
+    "respondents": 244115,
+    "cells": 1010,
+    "raw_share_rank_after_commune_fe": 0,
+    "paper_scalar_instrument_partial_r2": 0.15132042890298247,
+    "paper_scalar_instrument_cv_mse_gain_for_A": 0.0763094053978648
+  },
+  "pc_19": {
+    "respondents": 180039,
+    "cells": 1010,
+    "raw_share_rank_after_commune_fe": 0,
+    "paper_scalar_instrument_partial_r2": 0.15856961236278233,
+    "paper_scalar_instrument_cv_mse_gain_for_A": 0.08177411831056891
+  },
+  "pc_20": {
+    "respondents": 243096,
+    "cells": 1010,
+    "raw_share_rank_after_commune_fe": 0,
+    "paper_scalar_instrument_partial_r2": 0.151385125002927,
+    "paper_scalar_instrument_cv_mse_gain_for_A": 0.07639702734660758
+  }
+}

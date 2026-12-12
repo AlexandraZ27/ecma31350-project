@@ -1,6 +1,6 @@
 PWD /Users/alexandra/Library/CloudStorage/Box-Box/coursework/ThisQuarter/ECMA31350/project
 INPUT /usr/local/texlive/2026/texmf-var/web2c/luahbtex/lualatex.fmt
-INPUT ./NPIV.tex
+INPUT /Users/alexandra/Library/CloudStorage/Box-Box/coursework/ThisQuarter/ECMA31350/project/NPIV.tex
 OUTPUT aux/NPIV.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/tex-ini-files/lualatexquotejobname.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/ltluatex.lua
@@ -15,7 +15,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/lualibs/lualibs-extended.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/lualibs/lualibs-extended-merged.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/luaotfload-log.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/fontloader-basics-gen.lua
-OUTPUT /private/tmp/npiv-texmfvar/m_t_x_t_e_s_t.tmp
+OUTPUT /Users/alexandra/Library/texlive/2026/texmf-var/m_t_x_t_e_s_t.tmp
 INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/luaotfload-parsers.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/luaotfload-configuration.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/luaotfload-status.lua
@@ -63,8 +63,8 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-stage-tables.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/names/luaotfload-names.luc.gz
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/lmroman10-regular.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-regular.luc
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr10.tfm
@@ -259,7 +259,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.lua
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/lmroman10-bold.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/newtx/newtxmath.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/oberdiek/centernot.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/generic/kastrup/binhex.tex
@@ -276,12 +276,12 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/newtx/TeXGyreTermesX.fontspec
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/texgyretermesx-regular.luc
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/texgyretermesx-bold.luc
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/texgyretermesx-italic.luc
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/texgyretermesx-slanted.luc
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/texgyretermesx-bolditalic.luc
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/texgyretermesx-boldslanted.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-regular.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-bold.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-italic.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-slanted.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-bolditalic.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-boldslanted.luc
 INPUT ./aux/NPIV.aux
 OUTPUT aux/NPIV.aux
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/newtx/omlntxmi.fd
@@ -457,7 +457,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/newtx/ntxexa.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/newtx/txexas.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/doublestroke/dsrom8.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/doublestroke/dsrom8.tfm
-INPUT /private/tmp/npiv-texmfvar/luatex-cache/generic/fonts/otl/lmroman9-regular.luc
+INPUT /Users/alexandra/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman9-regular.luc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy7.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm

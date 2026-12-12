@@ -1,0 +1,55 @@
+PANEL FIRST-STAGE DIAGNOSTICS
+
+No second-stage outcome regression is fitted by this script.
+Specification: unweighted respondent observations; individual age/gender controls; commune/year FE.
+Four first-stage targets: A, A*(year-2012.5), A*centered 2008 commune mean age/10,
+and A*centered 2008 commune secondary-completion percentage/10. A = log(1+immigrant rate).
+All four are projected separately onto the same controls and all 99 share-by-year instruments.
+Do not multiply fitted A by the moderators to construct the other fitted endogenous terms.
+Age center: 43.586059 years; education center: 54.945759%.
+
+Education: original 2008 questionnaire p.2; respondents age >=25; completed secondary or higher.
+https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/formularios/2008/cuestionario-v-enusc-2008.pdf?sfvrsn=a60ccf07_2
+
+PRIMARY SAMPLE (also the victimization sample)
+                       term  respondents  partial_r2  shea_partial_r2  cv_within_r2_controls  cv_within_r2_shares  cv_relative_mse_gain  cv_improved_folds
+                immigration       244115    0.394990         0.282493               0.898409             0.890409             -0.078748                  3
+         immigration_x_time       244115    0.649327         0.536896               0.966766             0.980978              0.427633                  5
+      immigration_x_age2008       244115    0.274487         0.267098              -0.017780            -0.029701             -0.011712                  2
+immigration_x_education2008       244115    0.303228         0.321155              -0.001132             0.001102              0.002232                  3
+
+Partial R2: additional in-sample variation explained by excluded instruments after all controls/FE.
+Shea partial R2 additionally reflects collinearity of the fitted endogenous terms.
+CV gain = 1 - held-out SSE(shares)/held-out SSE(controls only). Negative means instruments hurt prediction.
+CV holds out whole communes in five fixed folds. Commune demeaning uses the held-out commune's observed
+history, so this is prediction of within-commune deviations, not forecasts of unknown commune levels.
+The compressed calculation preserves respondent weights and all within-cell control moments exactly.
+
+INSTRUMENT RANK AND LIMITS
+Raw time-invariant shares have rank zero after commune FE.
+Separate shares interacted with year indicators yield 99 excluded instruments; four targets are fitted jointly.
+There are only 101 commune clusters. Inspect held-out fit; high in-sample fit can reflect overfitting.
+The marginal cluster-Wald covariance matrices have condition numbers around 1e9: their very large
+Wald statistics are numerically fragile with 99 restrictions and 101 clusters. Do not treat them as
+credible evidence of strong instruments. Focus on the out-of-sample comparison and joint fit diagnostics.
+diagnostics.csv includes marginal CR0 cluster Wald chi2 tests and chi2/df. These are NOT conditional
+Sanderson-Windmeijer F tests, and no F>10 or Stock-Yogo cutoff should be applied to them.
+No first-stage diagnostic verifies exclusion or establishes precise causal heterogeneity estimates.
+
+ORIGINAL SCALAR BARTIK BENCHMARK (immigration first stage only)
+Partial R2: 0.151320; held-out MSE gain vs controls: 0.076309.
+
+OUTCOME-SPECIFIC SAMPLES (outcomes determine eligibility only)
+sample                        term  respondents  partial_r2  shea_partial_r2  cv_relative_mse_gain
+ pc_19                 immigration       180039    0.403434         0.276488             -0.073443
+ pc_19          immigration_x_time       180039    0.659979         0.536352              0.460023
+ pc_19       immigration_x_age2008       180039    0.289245         0.278651              0.017942
+ pc_19 immigration_x_education2008       180039    0.298272         0.313458              0.000617
+ pc_20                 immigration       243096    0.394836         0.282241             -0.079697
+ pc_20          immigration_x_time       243096    0.649303         0.536263              0.427881
+ pc_20       immigration_x_age2008       243096    0.274324         0.267101             -0.011490
+ pc_20 immigration_x_education2008       243096    0.302507         0.320358              0.001480
+
+Reproduce: python3 rep_scripts/panel_first_stage.py
+Detailed specification, source hashes, and folds: specification.json
+Numerical verification and scalar-paper first-stage benchmarks: validation.json

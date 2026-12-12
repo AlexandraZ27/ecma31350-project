@@ -17,11 +17,14 @@ where there is no interaction between \((A, X)\) and \(U\), the unobserved confo
 Our goal is to learn the contrast function \(f\).
 
 \begin{theorem}
-    \label{thm:iv}
+
     Under IV assumptions and additive unobservable confounders, there exists \(\tilde{f}\) such that
     \begin{enumerate}
         \item \(\E(Y\mid X, \doo(A = a)) -\E(Y\mid X, \doo(A = a')) = \tilde{f}(a, x) - \tilde{f}(a', x)\).
-        \item \(\E(Y \mid Z, X) = \int\tilde{f}(a, x)p(a\mid z, x)\dd{a}\), where \(p(a\mid z, x)\) is the probability density of treatment.
+        \item Let \(p(a\mid z, x)\) is the probability density of treatment,
+        \begin{equation*}
+            \E(Y \mid X = x, Z = z) = \int\tilde{f}(a, x)p(a\mid z, x)\dd{a}
+        \end{equation*}
     \end{enumerate}
     In particular, if there exists a unique function \(g\) satisfying condition 2, then \(\tilde{f} = g\).
 \end{theorem}

@@ -1,0 +1,1091 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{cms/global//global/global/global}
+    \entry{ajzenman2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=ccbeb5a9fbe323da6b98c13ef30fed24}{%
+           family={Ajzenman},
+           familyi={A\bibinitperiod},
+           given={Nicolás},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d90cbd5ca4f025cae3f2a50a228d8f14}{%
+           family={Dominguez},
+           familyi={D\bibinitperiod},
+           given={Patricio},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e519096c2932a2aeb5879cbaf53d1e41}{%
+           family={Undurraga},
+           familyi={U\bibinitperiod},
+           given={Raimundo},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \strng{fullhash}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \strng{fullhashraw}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \strng{bibnamehash}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \strng{authorbibnamehash}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \strng{authornamehash}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \strng{authorfullhash}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \strng{authorfullhashraw}{b79fc31995f84b9bf59c4d8e4fe0fb96}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{American Economic Journal: Applied Economics}
+      \field{number}{4}
+      \field{title}{Immigration, Crime, and Crime (Mis)Perceptions}
+      \field{volume}{15}
+      \field{year}{2023}
+      \field{pages}{142\bibrangedash 176}
+      \range{pages}{35}
+      \verb{doi}
+      \verb 10.1257/app.20210156
+      \endverb
+    \endentry
+    \entry{alesina2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=64e826b22be55f993a32de8986e58901}{%
+           family={Alesina},
+           familyi={A\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a020e0efe31d19fd1425a69cd0871dae}{%
+           family={Miano},
+           familyi={M\bibinitperiod},
+           given={Armando},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5c2f2963924d9ba3ba156a866acfd3f2}{%
+           family={Stantcheva},
+           familyi={S\bibinitperiod},
+           given={Stefanie},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{37ccd5c0cb7d826481e80830552adac1}
+      \strng{fullhash}{37ccd5c0cb7d826481e80830552adac1}
+      \strng{fullhashraw}{37ccd5c0cb7d826481e80830552adac1}
+      \strng{bibnamehash}{37ccd5c0cb7d826481e80830552adac1}
+      \strng{authorbibnamehash}{37ccd5c0cb7d826481e80830552adac1}
+      \strng{authornamehash}{37ccd5c0cb7d826481e80830552adac1}
+      \strng{authorfullhash}{37ccd5c0cb7d826481e80830552adac1}
+      \strng{authorfullhashraw}{37ccd5c0cb7d826481e80830552adac1}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Review of Economic Studies}
+      \field{number}{1}
+      \field{title}{Immigration and Redistribution}
+      \field{volume}{90}
+      \field{year}{2023}
+      \field{pages}{1\bibrangedash 39}
+      \range{pages}{39}
+      \verb{doi}
+      \verb 10.1093/restud/rdac011
+      \endverb
+    \endentry
+    \entry{anderson1949}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=9f551bf4b2ca69aea9ce920ba4cd1357}{%
+           family={Anderson},
+           familyi={A\bibinitperiod},
+           given={T.\bibnamedelimi W.},
+           giveni={T\bibinitperiod\bibinitdelim W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=62a17f3760779bdde9c10c546249bb56}{%
+           family={Rubin},
+           familyi={R\bibinitperiod},
+           given={Herman},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \strng{fullhash}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \strng{fullhashraw}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \strng{bibnamehash}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \strng{authorbibnamehash}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \strng{authornamehash}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \strng{authorfullhash}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \strng{authorfullhashraw}{f9a9b33bf571abd1f2f8e34834a2b14e}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Annals of Mathematical Statistics}
+      \field{number}{1}
+      \field{title}{Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations}
+      \field{volume}{20}
+      \field{year}{1949}
+      \field{pages}{46\bibrangedash 63}
+      \range{pages}{18}
+    \endentry
+    \entry{andrews2019}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fffe81ec7237c0735d37245f7d43b67d}{%
+           family={Andrews},
+           familyi={A\bibinitperiod},
+           given={Isaiah},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2d01c3b46f4061430cc9eb2a1f6408a4}{%
+           family={Stock},
+           familyi={S\bibinitperiod},
+           given={James\bibnamedelima H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3011926b49b3aa7b3e8913ca855e42fc}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Liyang},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{55595dd48f58b4787421db14a31a0b98}
+      \strng{fullhash}{55595dd48f58b4787421db14a31a0b98}
+      \strng{fullhashraw}{55595dd48f58b4787421db14a31a0b98}
+      \strng{bibnamehash}{55595dd48f58b4787421db14a31a0b98}
+      \strng{authorbibnamehash}{55595dd48f58b4787421db14a31a0b98}
+      \strng{authornamehash}{55595dd48f58b4787421db14a31a0b98}
+      \strng{authorfullhash}{55595dd48f58b4787421db14a31a0b98}
+      \strng{authorfullhashraw}{55595dd48f58b4787421db14a31a0b98}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Annual Review of Economics}
+      \field{title}{Weak Instruments in Instrumental Variables Regression: Theory and Practice}
+      \field{volume}{11}
+      \field{year}{2019}
+      \field{pages}{727\bibrangedash 753}
+      \range{pages}{27}
+    \endentry
+    \entry{bell2013}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=ad0e4319e00f0c7882fccbe05e05c091}{%
+           family={Bell},
+           familyi={B\bibinitperiod},
+           given={Brian},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=48b1ac01045500b2de1a588af1094fe5}{%
+           family={Fasani},
+           familyi={F\bibinitperiod},
+           given={Francesco},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d805cb2e720d45cb623715f0750f64b0}{%
+           family={Machin},
+           familyi={M\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4033d2f31c17980a558b7f01e01da1c8}
+      \strng{fullhash}{4033d2f31c17980a558b7f01e01da1c8}
+      \strng{fullhashraw}{4033d2f31c17980a558b7f01e01da1c8}
+      \strng{bibnamehash}{4033d2f31c17980a558b7f01e01da1c8}
+      \strng{authorbibnamehash}{4033d2f31c17980a558b7f01e01da1c8}
+      \strng{authornamehash}{4033d2f31c17980a558b7f01e01da1c8}
+      \strng{authorfullhash}{4033d2f31c17980a558b7f01e01da1c8}
+      \strng{authorfullhashraw}{4033d2f31c17980a558b7f01e01da1c8}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Review of Economics and Statistics}
+      \field{number}{4}
+      \field{title}{Crime and Immigration: Evidence from Large Immigrant Waves}
+      \field{volume}{95}
+      \field{year}{2013}
+      \field{pages}{1278\bibrangedash 1290}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1162/REST_a_00337
+      \endverb
+    \endentry
+    \entry{belloni2012}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=d36a7f02195c9b910441b02a96249f50}{%
+           family={Belloni},
+           familyi={B\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=34ab39275e71f8a13687a9ff15151e29}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c75cbe2cefd1e532f636a50892605d06}{%
+           family={Chernozhukov},
+           familyi={C\bibinitperiod},
+           given={Victor},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b38b53cdfa3ce5b62046f22663d5cc6f}{%
+           family={Hansen},
+           familyi={H\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{a8bffb0d311cf18c823ef1b2a70128cf}
+      \strng{fullhash}{4d0db881aac8c5116e443a92ef844fd3}
+      \strng{fullhashraw}{4d0db881aac8c5116e443a92ef844fd3}
+      \strng{bibnamehash}{4d0db881aac8c5116e443a92ef844fd3}
+      \strng{authorbibnamehash}{4d0db881aac8c5116e443a92ef844fd3}
+      \strng{authornamehash}{a8bffb0d311cf18c823ef1b2a70128cf}
+      \strng{authorfullhash}{4d0db881aac8c5116e443a92ef844fd3}
+      \strng{authorfullhashraw}{4d0db881aac8c5116e443a92ef844fd3}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Econometrica}
+      \field{number}{6}
+      \field{title}{Sparse Models and Methods for Optimal Instruments with an Application to Eminent Domain}
+      \field{volume}{80}
+      \field{year}{2012}
+      \field{pages}{2369\bibrangedash 2429}
+      \range{pages}{61}
+    \endentry
+    \entry{belloni2014}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=d36a7f02195c9b910441b02a96249f50}{%
+           family={Belloni},
+           familyi={B\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c75cbe2cefd1e532f636a50892605d06}{%
+           family={Chernozhukov},
+           familyi={C\bibinitperiod},
+           given={Victor},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b38b53cdfa3ce5b62046f22663d5cc6f}{%
+           family={Hansen},
+           familyi={H\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{06002aeef37ce59a9243e6999d2a067d}
+      \strng{fullhash}{06002aeef37ce59a9243e6999d2a067d}
+      \strng{fullhashraw}{06002aeef37ce59a9243e6999d2a067d}
+      \strng{bibnamehash}{06002aeef37ce59a9243e6999d2a067d}
+      \strng{authorbibnamehash}{06002aeef37ce59a9243e6999d2a067d}
+      \strng{authornamehash}{06002aeef37ce59a9243e6999d2a067d}
+      \strng{authorfullhash}{06002aeef37ce59a9243e6999d2a067d}
+      \strng{authorfullhashraw}{06002aeef37ce59a9243e6999d2a067d}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Review of Economic Studies}
+      \field{number}{2}
+      \field{title}{Inference on Treatment Effects after Selection among High-Dimensional Controls}
+      \field{volume}{81}
+      \field{year}{2014}
+      \field{pages}{608\bibrangedash 650}
+      \range{pages}{43}
+    \endentry
+    \entry{bianchi2012}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=4ec7f85dbb31173f2f85fd2242995f17}{%
+           family={Bianchi},
+           familyi={B\bibinitperiod},
+           given={Milo},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=67f85841516d54dcf4c6a398de7fe14e}{%
+           family={Buonanno},
+           familyi={B\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=923ac99211829e8cfa16bc9db26d28df}{%
+           family={Pinotti},
+           familyi={P\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{570fbb5bc42995279111ac70d4e72e91}
+      \strng{fullhash}{570fbb5bc42995279111ac70d4e72e91}
+      \strng{fullhashraw}{570fbb5bc42995279111ac70d4e72e91}
+      \strng{bibnamehash}{570fbb5bc42995279111ac70d4e72e91}
+      \strng{authorbibnamehash}{570fbb5bc42995279111ac70d4e72e91}
+      \strng{authornamehash}{570fbb5bc42995279111ac70d4e72e91}
+      \strng{authorfullhash}{570fbb5bc42995279111ac70d4e72e91}
+      \strng{authorfullhashraw}{570fbb5bc42995279111ac70d4e72e91}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Journal of the European Economic Association}
+      \field{number}{6}
+      \field{title}{Do Immigrants Cause Crime?}
+      \field{volume}{10}
+      \field{year}{2012}
+      \field{pages}{1318\bibrangedash 1347}
+      \range{pages}{30}
+      \verb{doi}
+      \verb 10.1111/j.1542-4774.2012.01085.x
+      \endverb
+    \endentry
+    \entry{borusyak2025}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=bd786f74596fee4b3890f929e06a0f8a}{%
+           family={Borusyak},
+           familyi={B\bibinitperiod},
+           given={Kirill},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=37ff659ee267754271943145f8ae0ce2}{%
+           family={Hull},
+           familyi={H\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bf9f59745c80d75e4b28c948d6b49032}{%
+           family={Jaravel},
+           familyi={J\bibinitperiod},
+           given={Xavier},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4b2963684d5880f4a03af087b5a7ae5c}
+      \strng{fullhash}{4b2963684d5880f4a03af087b5a7ae5c}
+      \strng{fullhashraw}{4b2963684d5880f4a03af087b5a7ae5c}
+      \strng{bibnamehash}{4b2963684d5880f4a03af087b5a7ae5c}
+      \strng{authorbibnamehash}{4b2963684d5880f4a03af087b5a7ae5c}
+      \strng{authornamehash}{4b2963684d5880f4a03af087b5a7ae5c}
+      \strng{authorfullhash}{4b2963684d5880f4a03af087b5a7ae5c}
+      \strng{authorfullhashraw}{4b2963684d5880f4a03af087b5a7ae5c}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Journal of Economic Perspectives}
+      \field{number}{1}
+      \field{title}{A Practical Guide to Shift-Share Instruments}
+      \field{volume}{39}
+      \field{year}{2025}
+      \field{pages}{181\bibrangedash 204}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1257/jep.20231370
+      \endverb
+    \endentry
+    \entry{cameron2008}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=dab37900e0b3d1bbd6b945d99fef4b06}{%
+           family={Cameron},
+           familyi={C\bibinitperiod},
+           given={A.\bibnamedelimi Colin},
+           giveni={A\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d037e69d793c2bd3f19e61d52dd15337}{%
+           family={Gelbach},
+           familyi={G\bibinitperiod},
+           given={Jonah\bibnamedelima B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=666ff5de6a44e31611322ad1b6ddf9d3}{%
+           family={Miller},
+           familyi={M\bibinitperiod},
+           given={Douglas\bibnamedelima L.},
+           giveni={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8ab93612723c51a9a5e7e7030929186a}
+      \strng{fullhash}{8ab93612723c51a9a5e7e7030929186a}
+      \strng{fullhashraw}{8ab93612723c51a9a5e7e7030929186a}
+      \strng{bibnamehash}{8ab93612723c51a9a5e7e7030929186a}
+      \strng{authorbibnamehash}{8ab93612723c51a9a5e7e7030929186a}
+      \strng{authornamehash}{8ab93612723c51a9a5e7e7030929186a}
+      \strng{authorfullhash}{8ab93612723c51a9a5e7e7030929186a}
+      \strng{authorfullhashraw}{8ab93612723c51a9a5e7e7030929186a}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Review of Economics and Statistics}
+      \field{number}{3}
+      \field{title}{Bootstrap-Based Improvements for Inference with Clustered Errors}
+      \field{volume}{90}
+      \field{year}{2008}
+      \field{pages}{414\bibrangedash 427}
+      \range{pages}{14}
+    \endentry
+    \entry{chernozhukov2015}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c75cbe2cefd1e532f636a50892605d06}{%
+           family={Chernozhukov},
+           familyi={C\bibinitperiod},
+           given={Victor},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b38b53cdfa3ce5b62046f22663d5cc6f}{%
+           family={Hansen},
+           familyi={H\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d8b1ae9734f477eac207fdb4e76b4b4d}{%
+           family={Spindler},
+           familyi={S\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{fullhash}{c9b162324f623211e89e821db26af5ab}
+      \strng{fullhashraw}{c9b162324f623211e89e821db26af5ab}
+      \strng{bibnamehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authorbibnamehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authornamehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authorfullhash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authorfullhashraw}{c9b162324f623211e89e821db26af5ab}
+      \field{extraname}{1}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{American Economic Review: Papers \& Proceedings}
+      \field{number}{5}
+      \field{title}{Post-Selection and Post-Regularization Inference in Linear Models with Many Controls and Instruments}
+      \field{volume}{105}
+      \field{year}{2015}
+      \field{pages}{486\bibrangedash 490}
+      \range{pages}{5}
+    \endentry
+    \entry{hdm2016}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c75cbe2cefd1e532f636a50892605d06}{%
+           family={Chernozhukov},
+           familyi={C\bibinitperiod},
+           given={Victor},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b38b53cdfa3ce5b62046f22663d5cc6f}{%
+           family={Hansen},
+           familyi={H\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d8b1ae9734f477eac207fdb4e76b4b4d}{%
+           family={Spindler},
+           familyi={S\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{fullhash}{c9b162324f623211e89e821db26af5ab}
+      \strng{fullhashraw}{c9b162324f623211e89e821db26af5ab}
+      \strng{bibnamehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authorbibnamehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authornamehash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authorfullhash}{c9b162324f623211e89e821db26af5ab}
+      \strng{authorfullhashraw}{c9b162324f623211e89e821db26af5ab}
+      \field{extraname}{2}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{The R Journal}
+      \field{number}{2}
+      \field{title}{hdm: High-Dimensional Metrics}
+      \field{volume}{8}
+      \field{year}{2016}
+      \field{pages}{185\bibrangedash 199}
+      \range{pages}{15}
+    \endentry
+    \entry{donald2001}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=10b27e1a35019b1c05f01c883142b50d}{%
+           family={Donald},
+           familyi={D\bibinitperiod},
+           given={Stephen\bibnamedelima G.},
+           giveni={S\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=058d74ae5e89fbd5a49ebdbe97b4c922}{%
+           family={Newey},
+           familyi={N\bibinitperiod},
+           given={Whitney\bibnamedelima K.},
+           giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{7f93031804604923dab74f069d07d426}
+      \strng{fullhash}{7f93031804604923dab74f069d07d426}
+      \strng{fullhashraw}{7f93031804604923dab74f069d07d426}
+      \strng{bibnamehash}{7f93031804604923dab74f069d07d426}
+      \strng{authorbibnamehash}{7f93031804604923dab74f069d07d426}
+      \strng{authornamehash}{7f93031804604923dab74f069d07d426}
+      \strng{authorfullhash}{7f93031804604923dab74f069d07d426}
+      \strng{authorfullhashraw}{7f93031804604923dab74f069d07d426}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Econometrica}
+      \field{number}{5}
+      \field{title}{Choosing the Number of Instruments}
+      \field{volume}{69}
+      \field{year}{2001}
+      \field{pages}{1161\bibrangedash 1191}
+      \range{pages}{31}
+    \endentry
+    \entry{goldsmithpinkham2020}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=f3ca973d5895ae6e5e148903f7218eca}{%
+           family={Goldsmith-Pinkham},
+           familyi={G\bibinithyphendelim P\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=95a4c478dc1f368c14f4a266def33da7}{%
+           family={Sorkin},
+           familyi={S\bibinitperiod},
+           given={Isaac},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d82e901e935249954400a31db4bed9d5}{%
+           family={Swift},
+           familyi={S\bibinitperiod},
+           given={Henry},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \strng{fullhash}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \strng{fullhashraw}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \strng{bibnamehash}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \strng{authorbibnamehash}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \strng{authornamehash}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \strng{authorfullhash}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \strng{authorfullhashraw}{3ce4feea136f7f4ee132c83fd6e48abb}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{American Economic Review}
+      \field{number}{8}
+      \field{title}{Bartik Instruments: What, When, Why, and How}
+      \field{volume}{110}
+      \field{year}{2020}
+      \field{pages}{2586\bibrangedash 2624}
+      \range{pages}{39}
+    \endentry
+    \entry{hansen1982}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e1954df31fff05759fb382c941707eb0}{%
+           family={Hansen},
+           familyi={H\bibinitperiod},
+           given={Lars\bibnamedelima Peter},
+           giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e1954df31fff05759fb382c941707eb0}
+      \strng{fullhash}{e1954df31fff05759fb382c941707eb0}
+      \strng{fullhashraw}{e1954df31fff05759fb382c941707eb0}
+      \strng{bibnamehash}{e1954df31fff05759fb382c941707eb0}
+      \strng{authorbibnamehash}{e1954df31fff05759fb382c941707eb0}
+      \strng{authornamehash}{e1954df31fff05759fb382c941707eb0}
+      \strng{authorfullhash}{e1954df31fff05759fb382c941707eb0}
+      \strng{authorfullhashraw}{e1954df31fff05759fb382c941707eb0}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Econometrica}
+      \field{number}{4}
+      \field{title}{Large Sample Properties of Generalized Method of Moments Estimators}
+      \field{volume}{50}
+      \field{year}{1982}
+      \field{pages}{1029\bibrangedash 1054}
+      \range{pages}{26}
+    \endentry
+    \entry{hartford2017}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=143a99e1bf9a8f87cdd73994c9a88f4b}{%
+           family={Hartford},
+           familyi={H\bibinitperiod},
+           given={Jason},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=aaab2d46d427908668fc97c86171164b}{%
+           family={Lewis},
+           familyi={L\bibinitperiod},
+           given={Greg},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=91d47c0d6ebf96d50082140932162381}{%
+           family={Leyton-Brown},
+           familyi={L\bibinithyphendelim B\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=16e5ccc34f2ccb8bb3c2e92bb0f64013}{%
+           family={Taddy},
+           familyi={T\bibinitperiod},
+           given={Matt},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {PMLR}%
+      }
+      \strng{namehash}{e68d488e65f79803be728406819939a3}
+      \strng{fullhash}{5a42ed8c588c6f434ee886bbb683ff67}
+      \strng{fullhashraw}{5a42ed8c588c6f434ee886bbb683ff67}
+      \strng{bibnamehash}{5a42ed8c588c6f434ee886bbb683ff67}
+      \strng{authorbibnamehash}{5a42ed8c588c6f434ee886bbb683ff67}
+      \strng{authornamehash}{e68d488e65f79803be728406819939a3}
+      \strng{authorfullhash}{5a42ed8c588c6f434ee886bbb683ff67}
+      \strng{authorfullhashraw}{5a42ed8c588c6f434ee886bbb683ff67}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 34th International Conference on Machine Learning}
+      \field{series}{Proceedings of Machine Learning Research}
+      \field{title}{Deep {IV}: A Flexible Approach for Counterfactual Prediction}
+      \field{volume}{70}
+      \field{year}{2017}
+      \field{pages}{1414\bibrangedash 1423}
+      \range{pages}{10}
+    \endentry
+    \entry{holm1979}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=23b6a8c4d3d9710bb3b84d15d65dc86e}{%
+           family={Holm},
+           familyi={H\bibinitperiod},
+           given={Sture},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \strng{fullhash}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \strng{fullhashraw}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \strng{bibnamehash}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \strng{authorbibnamehash}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \strng{authornamehash}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \strng{authorfullhash}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \strng{authorfullhashraw}{23b6a8c4d3d9710bb3b84d15d65dc86e}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Scandinavian Journal of Statistics}
+      \field{number}{2}
+      \field{title}{A Simple Sequentially Rejective Multiple Test Procedure}
+      \field{volume}{6}
+      \field{year}{1979}
+      \field{pages}{65\bibrangedash 70}
+      \range{pages}{6}
+    \endentry
+    \entry{kleibergen2006}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=26f2b057825ee914608ea92cbc3addf9}{%
+           family={Kleibergen},
+           familyi={K\bibinitperiod},
+           given={Frank},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=829193ccb517e93fb36c3fab5d2fd837}{%
+           family={Paap},
+           familyi={P\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c6b33d55982b66381ff157975404ad21}
+      \strng{fullhash}{c6b33d55982b66381ff157975404ad21}
+      \strng{fullhashraw}{c6b33d55982b66381ff157975404ad21}
+      \strng{bibnamehash}{c6b33d55982b66381ff157975404ad21}
+      \strng{authorbibnamehash}{c6b33d55982b66381ff157975404ad21}
+      \strng{authornamehash}{c6b33d55982b66381ff157975404ad21}
+      \strng{authorfullhash}{c6b33d55982b66381ff157975404ad21}
+      \strng{authorfullhashraw}{c6b33d55982b66381ff157975404ad21}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Journal of Econometrics}
+      \field{number}{1}
+      \field{title}{Generalized Reduced Rank Tests Using the Singular Value Decomposition}
+      \field{volume}{133}
+      \field{year}{2006}
+      \field{pages}{97\bibrangedash 126}
+      \range{pages}{30}
+      \verb{doi}
+      \verb 10.1016/j.jeconom.2005.02.011
+      \endverb
+    \endentry
+    \entry{ma2026}{misc}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=896653717bab89b356e47676ee9e0d74}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Yukun},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d487e303cb4b6b63ca5b2f3c286160ce}{%
+           family={Navjeevan},
+           familyi={N\bibinitperiod},
+           given={Manu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c2508a26b5cd344b0090d2ee5472c529}{%
+           family={Salahub},
+           familyi={S\bibinitperiod},
+           given={Bohdan},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{499075c8f2f4224cb066ec71efa22835}
+      \strng{fullhash}{499075c8f2f4224cb066ec71efa22835}
+      \strng{fullhashraw}{499075c8f2f4224cb066ec71efa22835}
+      \strng{bibnamehash}{499075c8f2f4224cb066ec71efa22835}
+      \strng{authorbibnamehash}{499075c8f2f4224cb066ec71efa22835}
+      \strng{authornamehash}{499075c8f2f4224cb066ec71efa22835}
+      \strng{authorfullhash}{499075c8f2f4224cb066ec71efa22835}
+      \strng{authorfullhashraw}{499075c8f2f4224cb066ec71efa22835}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{arXiv:2609.07033 [econ.EM], version 4}
+      \field{title}{Choosing the Dictionary and Penalty for {IV-LASSO}}
+      \field{year}{2026}
+    \endentry
+    \entry{newey2013}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=058d74ae5e89fbd5a49ebdbe97b4c922}{%
+           family={Newey},
+           familyi={N\bibinitperiod},
+           given={Whitney\bibnamedelima K.},
+           giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \strng{fullhash}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \strng{fullhashraw}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \strng{bibnamehash}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \strng{authorbibnamehash}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \strng{authornamehash}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \strng{authorfullhash}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \strng{authorfullhashraw}{058d74ae5e89fbd5a49ebdbe97b4c922}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{American Economic Review: Papers \& Proceedings}
+      \field{number}{3}
+      \field{title}{Nonparametric Instrumental Variables Estimation}
+      \field{volume}{103}
+      \field{year}{2013}
+      \field{pages}{550\bibrangedash 556}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1257/aer.103.3.550
+      \endverb
+    \endentry
+    \entry{newey2003}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=058d74ae5e89fbd5a49ebdbe97b4c922}{%
+           family={Newey},
+           familyi={N\bibinitperiod},
+           given={Whitney\bibnamedelima K.},
+           giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=52ad8eec8014fdb8f72da420d06eb7e9}{%
+           family={Powell},
+           familyi={P\bibinitperiod},
+           given={James\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \strng{fullhash}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \strng{fullhashraw}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \strng{bibnamehash}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \strng{authorbibnamehash}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \strng{authornamehash}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \strng{authorfullhash}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \strng{authorfullhashraw}{c2700fc3c834f10ec3860a41e2bf97a7}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Econometrica}
+      \field{number}{5}
+      \field{title}{Instrumental Variable Estimation of Nonparametric Models}
+      \field{volume}{71}
+      \field{year}{2003}
+      \field{pages}{1565\bibrangedash 1578}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1111/1468-0262.00459
+      \endverb
+    \endentry
+    \entry{nunziata2015}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ae2400710f0c542d394eb6806509d6e9}{%
+           family={Nunziata},
+           familyi={N\bibinitperiod},
+           given={Luca},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ae2400710f0c542d394eb6806509d6e9}
+      \strng{fullhash}{ae2400710f0c542d394eb6806509d6e9}
+      \strng{fullhashraw}{ae2400710f0c542d394eb6806509d6e9}
+      \strng{bibnamehash}{ae2400710f0c542d394eb6806509d6e9}
+      \strng{authorbibnamehash}{ae2400710f0c542d394eb6806509d6e9}
+      \strng{authornamehash}{ae2400710f0c542d394eb6806509d6e9}
+      \strng{authorfullhash}{ae2400710f0c542d394eb6806509d6e9}
+      \strng{authorfullhashraw}{ae2400710f0c542d394eb6806509d6e9}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Journal of Population Economics}
+      \field{number}{3}
+      \field{title}{Immigration and Crime: Evidence from Victimization Data}
+      \field{volume}{28}
+      \field{year}{2015}
+      \field{pages}{697\bibrangedash 736}
+      \range{pages}{40}
+      \verb{doi}
+      \verb 10.1007/s00148-015-0543-2
+      \endverb
+    \endentry
+    \entry{singh2019}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=b417395e2c10f7be5dbda235bb6fdd4c}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Rahul},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=277241c95489c0dc41e83a400c407cc8}{%
+           family={Sahani},
+           familyi={S\bibinitperiod},
+           given={Maneesh},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1f42dc1a2d390bd84511cbccb6397013}{%
+           family={Gretton},
+           familyi={G\bibinitperiod},
+           given={Arthur},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \strng{fullhash}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \strng{fullhashraw}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \strng{bibnamehash}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \strng{authorbibnamehash}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \strng{authornamehash}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \strng{authorfullhash}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \strng{authorfullhashraw}{0d2d66d61b6e9aceadb21fd56e8576b7}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Kernel Instrumental Variable Regression}
+      \field{volume}{32}
+      \field{year}{2019}
+    \endentry
+    \entry{spenkuch2014}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cee5b4641f85170c12ab5a3c742c6158}{%
+           family={Spenkuch},
+           familyi={S\bibinitperiod},
+           given={Jörg\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{cee5b4641f85170c12ab5a3c742c6158}
+      \strng{fullhash}{cee5b4641f85170c12ab5a3c742c6158}
+      \strng{fullhashraw}{cee5b4641f85170c12ab5a3c742c6158}
+      \strng{bibnamehash}{cee5b4641f85170c12ab5a3c742c6158}
+      \strng{authorbibnamehash}{cee5b4641f85170c12ab5a3c742c6158}
+      \strng{authornamehash}{cee5b4641f85170c12ab5a3c742c6158}
+      \strng{authorfullhash}{cee5b4641f85170c12ab5a3c742c6158}
+      \strng{authorfullhashraw}{cee5b4641f85170c12ab5a3c742c6158}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{American Law and Economics Review}
+      \field{number}{1}
+      \field{title}{Understanding the Impact of Immigration on Crime}
+      \field{volume}{16}
+      \field{year}{2014}
+      \field{pages}{177\bibrangedash 219}
+      \range{pages}{43}
+      \verb{doi}
+      \verb 10.1093/aler/aht017
+      \endverb
+    \endentry
+    \entry{staiger1997}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=effff03798f6c2f47e9bbb095efbf892}{%
+           family={Staiger},
+           familyi={S\bibinitperiod},
+           given={Douglas},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2d01c3b46f4061430cc9eb2a1f6408a4}{%
+           family={Stock},
+           familyi={S\bibinitperiod},
+           given={James\bibnamedelima H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{acd85da75cbda2752eef64952064e29b}
+      \strng{fullhash}{acd85da75cbda2752eef64952064e29b}
+      \strng{fullhashraw}{acd85da75cbda2752eef64952064e29b}
+      \strng{bibnamehash}{acd85da75cbda2752eef64952064e29b}
+      \strng{authorbibnamehash}{acd85da75cbda2752eef64952064e29b}
+      \strng{authornamehash}{acd85da75cbda2752eef64952064e29b}
+      \strng{authorfullhash}{acd85da75cbda2752eef64952064e29b}
+      \strng{authorfullhashraw}{acd85da75cbda2752eef64952064e29b}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Econometrica}
+      \field{number}{3}
+      \field{title}{Instrumental Variables Regression with Weak Instruments}
+      \field{volume}{65}
+      \field{year}{1997}
+      \field{pages}{557\bibrangedash 586}
+      \range{pages}{30}
+    \endentry
+    \entry{webb2023}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=4ae2b24777e3b860e02219dc03481797}{%
+           family={Webb},
+           familyi={W\bibinitperiod},
+           given={Matthew\bibnamedelima D.},
+           giveni={M\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4ae2b24777e3b860e02219dc03481797}
+      \strng{fullhash}{4ae2b24777e3b860e02219dc03481797}
+      \strng{fullhashraw}{4ae2b24777e3b860e02219dc03481797}
+      \strng{bibnamehash}{4ae2b24777e3b860e02219dc03481797}
+      \strng{authorbibnamehash}{4ae2b24777e3b860e02219dc03481797}
+      \strng{authornamehash}{4ae2b24777e3b860e02219dc03481797}
+      \strng{authorfullhash}{4ae2b24777e3b860e02219dc03481797}
+      \strng{authorfullhashraw}{4ae2b24777e3b860e02219dc03481797}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Canadian Journal of Economics}
+      \field{number}{3}
+      \field{title}{Reworking Wild Bootstrap-Based Inference for Clustered Errors}
+      \field{volume}{56}
+      \field{year}{2023}
+      \field{pages}{839\bibrangedash 858}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1111/caje.12661
+      \endverb
+    \endentry
+  \enddatalist
+  \keyalias{andrewsstocksun2019}{andrews2019}
+  \keyalias{deepiv}{hartford2017}
+  \keyalias{gpss2020}{goldsmithpinkham2020}
+  \keyalias{immigration}{ajzenman2023}
+  \keyalias{kernel_npiv}{singh2019}
+  \keyalias{neweypowell}{newey2003}
+  \keyalias{series_npiv}{newey2013}
+  \keyalias{shift_share}{borusyak2025}
+\endrefsection
+\endinput
+

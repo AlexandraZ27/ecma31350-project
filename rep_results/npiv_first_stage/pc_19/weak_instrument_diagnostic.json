@@ -1,0 +1,21 @@
+{
+  "kleibergen_paap_rk_wald_f": 1.97310603723954,
+  "unscaled_rank_wald": 22.40982669340919,
+  "excluded_instruments": 11,
+  "endogenous_terms": 4,
+  "exogenous_columns": 12,
+  "cells": 1010,
+  "communes": 101,
+  "cluster_correction": 1.0325126646403242,
+  "rank_covariance_dimension": 8,
+  "rank_covariance_condition": 6.500706051765024,
+  "squared_partial_canonical_correlations": [
+    0.7309025798551313,
+    0.3319789251766645,
+    0.16986054071621992,
+    0.0034165987290065447
+  ],
+  "p_value": null,
+  "p_value_note": "Weak-identification diagnostic; no ordinary F-test p-value or Stock-Yogo cutoff supplied.",
+  "sample": "pc_19"
+}

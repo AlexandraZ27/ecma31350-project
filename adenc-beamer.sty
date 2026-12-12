@@ -84,9 +84,16 @@
 \RequirePackage{siunitx}
 \RequirePackage{array}
 \RequirePackage{booktabs}
-\RequirePackage{enumitem}
-\setlist[itemize]{topsep=0.3em, itemsep=0.15em, parsep=0em}
-\setlist[enumerate]{topsep=0.3em, itemsep=0.15em, parsep=0em}
+% Keep Beamer's native list labels and overlay support; enumitem overrides them.
+\newcommand{\adenc@listspacing}{%
+  \setlength{\topsep}{0.3em}%
+  \setlength{\itemsep}{0.15em}%
+  \setlength{\parsep}{0em}%
+}
+\appto\@listi{\adenc@listspacing}
+\let\@listI\@listi
+\appto\@listii{\adenc@listspacing}
+\appto\@listiii{\adenc@listspacing}
 
 \RequirePackage{caption}
 \captionsetup{justification=centering}

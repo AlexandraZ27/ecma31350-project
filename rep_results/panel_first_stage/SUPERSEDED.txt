@@ -1,0 +1,7 @@
+These results use the earlier 99 share-by-year instrument specification and
+respondent-level weighting. They do not implement the user's clarified request.
+
+The corrected specification uses the NPIV commune-year cells, equal cell weights,
+11 raw shares, four endogenous terms, and one commune-clustered Kleibergen-Paap
+rk Wald F diagnostic. It is implemented in rep_scripts/npiv_first_stage.py.
+Current results: rep_results/npiv_first_stage/pc_19/report.txt.

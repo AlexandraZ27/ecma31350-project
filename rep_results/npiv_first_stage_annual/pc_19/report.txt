@@ -1,0 +1,19 @@
+ANNUAL-MODERATOR FIRST-STAGE SYSTEM
+
+Commune-clustered Kleibergen-Paap rk Wald F = 2.571395
+Four endogenous terms: immigration; immigration x time; immigration x annual mean age; immigration x annual education.
+Eleven raw origin shares remain fixed at 2008 values.
+Additive controls: annual mean age, annual male share, year indicators, and constant.
+NPIV sample: pc_19; 1,010 equally weighted commune-year cells, 101 communes, 2008-2017.
+Age and education are computed within the same outcome-specific complete-case sample as NPIV.
+Education: secondary completion or higher among respondents age 25+; codes harmonized separately for 2008-2014 and 2015-2017.
+Commune fixed effects omitted because they absorb the time-invariant shares.
+Only first stages fitted. The presentation and baseline-2008 results are not modified.
+
+                          term  partial_r2
+                   immigration    0.649518
+            immigration_x_time    0.005089
+      immigration_x_annual_age    0.070615
+immigration_x_annual_education    0.290025
+
+Reproduce: python3 rep_scripts/npiv_first_stage_annual.py --outcome pc_19

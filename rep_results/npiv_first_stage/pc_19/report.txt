@@ -1,0 +1,19 @@
+NPIV-SAMPLE LINEAR FIRST STAGES: SYSTEM WEAK-INSTRUMENT DIAGNOSTIC
+
+Sample: pc_19; 1,010 equally weighted commune-year cells, 101 communes, 2008-2017.
+Four endogenous terms: immigration, immigration x time, immigration x 2008 age, immigration x 2008 education.
+Excluded instruments: 11 raw origin shares, entered separately in every first stage.
+Controls: constant, current cell mean age and male share, categorical year.
+Commune fixed effects omitted, matching NPIV's first stage; they would absorb all eleven raw shares.
+
+Commune-clustered Kleibergen-Paap rk Wald F = 1.973106
+One system diagnostic for the rank/strength of the four first stages, not an omnibus zero-coefficient test.
+This low value flags weak identification of the four-term system.
+The notes warn that Stock-Yogo critical values do not apply to the clustered KP statistic.
+No ordinary F-test p-value is reported, and F > 10 is not treated as a formal decision rule.
+
+Reference: ref/ln-May7.pdf, printed p. 440, sections 12.3.6-12.3.7 (PDF page 441).
+Implementation/scaling: https://bashtage.github.io/linearmodels/devel/iv/iv/linearmodels.iv.common.kleibergen_paap_f.html
+Validated scalar reduction against statsmodels, basis invariance, canonical roots, and exact NPIV sample matching.
+Predictions and coefficients saved for all four endogenous terms; no second stage fitted.
+Reproduce: python3 rep_scripts/npiv_first_stage.py --outcome pc_19

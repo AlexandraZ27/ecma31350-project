@@ -1,0 +1,16 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'aux/presentation-Alexandra.blg'
+[42] biber-darwin:342> INFO - === Tue Dec  1, 2026, 14:28:07
+[56] Biber.pm:421> INFO - Reading 'aux/presentation-Alexandra.bcf'
+[149] Biber.pm:999> INFO - Using all citekeys in bib section 0
+[159] Biber.pm:4487> INFO - Processing section 0
+[165] Biber.pm:4678> INFO - Looking for bibtex file 'references.bib' for section 0
+[166] bibtex.pm:1713> INFO - LaTeX decoding ...
+[173] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[229] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[229] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[229] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'level = 4' with 'level = 2'
+[229] Biber.pm:4307> INFO - Sorting list 'cms/global//global/global/global' of type 'entry' with template 'cms' and locale 'en-US'
+[229] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[238] bbl.pm:676> INFO - Writing 'aux/presentation-Alexandra.bbl' with encoding 'UTF-8'
+[241] bbl.pm:779> INFO - Output to aux/presentation-Alexandra.bbl
