@@ -4,7 +4,7 @@
 \contentsline {subsection}{\numberline {2.2}Data and findings}{3}{subsection.2.2}%
 \contentsline {subsubsection}{\numberline {2.2.1}Data}{3}{subsubsection.2.2.1}%
 \contentsline {subsubsection}{\numberline {2.2.2}Original design and findings}{4}{subsubsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.3}Limitations}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.3}Limitations}{4}{subsection.2.3}%
 \contentsline {subsubsection}{\numberline {2.3.1}Limitation of the shift-share instrument}{5}{subsubsection.2.3.1}%
 \contentsline {subsubsection}{\numberline {2.3.2}Weak first stage in TSLS}{5}{subsubsection.2.3.2}%
 \contentsline {section}{\numberline {3}Nonparametric instrumental variables}{5}{section.3}%
@@ -14,32 +14,31 @@
 \contentsline {subsubsection}{\numberline {3.2.2}Model selection}{6}{subsubsection.3.2.2}%
 \contentsline {subsubsection}{\numberline {3.2.3}Bootstrap inference}{7}{subsubsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.3}First-stage diagnostics}{7}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Average marginal treatment effects}{7}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Heterogeneous treatment effects}{8}{subsection.3.5}%
-\contentsline {section}{\numberline {4}High-dimensional IV with triple selection}{11}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Model and Candidate Variables}{11}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}The Triple-Selection Procedure}{12}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Specification}{12}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Results}{13}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Limitations}{14}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Conclusion}{15}{section.5}%
-\contentsline {section}{\numberline {A}Data Construction}{18}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Sources}{18}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Immigration Measures and Nationality Shares}{18}{subsection.A.2}%
-\contentsline {subsection}{\numberline {A.3}The Cross-Sectional Dataset}{19}{subsection.A.3}%
-\contentsline {subsection}{\numberline {A.4}The Panel Dataset}{20}{subsection.A.4}%
-\contentsline {subsection}{\numberline {A.5}Limitations of the Data in Detail}{20}{subsection.A.5}%
-\contentsline {section}{\numberline {B}The Original Design}{21}{appendix.B}%
-\contentsline {section}{\numberline {C}NPIV First-Stage Diagnostics}{22}{appendix.C}%
-\contentsline {section}{\numberline {D}Triple-Selection IV: Specification, Inference, and Detailed Results}{23}{appendix.D}%
-\contentsline {subsection}{\numberline {D.1}Candidate variables}{23}{subsection.D.1}%
-\contentsline {subsection}{\numberline {D.2}Penalty choice}{24}{subsection.D.2}%
-\contentsline {subsection}{\numberline {D.3}Conducting inference}{25}{subsection.D.3}%
-\contentsline {subsection}{\numberline {D.4}Selection of instruments and controls}{26}{subsection.D.4}%
-\contentsline {subsubsection}{\numberline {D.4.1}Selection of instruments}{26}{subsubsection.D.4.1}%
-\contentsline {subsubsection}{\numberline {D.4.2}Selection of controls}{27}{subsubsection.D.4.2}%
-\contentsline {subsection}{\numberline {D.5}Results for all outcomes}{29}{subsection.D.5}%
-\contentsline {section}{\numberline {E}Additional Robustness Checks for Triple-Selection IV}{30}{appendix.E}%
-\contentsline {subsection}{\numberline {E.1}An AMSE-based choice of the first stage}{30}{subsection.E.1}%
-\contentsline {subsection}{\numberline {E.2}A single-municipality indicator}{31}{subsection.E.2}%
-\contentsline {subsection}{\numberline {E.3}Over-identification}{31}{subsection.E.3}%
+\contentsline {subsection}{\numberline {3.4}Average marginal treatment effects}{8}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Heterogeneous treatment effects}{9}{subsection.3.5}%
+\contentsline {section}{\numberline {4}High-dimensional IV with triple selection}{12}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Model and candidate variables}{12}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}The triple-selection procedure}{13}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Specification}{13}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Results}{14}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Limitations}{15}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Conclusion}{16}{section.5}%
+\contentsline {section}{\numberline {A}Data construction}{19}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Sources}{19}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Immigration measures and nationality shares}{19}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}The cross-sectional dataset}{20}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}The panel dataset}{21}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}Limitations of the data in detail}{21}{subsection.A.5}%
+\contentsline {section}{\numberline {B}The original design}{22}{appendix.B}%
+\contentsline {section}{\numberline {C}Triple-selection IV: specification, inference, and detailed results}{23}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Candidate variables}{23}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Penalty choice}{24}{subsection.C.2}%
+\contentsline {subsection}{\numberline {C.3}Conducting inference}{25}{subsection.C.3}%
+\contentsline {subsection}{\numberline {C.4}Selection of instruments and controls}{26}{subsection.C.4}%
+\contentsline {subsubsection}{\numberline {C.4.1}Selection of instruments}{26}{subsubsection.C.4.1}%
+\contentsline {subsubsection}{\numberline {C.4.2}Selection of controls}{27}{subsubsection.C.4.2}%
+\contentsline {subsection}{\numberline {C.5}Results for all outcomes}{29}{subsection.C.5}%
+\contentsline {section}{\numberline {D}Additional robustness checks for triple-selection IV}{30}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}An AMSE-based choice of the first stage}{30}{subsection.D.1}%
+\contentsline {subsection}{\numberline {D.2}A single-municipality indicator}{31}{subsection.D.2}%
+\contentsline {subsection}{\numberline {D.3}Over-identification}{31}{subsection.D.3}%

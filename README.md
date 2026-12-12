@@ -17,26 +17,26 @@ The manuscript is [paper/final_paper.tex](paper/final_paper.tex), and the compil
 | `npiv/neural/` | Shared neural estimation code, fixed sample/fold definitions, and retained NPIV results. |
 | `npiv/neural/full_neural_heterogeneity/annual_educ/` | Final NPIV fits, education moderators, target definitions, and 399 bootstrap draws per outcome. |
 | `npiv/neural/full_neural_heterogeneity/audit/` | Education-code and moderator audits supporting the panel construction. |
-| `npiv/neural/full_neural/` | Earlier treatment-density fits and held-out diagnostics used by Appendix C, plus their provenance. Unused treatment-effect outputs have been archived. |
+| `npiv/neural/full_neural/` | Earlier treatment-density fits and held-out diagnostics used by Table 1, plus their provenance. Unused treatment-effect outputs have been archived. |
 | `docs/` | Data dictionary, variable groups, nationality tiers, and input/cleanup inventories. |
 | `miscellaneous/` | Original dataset-build log and municipality-code check output. |
 | `rep_data/Replication/` | Available source-data files read by the retained scripts, plus the original package README. These data are excluded from Git. |
 | `data/` | Derived cross-section and panel datasets produced by the builder; excluded from Git and currently absent. |
 | `archive/` | Local archive of unused scripts/results, paper fragments, old memos and slides, reference PDFs, stale builds, and unused replication-package files. Paths mirror their original locations. The entire directory is excluded from Git. |
 
-The first-stage diagnostic table in Appendix C is based on the earlier `full_neural/` run, which uses age, male share, and year as controls. This is why its density artifacts remain active. Table 1 and Figure 1 instead use `full_neural_heterogeneity/annual_educ/`. These are distinct saved analyses; neither has been recomputed or substituted during cleanup.
+The first-stage diagnostic table in Section 3.3 (Table 1) is based on the earlier `full_neural/` run, which uses age, male share, and year as controls. This is why its density artifacts remain active. Table 2 and Figure 1 instead use `full_neural_heterogeneity/annual_educ/`. These are distinct saved analyses; neither has been recomputed or substituted during cleanup.
 
 ## Results-to-code map
 
 | Final-paper material | Scripts | Saved source |
 | --- | --- | --- |
-| Table 1: overall AMTEs, subgroup/percentile contrasts, and time contrasts | `heterogeneity/run_heterogeneity.py`, `heterogeneity/bootstrap_heterogeneity.py` under `npiv/neural/` | `annual_educ/inference/heterogeneity_inference.csv`, `headline_contrasts.csv`, `joint_curve_tests.json`; initialization ranges are in `annual_educ/results.json` |
+| Table 2: overall AMTEs, subgroup/percentile contrasts, and time contrasts | `heterogeneity/run_heterogeneity.py`, `heterogeneity/bootstrap_heterogeneity.py` under `npiv/neural/` | `annual_educ/inference/heterogeneity_inference.csv`, `headline_contrasts.csv`, `joint_curve_tests.json`; initialization ranges are in `annual_educ/results.json` |
 | Figure 1: age, education, and time curves with simultaneous bands | `rep_scripts/plot_heterogeneity_curves.py` | The same annual-education inference files and each outcome's `target_definitions.json` |
 | Section 2.3.2: Kleibergen–Paap first-stage statistic, 2.57 | `rep_scripts/npiv_first_stage_annual.py` | `rep_results/npiv_first_stage_annual/pc_19/weak_instrument_diagnostic.json` |
-| Table C.1: held-out NPIV and OLS first-stage performance | `npiv/neural/run_full_neural.py`, `rep_scripts/compare_npiv_tsls_first_stage.py` | `npiv/neural/full_neural/<outcome>/first_stage_diagnostics.json`; `rep_results/npiv_first_stage_comparison/diagnostics.json` |
-| Tables 2–3 and D.3–D.6: triple-selection estimates, sensitivity, selected variables, and all outcomes | `rep_scripts/triple_selection_iv.py` | `rep_results/triple_selection_results.csv`, `triple_selection_selected.csv`, `triple_selection_output.txt`; instrument descriptives also use the constructed cross-section |
-| Table E.1 and AMSE sensitivity discussion | `rep_scripts/triple_selection_amse.py` | `rep_results/triple_selection_amse_results.csv`, `triple_selection_amse_output.txt` |
-| Appendix A and Tables D.1–D.2: data and candidate sets | `dataset_construction/build_datasets.py`, `check_marga_marga.py`, `npiv/neural/audit_heterogeneity_moderators.py` | `docs/data_dictionary.csv`, `variable_groups.json`, `nationality_tiers.csv`, `miscellaneous/`, and the moderator audit |
+| Table 1: held-out NPIV and OLS first-stage performance | `npiv/neural/run_full_neural.py`, `rep_scripts/compare_npiv_tsls_first_stage.py` | `npiv/neural/full_neural/<outcome>/first_stage_diagnostics.json`; `rep_results/npiv_first_stage_comparison/diagnostics.json` |
+| Tables 3–4 and C.3–C.6: triple-selection estimates, sensitivity, selected variables, and all outcomes | `rep_scripts/triple_selection_iv.py` | `rep_results/triple_selection_results.csv`, `triple_selection_selected.csv`, `triple_selection_output.txt`; instrument descriptives also use the constructed cross-section |
+| Table D.1 and AMSE sensitivity discussion | `rep_scripts/triple_selection_amse.py` | `rep_results/triple_selection_amse_results.csv`, `triple_selection_amse_output.txt` |
+| Appendix A and Tables C.1–C.2: data and candidate sets | `dataset_construction/build_datasets.py`, `check_marga_marga.py`, `npiv/neural/audit_heterogeneity_moderators.py` | `docs/data_dictionary.csv`, `variable_groups.json`, `nationality_tiers.csv`, `miscellaneous/`, and the moderator audit |
 | Original-paper replication comparisons | `rep_scripts/replicate.py`; the paper specification in `triple_selection_iv.py` | `rep_results/replication_output.txt` and the triple-selection results |
 
 Outcome identifiers are `pc_19` (crime concerns), `pc_20` (preventive behavior), and `vict_agreg` (victimization). Each has 1,010 equally weighted commune-year cells in the NPIV analysis.
@@ -51,8 +51,8 @@ Outcome identifiers are `pc_19` (crime concerns), `pc_20` (preventive behavior),
 | `dataset_construction/check_marga_marga.py` | Reconstructs immigration shares for Quilpué, Limache, and Villa Alemana to check the census/permit municipality-code mismatch discussed in Appendix A. Prints its findings. |
 | `rep_scripts/replicate.py` | Replicates the original paper's Tables I–IV and VI–IX using fixed-effects OLS and 2SLS; writes `replication_output.txt`. |
 | `rep_scripts/triple_selection_iv.py` | Performs triple-selection Lasso and post-selection 2SLS across the candidate sets. Reports selected variables, HC0 uncertainty, first-stage diagnostics, Anderson–Rubin tests and wild-cluster bootstrap p-values, Hansen tests, and sensitivity to penalties, controls, and the orthogonal estimator. |
-| `rep_scripts/triple_selection_amse.py` | Implements the Appendix E robustness exercise choosing instrument dictionaries and first-stage penalties by approximate mean squared error. Imports the triple-selection script's shared estimation and data-loading functions. |
-| `rep_scripts/compare_npiv_tsls_first_stage.py` | Reconstructs OLS first-stage predictions using exactly the saved NPIV cells and commune folds, checks the saved NPIV scores, and writes the comparison used in Table C.1. Requires no neural retraining. |
+| `rep_scripts/triple_selection_amse.py` | Implements the Appendix D robustness exercise choosing instrument dictionaries and first-stage penalties by approximate mean squared error. Imports the triple-selection script's shared estimation and data-loading functions. |
+| `rep_scripts/compare_npiv_tsls_first_stage.py` | Reconstructs OLS first-stage predictions using exactly the saved NPIV cells and commune folds, checks the saved NPIV scores, and writes the comparison used in Table 1. Requires no neural retraining. |
 | `rep_scripts/npiv_first_stage_annual.py` | Builds annual age/education interactions with immigration and computes the commune-clustered Kleibergen–Paap rank Wald statistic reported in Section 2.3.2. |
 | `rep_scripts/npiv_first_stage.py` | Supplies `kp_wald_f` and its numerical validation to the annual diagnostic. Retained as an imported dependency; its standalone baseline-moderator results are archived. |
 | `rep_scripts/panel_first_stage.py` | Supplies helpers imported by `npiv_first_stage.py`. Its older respondent-weighted standalone experiment is superseded; its results are archived. The file remains to preserve the import chain without changing numerical code. |
@@ -63,7 +63,7 @@ Outcome identifiers are `pc_19` (crime concerns), `pc_20` (preventive behavior),
 | --- | --- |
 | `npiv/neural/panel.py` | Loads and aggregates the original respondent panel, checks the instrument/sample construction, creates commune folds, absorbs fixed effects, and serializes results. |
 | `npiv/neural/outcome_network.py` | Defines the tanh response network, input scaling, integrated response helpers, and analytic treatment derivatives. |
-| `npiv/neural/run_full_neural.py` | Shared Gaussian-mixture density and response-training engine, including tuning, integration, and numerical checks. Imported by the education extension; also generated the earlier density diagnostics retained for Appendix C. |
+| `npiv/neural/run_full_neural.py` | Shared Gaussian-mixture density and response-training engine, including tuning, integration, and numerical checks. Imported by the education extension; also generated the earlier density diagnostics reported in Table 1. |
 | `npiv/neural/mixture_quadrature.py` | Constructs short Gaussian quadrature rules for fitted mixture densities, used when refitting the bootstrap models. |
 | `npiv/neural/audit_heterogeneity_moderators.py` | Audits education codes, completion status, missingness, cell counts, age variation, and CASEN education coverage. Does not fit outcome models. |
 | `npiv/neural/heterogeneity/education.py` | Harmonizes ENUSC education codes and builds outcome-specific commune-year shares completing secondary education or more among respondents aged 25+. |

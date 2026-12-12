@@ -4,7 +4,7 @@ See the [project README](../../README.md) for all script descriptions, environme
 
 - `full_neural_heterogeneity/annual_educ/` contains the final paper's point estimates, fitted networks, fixed targets, and 399 bootstrap draws per outcome. Annual education enters both stages.
 - `full_neural_heterogeneity/audit/` contains the education and moderator audits.
-- `full_neural/` retains the earlier density fits and held-out diagnostics used by Appendix C. Its obsolete treatment-effect inference and memo outputs are archived.
+- `full_neural/` retains the earlier density fits and held-out diagnostics used by Table 1 in the main paper. Its obsolete treatment-effect inference and memo outputs are archived.
 - `reference_design.json` and `reference_profiles/` retain the fixed sample, commune folds, and profiles required by the shared estimator.
 - `panel.py`, `outcome_network.py`, `run_full_neural.py`, and `mixture_quadrature.py` are shared estimation dependencies; the education extension lives in `heterogeneity/`.
 

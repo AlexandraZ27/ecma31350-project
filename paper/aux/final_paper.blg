@@ -1,16 +1,16 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'aux/final_paper.blg'
-[42] biber-darwin:342> INFO - === Sat Dec 12, 2026, 14:30:26
-[55] Biber.pm:421> INFO - Reading 'aux/final_paper.bcf'
-[148] Biber.pm:1002> INFO - Found 33 citekeys in bib section 0
-[160] Biber.pm:4487> INFO - Processing section 0
-[166] Biber.pm:4678> INFO - Looking for bibtex file 'final_paper_refs.bib' for section 0
-[167] bibtex.pm:1713> INFO - LaTeX decoding ...
-[186] bibtex.pm:1519> INFO - Found BibTeX data source 'final_paper_refs.bib'
-[306] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[306] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[306] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'level = 4' with 'level = 2'
-[306] Biber.pm:4307> INFO - Sorting list 'cms/global//global/global/global' of type 'entry' with template 'cms' and locale 'en-US'
-[306] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[321] bbl.pm:676> INFO - Writing 'aux/final_paper.bbl' with encoding 'UTF-8'
-[329] bbl.pm:779> INFO - Output to aux/final_paper.bbl
+[46] biber-darwin:342> INFO - === Sat Dec 12, 2026, 14:52:00
+[59] Biber.pm:421> INFO - Reading 'aux/final_paper.bcf'
+[161] Biber.pm:1002> INFO - Found 30 citekeys in bib section 0
+[170] Biber.pm:4487> INFO - Processing section 0
+[178] Biber.pm:4678> INFO - Looking for bibtex file 'final_paper_refs.bib' for section 0
+[179] bibtex.pm:1713> INFO - LaTeX decoding ...
+[199] bibtex.pm:1519> INFO - Found BibTeX data source 'final_paper_refs.bib'
+[322] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[322] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[322] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'level = 4' with 'level = 2'
+[322] Biber.pm:4307> INFO - Sorting list 'cms/global//global/global/global' of type 'entry' with template 'cms' and locale 'en-US'
+[322] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[337] bbl.pm:676> INFO - Writing 'aux/final_paper.bbl' with encoding 'UTF-8'
+[346] bbl.pm:779> INFO - Output to aux/final_paper.bbl
