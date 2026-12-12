@@ -1,0 +1,44 @@
+% Standalone wrapper for previewing the compact background sections and their appendix.
+% In the main paper, just \input{background_section_compact} and add the
+% .bib entries; this file is only for compiling the sections on their own.
+% Preamble follows triple_selection_standalone.tex, plus highlighting.
+% Compile from the repository root (the PDF goes to aux/ via .latexmkrc):
+%   latexmk -lualatex background_standalone.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+%\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{setspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+% Yellow highlighting for text still to be filled in or confirmed.
+% lua-ul works under LuaLaTeX (soul's \hl does not); \hl is defined as a wrapper.
+\IfFileExists{lua-ul.sty}{%
+  \usepackage{luacolor}%
+  \usepackage{lua-ul}%
+  \newcommand{\hl}[1]{\highLight[yellow]{##1}}%
+}{%
+  \newcommand{\hl}[1]{\textcolor{orange!90!black}{##1}}% fallback if lua-ul is missing
+}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\onehalfspacing
+\title{Heterogeneous Effects of Immigration on Crime Perceptions\\[4pt]
+\large Section draft: Introduction, Literature Review, Data, and the Original Design}
+\author{Oscar Barnes \and Alex Zhao \and Alexandra Zhou \and Yuao Zhou}
+\date{December 2026}
+\begin{document}
+\maketitle
+\input{background_section_compact}
+\bibliographystyle{plainnat}
+\bibliography{background_refs}
+\clearpage
+\appendix
+\input{background_appendix}
+\end{document}

@@ -1,0 +1,72 @@
+% Background sections, compact version (main text, about 3.5 pages):
+% Introduction, Literature Review, Data, and the Original Design and Its Limitations.
+% Detailed data construction, the dataset overview table, and the full design
+% equations are in background_appendix.tex.
+% In the main paper, \input{background_section_compact} in the body and
+% \input{background_appendix} in the appendix, and merge background_refs.bib.
+% Text marked with \hl{} still needs to be filled in or confirmed.
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Immigration has become one of the most politically charged issues of the past decade, and much of that debate runs through crime: across rich countries, more people agree that immigrants increase crime rates than that they take natives' jobs \citep{bianchi2012}. Yet whether immigration raises crime, and why so many people believe it does, are distinct questions. The best causal evidence finds little effect on overall crime and none on violent crime \citep{bianchi2012, bell2013}, while survey evidence shows that natives hold strongly biased beliefs about immigrants \citep{alesina2023}. If immigration raises fear of crime without raising crime, its social costs operate through beliefs and the behavior they induce.
+
+\citet{ajzenman2023} study this gap in Chile, where the immigrant share of the population more than doubled between 2010 and 2017, from about 2 to 4.5 percent. Using a shift-share instrument across 101 municipalities, they find that immigration raised crime concerns and spending on protection but not victimization or homicides. A one-log-point increase in immigrants per capita raises the share of residents naming crime as a top-two concern by about 19 percentage points, against a mean of 36 percent.
+
+We ask whether this central finding is robust to a more flexible first stage, and whether the effect varies with communes' sociodemographic characteristics and over time. Both arise from the original design, which combines eleven nationality shares into one index with weights fixed by external migration data and imposes one linear effect for all municipalities. Because identification rests on the exogeneity of the shares \citep{goldsmithpinkham2020}, the index is only one of many valid ways to combine them \citep{borusyak2025}, and a combination that better predicts immigration can yield more precise estimates \citep{belloni2012}. A single instrument also cannot identify how the effect varies with commune characteristics, which is why the authors study channels only with fixed-effects models \citep[fn.~6]{ajzenman2023}.
+
+We address these limitations with two extensions. In the paper's cross-section of 2008--2017 changes, we replace the index with 35 separate nationality shares and use the triple-selection post-Lasso IV procedure of \citet{chernozhukov2015} to select both instruments and pre-treatment controls. In a commune-by-year panel, we estimate the effect nonparametrically with neural-network instrumental variables \citep{newey2003, hartford2017}, letting it vary with the level of immigration, commune age and education, and time.
+
+\hl{[Main findings: 2--3 sentences, to be added once the high-dimensional IV and NPIV sections are complete.]}
+
+\hl{[Conclusions and limitations: 1--2 sentences, to be added once the conclusion is drafted.]}
+
+Sections~\ref{sec:lit}--\ref{sec:design} review the literature, describe our data, and set out the original design; \hl{Sections~X and~Y present our two analyses, and Section~Z concludes.}
+
+% =====================================================================
+\section{Literature Review}
+\label{sec:lit}
+
+\emph{Immigration and crime.} \citet{bianchi2012} provide the benchmark European evidence. Across 95 Italian provinces in 1990--2003, a 1 percent increase in immigrants is associated with a 0.1 percent increase in crime; once immigration is instrumented with each nationality's growth in other European destinations, weighted by provinces' initial nationality mix, only robberies, about 1.5 percent of crimes, respond. Evidence from the United Kingdom \citep{bell2013} and U.S.\ counties \citep{spenkuch2014} is similar: effects are small, absent for violent crime, and concentrated in property crime and among immigrants with poor labor-market prospects.
+
+\emph{Crime perceptions.} In surveys of six countries, \citet{alesina2023} find that respondents greatly overestimate the number of immigrants (36.1 against 10 percent in the United States) and their economic disadvantage; these misperceptions grow with local exposure and respond to salience rather than to facts. \citet{nunziata2015} links such beliefs to crime: in western European regions in 2002--2008, immigration raised fear of crime but not victimization, and this fear is positively correlated with unfavorable attitudes toward immigrants. \citet{ajzenman2023} extend this evidence to Chile and to costly behavior. Because their evidence on which places respond most relies on fixed-effects models, causal evidence on heterogeneity remains thin.
+
+\emph{Methods.} \citet{goldsmithpinkham2020} show that a shift-share estimator uses the exposure shares as instruments, with the shifts as weights, so that identification rests on share exogeneity; Rotemberg weights identify the shares to which the estimate is most sensitive if those shares are endogenous. \citet{borusyak2025} contrast this view with identification from as-good-as-random shifts, and note that under share exogeneity any combination of the shares is valid. With many instruments, \citet{belloni2012} use Lasso to estimate the optimal instrument, and \citet{chernozhukov2015} extend the approach to many controls; \citet{ma2026} show that results can depend on the choice of instrument dictionary and penalty \hl{(Section~X)}. Nonparametric IV relaxes the linear second stage: identification requires a completeness condition and estimation is ill-posed \citep{newey2003}, detecting nonlinearity requires strong instruments \citep{newey2013}, and neural-network \citep{hartford2017} and kernel \citep{singh2019} methods make it practical. We are not aware of applications of either high-dimensional IV with separate exposure shares or neural NPIV to crime perceptions.
+
+% =====================================================================
+\section{Data}
+\label{sec:data}
+
+We build two datasets from the replication package of \citet{ajzenman2023}; Table~\ref{tab:data_overview} summarizes them and Appendix~\ref{app:data} details their construction.
+
+\emph{Sources and immigration measures.} Immigration comes from about 2.39 million individual records of visas and permanent-residence permits granted in 2005--2018. Following the paper, a municipality's immigrant stock is its 2002 Census count of foreign-born residents plus all permits granted since 2005, divided by its 2010 population. Outcomes come from the ENUSC victimization survey, whose 2008--2017 waves cover about 250,000 respondents in 101 municipalities. Earlier survey waves, the 2000--2006 CASEN household surveys, and the census supply pre-treatment controls.
+
+\emph{Nationality shares.} Besides the paper's 2008 shares for its 11 countries, we construct 2008 shares for every nationality, combining 2002 Census counts with 2005--2008 permits in both numerator and denominator. Of the 123 nationalities present in 2008, we keep those passing thresholds fixed before estimation: 35 in a primary tier (at least 500 immigrants and presence in at least 25 municipalities), including 10 of the paper's 11, and 68 in a broader tier. Rebuilt from the raw records, the paper's shares match the published values to within $3 \times 10^{-8}$.
+
+\emph{Cross-section.} For the high-dimensional IV, each of the 101 municipalities contributes 2017$-$2008 changes in the paper's 20 outcomes, covering crime concerns, perceived crime trends, preventive behavior, and victimization, scaled to percentage points. The endogenous variable is the change in log immigrants per capita. It contains all candidate instruments and 98 pre-treatment candidate controls, and reproduces the paper's estimates exactly.
+
+\emph{Panel.} For the NPIV, we average the paper's individual-level file into 1,010 commune-year cells (101 communes over 2008--2017), separately for three outcomes: the crime-concern index, the preventive-behavior index, and total victimization. The endogenous variable is the log of immigrants per 10,000 residents; the instruments are the paper's 11 shares, which enter the first stage together with year, mean age, and share male; and commune and year effects are absorbed. For the heterogeneity analysis we add commune education, the share of respondents aged 25 and over with completed secondary schooling. \hl{The moderator enters in two versions: its 2008 value, held fixed within each commune (primary), and its annual value (secondary).}
+
+\emph{Limitations.} The datasets inherit different census bases and index normalizations from the paper, so their estimates are not directly comparable; stocks ignore departures; a code mismatch makes the paper's shares omit the census base for three municipalities, which our expanded shares correct; 2008 shares cannot predict the 2016--2017 Haitian and Venezuelan arrivals; and the panel's contemporaneous controls may reflect composition changes caused by immigration (Appendix~\ref{app:data}). Complete variable lists appear in \hl{Tables~X and~Y} (high-dimensional IV) and \hl{Table~Z} (NPIV).
+
+% =====================================================================
+\section{The Original Design and Its Limitations}
+\label{sec:design}
+
+Following \citet{bianchi2012}, the paper instruments the 2008--2017 change in log immigrants per capita in municipality $m$ with
+\begin{equation}
+\widehat{\Delta migr}_{m} = \sum_{n} \theta^{n}_{m,2008}\, \Delta \ln MIGR^{n}_{-\mathrm{Chile}},
+\label{eq:bartik}
+\end{equation}
+where $\theta^{n}_{m,2008}$ is nationality $n$'s 2008 share of the municipality's immigrants and $\Delta \ln MIGR^{n}_{-\mathrm{Chile}}$ is that nationality's growth in destinations other than Chile, available for 11 countries. It then estimates 2SLS in long differences, controlling for household heads' mean age and share male (Appendix~\ref{app:design}). It rests on three assumptions: \emph{relevance}, as new immigrants settle near compatriots; \emph{share exogeneity}, so that municipalities with high and low 2008 shares would have trended in parallel absent the shock; and \emph{a common linear effect}, without which the estimate averages heterogeneous effects. In support, the authors show that Peru carries by far the largest Rotemberg weight (2.225), and that the shares do not predict a subset of outcomes in 2005--2008, with none of 30 joint tests rejecting at 5 percent \citep[pp.~163--164]{ajzenman2023}. With a first-stage $F$ of 17.35, immigration raises the crime-concern index by 13.58 percentage points per log point (s.e.\ 5.32) and the preventive-behavior index by 11.44 (s.e.\ 4.04), but not victimization (3.50, s.e.\ 5.21).
+
+This design has three limitations; these are highlighted below.
+
+\emph{A fixed combination of a restricted set of shares.} The index weights the shares by UN shifts chosen for exogeneity, not to predict immigration to Chile; furthermore, UN coverage limits it to 11 of 123 nationalities, although under share exogeneity all are valid instruments \citep{borusyak2025}. Because Rotemberg weights sum to one, Peru's weight of 2.225 implies negative weights for some countries, so with heterogeneous effects the estimate is hard to interpret \citep{goldsmithpinkham2020}.
+
+\emph{A weak first stage, especially for heterogeneity.} The instrument explains only a tenth of the variation in immigration growth (partial $R^2$ of 0.104). Heterogeneity by time, age, or education requires instrumenting immigration's interactions with each moderator, which one instrument cannot identify and the 11 shares identify only weakly: the \citet{kleibergen2006} rank Wald $F$-statistic for immigration and its time, age, and education interactions, with commune-clustered standard errors, is 2.57 \hl{(Section~Y)}.
+
+\emph{A linear, constant effect.} One slope cannot reveal whether the effect changes with the level of immigration, across communes, or over time.
+
+Our high-dimensional IV (Section~\hl{X}) addresses the first two, keeping the linear second stage but letting Lasso select expanded shares and controls. Our NPIV (Section~\hl{Y}) addresses the last two by letting the effect vary flexibly, at the cost of stronger assumptions: mean independence, completeness, and instruments strong enough to detect nonlinearity \citep{newey2003, newey2013}.

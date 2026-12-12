@@ -1,0 +1,96 @@
+% Appendix to the background sections (compact version).
+% Detailed data construction, the dataset overview table, and the full design equations.
+% In the main paper, \input{background_appendix} after \appendix.
+
+\section{Data Construction}
+\label{app:data}
+
+This appendix details the construction of the two datasets summarized in Section~\ref{sec:data}.
+
+{\renewcommand{\thetable}{A.\arabic{table}}
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Overview of the two datasets}
+\label{tab:data_overview}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}
+                >{\raggedright\arraybackslash}p{0.39\textwidth}
+                >{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+ & \textbf{Cross-section} (high-dimensional IV) & \textbf{Panel} (NPIV) \\
+\midrule
+Sources & \multicolumn{2}{>{\raggedright\arraybackslash}p{0.80\textwidth}@{}}{ENUSC victimization survey (2003--2017); visa and residence-permit records (2005--2018); 2002 Census; CASEN household surveys (2000--2006; cross-section only); INE population projections} \\
+\midrule
+Unit and sample & 101 municipalities; 2017$-$2008 changes & 101 communes $\times$ 10 years (2008--2017); 1,010 cells \\
+Outcomes & The paper's 20 outcomes: crime concerns, perceived crime trends, preventive behavior, victimization & Three indices: crime concerns, preventive behavior, total victimization \\
+Endogenous variable & Change in log immigrants per capita & Log immigrants per capita \\
+Instruments & 2008 nationality shares: 35 primary-tier nationalities (main); paper's 11; 68 broad-tier; 2002 shares; Bartik index & 2008 nationality shares of the paper's 11 nationalities \\
+Controls and moderators & 98 pre-treatment municipal characteristics, selected by Lasso; paper's age and gender controls & Commune and year effects; respondents' mean age and share male; moderators: age, education, year \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\subsection{Sources}
+\label{app:sources}
+
+\emph{Immigration.} The Chilean Department of State records every visa and permanent-residence permit it grants, with the holder's nationality, municipality of residence, and date. The replication package contains about 2.39 million such records for 2005--2018. They cover authorized immigration only. Because permits measure flows, the paper builds stocks from a starting point: the 2002 Census, which records every resident's country of birth. Following the paper's code, we exclude foreign-born residents who reported living abroad five years before the census; this leaves 184,271 foreign-born residents matched to their municipalities and countries of birth.
+
+\emph{Outcomes.} The Encuesta Nacional Urbana de Seguridad Ciudadana (ENUSC) is an annual victimization survey run by Chile's National Institute of Statistics. Its 2008--2017 waves contain about 250,000 respondents in 101 municipalities, which together hold about 80 percent of the national population and about 95 percent of its immigrants. In each sampled household, one randomly selected member answers the questions on crime concerns, perceived crime trends, preventive behavior, and victimization. The survey's methodology changed in 2008, so the earlier waves (2003, 2005, and 2006) are not directly comparable; we use them only as pre-period controls.
+
+\emph{Other sources.} The CASEN household survey provides municipal socioeconomic characteristics; we use its 2000, 2003, and 2006 waves, all before the period of analysis. Population counts for computing immigration rates come from the National Institute of Statistics' municipal projection for 2010, which the paper applies to every year. Finally, the UN bilateral migrant-stock data supply the shifts of the paper's shift-share instrument; we use them only to reproduce the paper's estimates.
+
+\subsection{Immigration Measures and Nationality Shares}
+
+A municipality's immigrant stock in year $t$ is its 2002 Census count of foreign-born residents plus all permits granted to its residents from 2005 through $t$. The two datasets inherit two versions of this measure from the paper. In the cross-section, the census base counts only the 13 nationalities in the paper's instrument and controls (the 11 instrument countries plus Germany and Italy), and the endogenous variable is the 2008--2017 change in $\ln(1 + 1000\cdot\text{immigrants per 100,000 residents})$. In the panel, the census base counts all foreign-born residents, and the endogenous variable is $A_{mt} = \ln(1 + \text{immigrants per 10,000 residents})$. Both are approximately the log of the immigrant stock per capita. The cross-section also includes the paper's separate measures for permanent-residence permits and for visas.
+
+The instruments are built from each municipality's 2008 nationality mix. For the paper's 11 countries we use the paper's shares, which divide each nationality's 2008 stock by the 13-nationality total. For the expanded instrument set we construct new shares for every nationality, applying the same definition in the numerator and the denominator: each nationality's 2002 Census count plus its 2005--2008 permits, divided by the corresponding total over all nationalities. Chile is excluded, and the 4,153 census residents (2.3 percent) whose country of birth is coded without a name enter only the denominators. In the sample, 123 nationalities had immigrants in 2008. We keep those that pass one of two thresholds, fixed before estimation. The primary tier requires at least 500 immigrants in 2008 across the 101 municipalities and a presence in at least 25 of them; 35 nationalities qualify, including 10 of the paper's 11 (Haiti, with 406, does not). The broad tier requires at least 50 immigrants and a presence in at least 10 municipalities; 68 nationalities qualify. We also construct the corresponding shares from the 2002 Census alone, which predate the permit flows entirely.
+
+Two checks confirm the construction. Rebuilding the paper's 2008 shares from the raw permit and census records reproduces the published values to within $3 \times 10^{-8}$, and our expanded shares for the paper's 11 countries have correlations of 0.94 to 0.98 with the paper's, differing only because of their broader census base. In building the expanded shares we also harmonize municipality codes: the census files use the pre-2010 codes for Quilpu\'e, Limache, and Villa Alemana, while the permit records and the ENUSC use the codes adopted when the Marga Marga province was created in 2010.
+
+\subsection{The Cross-Sectional Dataset}
+
+The cross-section has one observation for each of the 101 municipalities, and follows the paper's design in measuring variables as 2017$-$2008 changes. Its outcomes are the 20 outcomes of the paper's Tables~6--9, each a municipal mean of individual responses, multiplied by 100 so that coefficients are in percentage points. They cover four groups: crime concerns (five indicators and a summary index), perceived crime trends in the respondent's neighborhood, municipality, and country, crime-preventive behavior (indices of home and neighborhood security measures, weapon ownership, and a summary index), and victimization (six offense types and their total). The summary indices are first principal components of their component indicators, estimated on the pooled 2008 and 2017 respondents and rescaled to lie between 0 and 100.
+
+The dataset contains every candidate instrument: the paper's Bartik index, the paper's 11 shares and their permit-type variants, the primary- and broad-tier expanded shares, and the 2002 shares. It also contains the paper's two controls, the mean age and share male of household heads. The paper's text describes these as 2017 values, but its code takes them from the 2006 CASEN, so they too are pre-treatment. The pool of candidate controls for the triple-selection procedure contains 98 pre-treatment variables: CASEN 2000, 2003, and 2006 income, schooling, and demographics; the education, age, and sex composition of the 2002 foreign-born population; 2008 immigration levels; the 2008 levels of the outcomes; their 2003, 2005, and 2006 levels from the earlier ENUSC waves, with indicators for municipalities those waves do not cover; the 2008 ethnic distance between immigrants and Chileans; and log population. We exclude variables that could respond to immigration, such as later CASEN waves, and local radio coverage, which is measured only in 2019. Reproducing the paper's estimates on this dataset gives the same 2SLS coefficient for crime as a top concern, 18.61 (s.e.\ 6.79), as its Table~6.
+
+\subsection{The Panel Dataset}
+
+The panel starts from the paper's individual-level file, which links each ENUSC respondent from 2008--2017 to the immigration measures of his or her commune and year. For each outcome, we keep the respondents with no missing values in that outcome, age, sex, the endogenous variable, or the paper's instrument (180,039, 243,096, and 244,115 respondents for the three outcomes), and average them within commune-years. The result is a balanced panel of 101 communes over 10 years, or 1,010 cells, which receive equal weight in estimation.
+
+The panel has three outcomes, each multiplied by 100: the crime-concern summary index, the preventive-behavior summary index, and total victimization. The two summary indices are the paper's panel versions, whose principal components are normalized over all 2008--2017 respondents. The endogenous variable is $A_{mt}$, defined above. The instruments are the paper's 11 nationality shares, which are fixed within a commune; they enter the first-stage density model together with age, male share, and year, so the network can learn how the shares' predictive power varies over time. The paper's Bartik index and UN shifts are kept only to verify the sample: multiplying the shares by the shifts and summing reproduces the paper's instrument to within $10^{-5}$. The controls are the mean age and share male of the same respondents who define each outcome's cell means, and year enters as a categorical variable. Commune and year effects are absorbed in estimation. As a sensitivity check, the NPIV analysis also reports results excluding cells outside the 5th--95th percentiles of $A_{mt}$ within each year, which leaves 910 cells.
+
+For the heterogeneity analysis we add an education moderator: the share of respondents aged 25 or older who completed secondary school or more. The ENUSC renumbered its education categories in 2015, so we map the 2008--2014 codes to the 2015 scheme by matching each code's distribution of last grade completed and completion status. This crosswalk is inferred rather than taken from the official survey documentation, but the completed-secondary share does not depend on the codes whose mapping is uncertain. Codes for missing or unknown education are treated as missing, never as no schooling. With the crosswalk, the national share rises smoothly from 0.555 in 2008 to about 0.66 in 2017, without a break in 2015; the 2014 wave sits 3 to 4 points above trend, which reflects the composition of that wave's sample. \hl{The moderator enters in two versions: its 2008 value, held fixed within each commune (primary), and its annual value (secondary).} Age is the contemporaneous cell mean.
+
+\subsection{Limitations of the Data in Detail}
+
+Several features of the data qualify the analysis. First, the cross-section and the panel use different census bases for the endogenous variable, inherited from the paper, so their coefficients are on somewhat different scales and should not be compared directly. Second, the summary indices are normalized differently in the two datasets, so their 2017$-$2008 changes differ slightly across them. Third, the immigrant stock cumulates permits without subtracting departures, and counts a person who receives a visa and later permanent residence twice. Fourth, because the paper's census files and permit records use different codes for the three Marga Marga municipalities, the paper's own 2008 shares for those municipalities omit their 2002 census base; our expanded shares correct this, but we keep the paper's shares unchanged for replication. Fifth, shares fixed in 2008 cannot predict the large Haitian and Venezuelan arrivals of 2016--2017, which came from communities that were small in 2008, so the instruments identify the effect mainly from the growth of established communities. Finally, the panel's age, sex, and annual education controls are contemporaneous: since the ENUSC samples all residents, they may partly reflect the composition changes that immigration itself causes.
+}
+
+\section{The Original Design}
+\label{app:design}
+
+{\renewcommand{\theequation}{B.\arabic{equation}}\setcounter{equation}{0}
+The paper follows \citet{bianchi2012} in decomposing a municipality's immigration growth by nationality. Let $migr_{m}$ denote the log of immigrants per capita in municipality $m$, and $MIGR^{n}_{m}$ the stock of immigrants of nationality $n$. The 2008--2017 change in immigration is approximately
+\begin{equation}
+\Delta migr_{m} \approx \sum_{n} \theta^{n}_{m,2008}\, \Delta \ln MIGR^{n}_{m} - \Delta pop_{m},
+\qquad
+\theta^{n}_{m,2008} = \frac{MIGR^{n}_{m,2008}}{\sum_{n'} MIGR^{n'}_{m,2008}},
+\label{eq:decomposition}
+\end{equation}
+where $\Delta pop_{m}$ is the change in log population and $\theta^{n}_{m,2008}$ is nationality $n$'s share of the municipality's immigrants in 2008. Because local growth rates $\Delta \ln MIGR^{n}_{m}$ may respond to local conditions, the instrument replaces them with each nationality's growth in destinations other than Chile, $\Delta \ln MIGR^{n}_{-\mathrm{Chile}}$, measured from UN bilateral migrant-stock data:
+\begin{equation}
+\widehat{\Delta migr}_{m} = \sum_{n} \theta^{n}_{m,2008}\, \Delta \ln MIGR^{n}_{-\mathrm{Chile}}.
+\label{eq:bartik_app}
+\end{equation}
+The UN data cover 11 origin countries, which account for 87 percent of the permits granted in 2008. The paper then estimates, across the 101 municipalities,
+\begin{equation}
+\Delta y_{m} = \beta\, \Delta migr_{m} + X_{m}'\delta + \varepsilon_{m},
+\qquad
+\Delta migr_{m} = \pi\, \widehat{\Delta migr}_{m} + X_{m}'\gamma + v_{m},
+\label{eq:tsls}
+\end{equation}
+by two-stage least squares, where $\Delta y_{m}$ is the 2008--2017 change in an outcome and $X_{m}$ contains the municipal mean age and share male of household heads. by two-stage least squares, where $\Delta y_{m}$ is the 2008--2017 change in an outcome and $X_{m}$ contains the municipal mean age and share male of household heads.
+}

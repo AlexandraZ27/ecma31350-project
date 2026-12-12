@@ -1,0 +1,15 @@
+1. Municipality codes present in each file (old / new):
+   Quilpue        5106/5801:  census old / ---   permits --- / new   ENUSC sample --- / new
+   Limache        5505/5802:  census old / ---   permits --- / new   ENUSC sample --- / new
+   Villa Alemana  5108/5804:  census old / ---   permits --- / new   ENUSC sample --- / new
+
+2. Max |rebuilt - published| over the 11 shares (match if < 1e-5):
+   municipality         census residents  permits <= 2008  (a) no census  (b) with census   verdict
+   Quilpue                         1,113              696       1.44e-08         1.46e-01   published shares OMIT the census base
+   Limache                           236              134       9.34e-09         1.17e-01   published shares OMIT the census base
+   Villa Alemana                     750              530       3.94e-09         1.40e-01   published shares OMIT the census base
+   control 1101                    4,178           17,119       1.56e-02         9.47e-09   published shares INCLUDE the census base
+
+Conclusion:
+   Confirmed: the paper's 2008 shares for the Marga Marga municipalities omit their 2002 census base,
+   while the control municipality includes it.
